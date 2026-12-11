@@ -17,3 +17,10 @@ strictDepBuilds: true
 allowBuilds:
   "@parcel/watcher": false
   esbuild: true
+# Transitive advisory fixes with no in-range upgrade path (remove once upstream bumps them):
+# - @vanilla-extract/css@1.21.3 (latest) still depends on css-what ^6 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff; fixed in 8.1.0)
+# - @joshwooding/vite-plugin-react-docgen-typescript@0.7.x (pinned by @storybook/react-vite 10) depends on glob ^13,
+#   whose minimatch ^10 is also affected (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g, GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4)
+overrides:
+  "@vanilla-extract/css>css-what": ^8.1.0
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ^14.0.6
