@@ -34,9 +34,9 @@ export function ScarfPreview({
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const handleRowClick = useCallback(
-    (gameKey: string) => {
+    (gameKey: string, pointer: boolean) => {
       const isMobile = window.matchMedia("(hover: none)").matches;
-      if (isMobile) {
+      if (pointer && isMobile) {
         if (expandedKey === gameKey) {
           onToggleCheck(gameKey);
           setExpandedKey(null);
@@ -44,6 +44,7 @@ export function ScarfPreview({
           setExpandedKey(gameKey);
         }
       } else {
+        setExpandedKey(null);
         onToggleCheck(gameKey);
       }
     },
@@ -60,30 +61,28 @@ export function ScarfPreview({
       </div>
 
       <div className={s.scarf}>
-        {rows.map(r => {
-          const isDone = checked[r.rowKey];
+        {rows.map((r, i) => {
+          const isDone = Boolean(checked[r.rowKey]);
+          const result =
+            r.result === "cancel"
+              ? "취소"
+              : `${r.score} ${RESULT_LABELS[r.result]}`;
           const isExpanded = expandedKey === r.rowKey;
           return (
-            <div
+            <button
               key={r.rowKey}
-              role="button"
-              tabIndex={0}
+              type="button"
+              aria-label={`${i + 1}단, ${r.date} ${r.isHome ? "홈" : "원정"} vs ${r.opponent}, ${result}`}
+              aria-pressed={isDone}
               className={`${s.row} ${isDone ? s.done : ""} ${isExpanded ? s.expanded : ""}`}
-              onClick={() => handleRowClick(r.rowKey)}
-              onKeyDown={e => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handleRowClick(r.rowKey);
-                }
-              }}
+              onClick={event => handleRowClick(r.rowKey, event.detail > 0)}
             >
-              <div className={s.bar} style={{ background: r.color }}>
+              <span className={s.bar} style={{ background: r.color }}>
                 <span className={s.tooltip}>
-                  {r.date} {r.prefix} vs {r.opponent} {r.score}{" "}
-                  {RESULT_LABELS[r.result]}
+                  {r.date} {r.prefix} vs {r.opponent} {result}
                 </span>
-              </div>
-            </div>
+              </span>
+            </button>
           );
         })}
       </div>
