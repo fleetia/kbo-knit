@@ -106,6 +106,9 @@ export function App() {
       {hasRows && (
         <>
           <ScarfHorizontal
+            team={state.team}
+            season={state.season}
+            record={{ wins, draws, losses, cancels }}
             rows={scarfRows}
             colors={actions.scarfColors}
             awaySame={state.awaySame}

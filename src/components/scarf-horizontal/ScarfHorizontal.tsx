@@ -1,17 +1,17 @@
-import { Section, SectionHeader } from "@fleetia/lagrange";
+import { useState } from "react";
+import { Button, Section, SectionHeader } from "@fleetia/lagrange";
 
-import type { ScarfRow, ScarfColors, SeriesType } from "../../types/game.types";
+import { saveScarf, type ScarfDetails } from "./scarfImage";
+import type { ScarfColors } from "../../types/game.types";
 import { buildLegend } from "../../utils/legendUtils";
 import { Legend } from "../legend/Legend";
 import * as s from "./ScarfHorizontal.css";
 
 const REGULAR_SEASON_GAMES = 144;
 
-type Props = {
-  rows: ScarfRow[];
+type Props = ScarfDetails & {
   colors: ScarfColors;
   awaySame: boolean;
-  series: SeriesType[];
   showCancelLegend?: boolean;
 };
 
@@ -20,13 +20,30 @@ export function ScarfHorizontal({
   colors,
   awaySame,
   series,
-  showCancelLegend
+  showCancelLegend,
+  team,
+  season,
+  record
 }: Props) {
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
   const legend = buildLegend(colors, awaySame, showCancelLegend);
   const hasRegular = series.includes("REGULAR_SEASON");
   const emptyCount = hasRegular
     ? Math.max(0, REGULAR_SEASON_GAMES - rows.length)
     : 0;
+
+  async function handleSave() {
+    setSaving(true);
+    setFailed(false);
+    try {
+      await saveScarf({ rows, season, team, series, record }, legend);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
     <Section aria-label="가로 미리보기" className={s.container}>
@@ -34,7 +51,21 @@ export function ScarfHorizontal({
         title="가로 미리보기"
         headingVariant="subsection"
         rule="none"
+        aside={
+          <Button
+            type="button"
+            variant="secondary"
+            size="compact"
+            disabled={saving}
+            onClick={handleSave}
+          >
+            이미지로 저장
+          </Button>
+        }
       />
+      {failed && (
+        <p role="alert">이미지를 저장하지 못했어요. 다시 시도해 주세요.</p>
+      )}
       <div className={s.scarf}>
         {rows.map(r => (
           <div
