@@ -26,8 +26,7 @@ export const resume = style({
 });
 
 export const current = style({
-  background: themeVars.semantic.color.selection.surface,
-  boxShadow: `inset 2px 0 ${themeVars.semantic.color.selection.indicator}`
+  background: themeVars.semantic.color.selection.surface
 });
 
 export const list = style({
