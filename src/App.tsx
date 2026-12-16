@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
-import { useAppState } from "./hooks/useAppState";
+import { knittingScope, useAppState } from "./hooks/useAppState";
 import { useKboData } from "./hooks/useKboData";
 import { useCustomGameSync } from "./hooks/useCustomGameSync";
 import { useScarfData } from "./hooks/useScarfData";
@@ -163,9 +163,15 @@ export function App() {
             {activeTab === "guide" &&
               (hasRows ? (
                 <KnittingGuide
+                  key={JSON.stringify([
+                    cloud.account?.sub,
+                    knittingScope(state)
+                  ])}
                   rows={scarfRows}
                   checked={state.checked}
-                  onToggleCheck={handleToggleCheck}
+                  onToggleCheck={key =>
+                    actions.toggleChecked(key, rowKeys, true)
+                  }
                 />
               ) : (
                 <p className={s.empty}>{emptyMessage}</p>

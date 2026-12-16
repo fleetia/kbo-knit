@@ -48,11 +48,13 @@ it("같은 경기의 여러 단 중 첫 미완료 단으로만 이동하고 진�
     />
   );
   expect(screen.queryByRole("button")).toBeNull();
-  expect(screen.getByRole("status").textContent).toContain("완성");
+  expect(screen.getByText("모든 단을 완성했어요!").getAttribute("role")).toBe(
+    "status"
+  );
   rerender(
     <KnittingGuide rows={[]} checked={{}} onToggleCheck={onToggleCheck} />
   );
-  expect(screen.queryByRole("status")).toBeNull();
+  expect(screen.queryByText("모든 단을 완성했어요!")).toBeNull();
   expect(screen.queryByRole("button")).toBeNull();
 });
 
