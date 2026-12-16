@@ -1,7 +1,8 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
 import { useAppState } from "./hooks/useAppState";
+import { useGuideWakeLock } from "./hooks/useGuideWakeLock";
 import { useKboData } from "./hooks/useKboData";
 import { useCustomGameSync } from "./hooks/useCustomGameSync";
 import { useScarfData } from "./hooks/useScarfData";
@@ -88,6 +89,11 @@ export function App() {
   );
 
   const hasRows = !isLoading && !error && scarfRows.length > 0;
+  const [keepScreenOn, setKeepScreenOn] = useState(false);
+  const wakeLock = useGuideWakeLock(
+    keepScreenOn,
+    activeTab === "guide" && hasRows
+  );
   const emptyMessage =
     !isLoading && !error && scarfRows.length === 0
       ? "진행된 경기가 없습니다."
@@ -166,6 +172,15 @@ export function App() {
                   rows={scarfRows}
                   checked={state.checked}
                   onToggleCheck={handleToggleCheck}
+                  screenLock={
+                    wakeLock.supported
+                      ? {
+                          enabled: keepScreenOn,
+                          status: wakeLock.status,
+                          onChange: setKeepScreenOn
+                        }
+                      : undefined
+                  }
                 />
               ) : (
                 <p className={s.empty}>{emptyMessage}</p>
