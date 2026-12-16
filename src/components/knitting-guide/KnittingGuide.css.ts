@@ -100,3 +100,19 @@ export const swatch = style({
   border: "1px solid rgba(0, 0, 0, 0.1)",
   flexShrink: 0
 });
+
+export const screenLock = style({
+  display: "flex",
+  alignItems: "center",
+  gap: "0.4rem",
+  minHeight: 36,
+  fontSize: vars.fontSize.md,
+  cursor: "pointer"
+});
+
+export const screenStatus = style({
+  display: "block",
+  paddingBottom: "0.5rem",
+  fontSize: vars.fontSize.md,
+  color: vars.color.textLight
+});

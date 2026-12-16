@@ -8,9 +8,19 @@ type Props = {
   rows: ScarfRow[];
   checked: Record<string, boolean>;
   onToggleCheck: (gameKey: string) => void;
+  screenLock?: {
+    enabled: boolean;
+    status: string;
+    onChange: (enabled: boolean) => void;
+  };
 };
 
-export function KnittingGuide({ rows, checked, onToggleCheck }: Props) {
+export function KnittingGuide({
+  rows,
+  checked,
+  onToggleCheck,
+  screenLock
+}: Props) {
   const { doneCount, total, percentage } = useProgress(rows, checked);
 
   const { currentRow } = useCurrentRow(rows, checked);
@@ -54,6 +64,30 @@ export function KnittingGuide({ rows, checked, onToggleCheck }: Props) {
         ) : null}
       </div>
 
+      {screenLock && (
+        <div>
+          <label className={s.screenLock}>
+            <input
+              type="checkbox"
+              checked={screenLock.enabled}
+              onChange={event =>
+                screenLock.onChange(event.currentTarget.checked)
+              }
+            />
+            화면 꺼짐 방지
+          </label>
+          <span className={s.screenStatus} role="status">
+            {screenLock.enabled &&
+              (screenLock.status === "active"
+                ? "화면을 켜 두고 있어요."
+                : screenLock.status === "unavailable"
+                  ? "화면 꺼짐 방지가 적용되지 않았어요. 껐다가 다시 켜 보세요."
+                  : screenLock.status === "requesting"
+                    ? "화면 꺼짐 방지 요청 중…"
+                    : "화면 꺼짐 방지가 일시 중지됐어요.")}
+          </span>
+        </div>
+      )}
       <div ref={listRef} className={s.list}>
         {rows.map((r, i) => {
           const isChecked = Boolean(checked[r.rowKey]);
