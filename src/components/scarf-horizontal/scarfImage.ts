@@ -45,10 +45,10 @@ function drawScarf(
   ctx.fillStyle = theme.backgroundColor;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = theme.color;
-  ctx.font = `bold 54px ${theme.fontFamily}`;
+  ctx.font = `700 54px ${theme.fontFamily}`;
   ctx.fillText(`${season}  ${TEAM_NAMES[team]}`, 60, 83);
   ctx.textAlign = "right";
-  ctx.font = `34px ${theme.fontFamily}`;
+  ctx.font = `500 34px ${theme.fontFamily}`;
   ctx.fillText(series.map(s => seriesNames[s]).join(" · "), width + 60, 82);
   ctx.textAlign = "left";
   const { wins, draws, losses, cancels } = record;
@@ -72,7 +72,7 @@ function drawScarf(
     ctx.strokeRect(59.5, y - 0.5, edge(count) + 1, height + 1);
   }
 
-  ctx.font = `32px ${theme.fontFamily}`;
+  ctx.font = `500 32px ${theme.fontFamily}`;
   legend.forEach(({ color, label }, i) => {
     const x = 60 + (i % columns) * (width / columns);
     const y = legendTop + Math.floor(i / columns) * 60;
