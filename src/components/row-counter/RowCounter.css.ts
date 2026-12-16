@@ -1,5 +1,5 @@
+import { kboDetails, themeVars } from "../../styles/lagrange.css";
 import { style } from "@vanilla-extract/css";
-import { vars } from "../../styles/theme.css";
 
 export const container = style({
   display: "flex",
@@ -16,16 +16,16 @@ export const toggleSection = style({
 });
 
 export const toggleLabel = style({
-  fontSize: vars.fontSize.base,
-  color: vars.color.textPlaceholder,
+  fontSize: kboDetails.fontSize.base,
+  color: kboDetails.color.textPlaceholder,
   transition: "color 0.15s",
   "@media": {
-    "(min-width: 768px)": { fontSize: vars.fontSize.md }
+    "(min-width: 768px)": { fontSize: kboDetails.fontSize.md }
   }
 });
 
 export const toggleLabelActive = style({
-  color: vars.color.text,
+  color: themeVars.semantic.color.content.primary,
   fontWeight: 600
 });
 
@@ -34,10 +34,10 @@ export const colorDisplay = style({
   alignItems: "center",
   justifyContent: "center",
   gap: "0.5rem",
-  fontSize: vars.fontSize.lg,
-  color: vars.color.textLight,
+  fontSize: kboDetails.fontSize.lg,
+  color: themeVars.semantic.color.content.secondary,
   "@media": {
-    "(min-width: 768px)": { fontSize: vars.fontSize.xl }
+    "(min-width: 768px)": { fontSize: kboDetails.fontSize.xl }
   }
 });
 
@@ -45,8 +45,8 @@ export const swatch = style({
   display: "inline-block",
   width: 28,
   height: 28,
-  borderRadius: vars.radius.sm,
-  border: "1px solid rgba(0, 0, 0, 0.1)",
+  borderRadius: kboDetails.radius.sm,
+  border: kboDetails.softRule,
   flexShrink: 0,
   "@media": {
     "(min-width: 768px)": { width: 32, height: 32 }
@@ -75,14 +75,14 @@ export const counterButton = style({
   width: 48,
   height: 48,
   borderRadius: "50%",
-  border: `1px solid ${vars.color.border}`,
-  background: vars.color.white,
+  border: `1px solid ${kboDetails.color.border}`,
+  background: themeVars.semantic.color.surface.raised,
   fontSize: "1.4rem",
-  color: vars.color.text,
+  color: themeVars.semantic.color.content.primary,
   cursor: "pointer",
   transition: "background 0.1s",
   userSelect: "none",
-  ":hover": { background: vars.color.hoverBg },
+  ":hover": { background: themeVars.semantic.color.selection.surface },
   ":disabled": {
     opacity: 0.3,
     cursor: "default"
@@ -105,23 +105,23 @@ export const counterNum = style({
   fontSize: "2.5rem",
   fontWeight: 700,
   lineHeight: 1.1,
-  color: vars.color.text
+  color: themeVars.semantic.color.content.primary
 });
 
 export const counterUnit = style({
-  fontSize: vars.fontSize.base,
-  color: vars.color.textMuted,
+  fontSize: kboDetails.fontSize.base,
+  color: kboDetails.color.textMuted,
   marginTop: "0.1rem"
 });
 
 export const totalText = style({
-  fontSize: vars.fontSize.base,
-  color: vars.color.textMuted,
+  fontSize: kboDetails.fontSize.base,
+  color: kboDetails.color.textMuted,
   padding: "8px 0"
 });
 
 export const stitchSection = style({
-  borderTop: `1px solid ${vars.color.border}`,
+  borderTop: `1px solid ${kboDetails.color.border}`,
   paddingTop: "1rem",
   display: "flex",
   flexDirection: "column",
@@ -141,12 +141,12 @@ export const radioGroup = style({
 
 export const stitchType = style({
   textAlign: "center",
-  fontSize: vars.fontSize.xl,
+  fontSize: kboDetails.fontSize.xl,
   fontWeight: 600,
-  color: vars.color.text,
+  color: themeVars.semantic.color.content.primary,
   padding: "0.3rem 0",
   "@media": {
-    "(min-width: 768px)": { fontSize: vars.fontSize["2xl"] }
+    "(min-width: 768px)": { fontSize: kboDetails.fontSize["2xl"] }
   }
 });
 

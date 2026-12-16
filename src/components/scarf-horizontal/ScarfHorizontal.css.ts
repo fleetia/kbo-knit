@@ -1,11 +1,11 @@
+import { kboDetails } from "../../styles/lagrange.css";
 import { style } from "@vanilla-extract/css";
-import { vars } from "../../styles/theme.css";
 import { frame } from "../../styles/frame.css";
 
 export const container = style([
   frame,
   {
-    borderRadius: vars.radius.lg,
+    borderRadius: kboDetails.radius.lg,
     padding: "1rem"
   }
 ]);
@@ -13,9 +13,9 @@ export const container = style([
 export const scarf = style({
   display: "flex",
   height: 48,
-  borderRadius: vars.radius.md,
+  borderRadius: kboDetails.radius.md,
   overflow: "hidden",
-  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.06)",
+  boxShadow: kboDetails.cardShadow,
   width: "100%"
 });
 
@@ -25,6 +25,6 @@ export const col = style({
 });
 
 export const empty = style({
-  background: vars.color.border,
+  background: kboDetails.color.border,
   opacity: 0.3
 });

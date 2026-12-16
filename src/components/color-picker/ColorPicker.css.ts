@@ -1,22 +1,22 @@
+import { kboDetails } from "../../styles/lagrange.css";
 import { style } from "@vanilla-extract/css";
-import { vars } from "../../styles/theme.css";
 import { fieldFrame } from "../../styles/frame.css";
 
 export const group = style([
   fieldFrame,
   {
     position: "relative",
-    borderRadius: vars.radius.lg,
+    borderRadius: kboDetails.radius.lg,
     padding: "1rem",
     "@media": { "(min-width: 768px)": { padding: "1.2rem 1.5rem" } }
   }
 ]);
 
 export const sectionLabel = style({
-  fontSize: vars.fontSize.base,
-  color: vars.color.textPlaceholder,
+  fontSize: kboDetails.fontSize.base,
+  color: kboDetails.color.textPlaceholder,
   paddingBottom: 4,
-  borderBottom: `1px solid ${vars.color.border}`,
+  borderBottom: `1px solid ${kboDetails.color.border}`,
   marginBottom: 4
 });
 

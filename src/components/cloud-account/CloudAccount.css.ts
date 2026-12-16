@@ -1,14 +1,17 @@
+import { kboDetails, themeVars } from "../../styles/lagrange.css";
 import { style } from "@vanilla-extract/css";
-import { vars } from "../../styles/theme.css";
 
 export const container = style({
   display: "grid",
   gap: "0.6rem",
   paddingBottom: "1rem",
-  borderBottom: `1px solid ${vars.color.border}`
+  borderBottom: `1px solid ${kboDetails.color.border}`
 });
-export const heading = style({ fontSize: vars.fontSize.xl });
-export const status = style({ color: vars.color.textMuted, lineHeight: 1.6 });
+export const heading = style({ fontSize: kboDetails.fontSize.xl });
+export const status = style({
+  color: kboDetails.color.textMuted,
+  lineHeight: 1.6
+});
 export const actions = style({
   display: "flex",
   flexWrap: "wrap",
@@ -16,7 +19,7 @@ export const actions = style({
   alignItems: "center"
 });
 export const action = style({
-  color: vars.color.text,
+  color: themeVars.semantic.color.content.primary,
   textDecoration: "underline",
   textUnderlineOffset: "0.2em",
   cursor: "pointer",

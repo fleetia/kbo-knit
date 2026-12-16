@@ -1,5 +1,5 @@
+import { kboDetails } from "../../styles/lagrange.css";
 import { style } from "@vanilla-extract/css";
-import { vars } from "../../styles/theme.css";
 import { fieldFrame } from "../../styles/frame.css";
 
 export const group = style([
@@ -7,7 +7,7 @@ export const group = style([
   {
     display: "flex",
     flexDirection: "column",
-    borderRadius: vars.radius.lg,
+    borderRadius: kboDetails.radius.lg,
     padding: "1rem",
     "@media": { "(min-width: 768px)": { padding: "1.2rem 1.5rem" } }
   }
