@@ -20,7 +20,11 @@ type AppActions = {
   setAwaySame: (awaySame: boolean) => void;
   toggleSeries: (series: SeriesType) => void;
   setColor: (key: keyof AppState["colors"], value: string) => void;
-  toggleChecked: (gameKey: string, allRowKeys?: string[]) => void;
+  toggleChecked: (
+    gameKey: string,
+    allRowKeys?: string[],
+    trackUndo?: boolean
+  ) => (() => boolean) | undefined;
   setRowMode: (mode: RowMode) => void;
   setRowCount: (count: number) => void;
   setCancelRowCount: (count: number) => void;
@@ -32,6 +36,17 @@ type AppActions = {
   removeCustomGame: (gameKey: string) => void;
   scarfColors: ScarfColors;
 };
+
+export function knittingScope(state: AppState): string {
+  return JSON.stringify([
+    state.season,
+    state.team,
+    [...state.series].sort(),
+    state.rowMode,
+    state.rowCount,
+    state.cancelRowCount
+  ]);
+}
 
 export function useAppState(): [
   AppState,
@@ -134,7 +149,8 @@ export function useAppState(): [
   );
 
   const toggleChecked = useCallback(
-    (gameKey: string, allRowKeys?: string[]) =>
+    (gameKey: string, allRowKeys?: string[], trackUndo = false) => {
+      let undo: (() => boolean) | undefined;
       setState(prev => {
         const wasChecked = prev.checked[gameKey];
 
@@ -162,9 +178,42 @@ export function useAppState(): [
               ...Object.fromEntries([...keysToToggle].map(k => [k, true]))
             };
 
+        if (trackUndo) {
+          const changedKeys = [...keysToToggle].filter(
+            key => Boolean(prev.checked[key]) !== Boolean(checked[key])
+          );
+          const account = store.getSnapshot().account?.sub;
+          let used = false;
+          undo = () => {
+            if (used || store.getSnapshot().account?.sub !== account)
+              return false;
+            used = true;
+            let restored = false;
+            setState(current => {
+              if (
+                knittingScope(current) !== knittingScope(prev) ||
+                changedKeys.some(key => current.checked[key] !== checked[key])
+              )
+                return current;
+              const restoredChecks = { ...current.checked };
+              for (const key of changedKeys) {
+                if (Object.hasOwn(prev.checked, key)) {
+                  restoredChecks[key] = prev.checked[key];
+                } else {
+                  delete restoredChecks[key];
+                }
+              }
+              restored = true;
+              return { ...current, checked: restoredChecks };
+            });
+            return restored;
+          };
+        }
         return { ...prev, checked };
-      }),
-    [setState]
+      });
+      return undo;
+    },
+    [setState, store]
   );
 
   const setActiveTab = useCallback(

@@ -1,0 +1,66 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import data from "../data/2026.json";
+import { App } from "../src/App";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  localStorage.clear();
+});
+
+it("restores only the last knitting guide change, including every affected row", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: string) =>
+      input.startsWith("/data/")
+        ? Response.json(data)
+        : new Response(null, { status: 401 })
+    )
+  );
+  render(<App />);
+  const go = async (name: string) =>
+    fireEvent.click(await screen.findByRole("tab", { name }));
+  await go("뜨개 가이드");
+  const rows = screen.getAllByRole<HTMLInputElement>("checkbox");
+  fireEvent.click(rows[3]);
+  fireEvent.click(rows[5]);
+  fireEvent.click(screen.getByRole("button", { name: "되돌리기" }));
+  expect(rows.slice(0, 7).map(row => row.checked)).toEqual([
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+  ]);
+  expect(document.activeElement).toBe(rows[5]);
+  expect(screen.queryByRole("button", { name: "되돌리기" })).toBeNull();
+  fireEvent.click(rows[1]);
+  expect(rows.slice(0, 7).map(row => row.checked)).toEqual([
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ]);
+  fireEvent.keyDown(rows[1], { key: "z", ctrlKey: true });
+  expect(rows.slice(0, 7).map(row => row.checked)).toEqual([
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+  ]);
+  fireEvent.click(rows[4]);
+  await go("목도리 패턴");
+  await go("뜨개 가이드");
+  expect(screen.queryByRole("button", { name: "되돌리기" })).toBeNull();
+  expect(screen.getAllByRole<HTMLInputElement>("checkbox")[4].checked).toBe(
+    true
+  );
+});
