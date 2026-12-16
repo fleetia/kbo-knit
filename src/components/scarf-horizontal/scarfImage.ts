@@ -84,7 +84,12 @@ export async function saveScarf(details: ScarfDetails, legend: LegendItem[]) {
   const url = canvas.toDataURL("image/png");
   if (!url.startsWith("data:image/png;base64,"))
     throw new Error("PNG unavailable");
-  if (navigator.share && navigator.canShare && typeof File !== "undefined") {
+  if (
+    window.matchMedia("(hover: none)").matches &&
+    navigator.share &&
+    navigator.canShare &&
+    typeof File !== "undefined"
+  ) {
     try {
       const bytes = Uint8Array.from(atob(url.split(",")[1]), c =>
         c.charCodeAt(0)

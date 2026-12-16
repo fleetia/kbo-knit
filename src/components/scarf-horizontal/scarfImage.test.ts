@@ -44,7 +44,11 @@ const details: ScarfDetails = {
 };
 const legend = buildLegend(colors, false);
 
-function mockBrowser(canShare: boolean) {
+function mockBrowser(canShare: boolean, touch = true) {
+  vi.stubGlobal(
+    "matchMedia",
+    vi.fn(() => ({ matches: touch }))
+  );
   const share = vi.fn().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", { canShare: () => canShare, share });
   const stripes: string[] = [];
@@ -88,6 +92,13 @@ it("downloads all expanded rows but counts each game once", async () => {
   expect(download.mock.contexts[0]).toMatchObject({
     download: "kbo-knit-2025-LG.png"
   });
+});
+
+it("downloads on desktop even if file sharing is supported", async () => {
+  const { share, download } = mockBrowser(true, false);
+  await saveScarf(details, legend);
+  expect(share).not.toHaveBeenCalled();
+  expect(download).toHaveBeenCalledOnce();
 });
 
 it("shares a PNG file without starting a second download", async () => {
