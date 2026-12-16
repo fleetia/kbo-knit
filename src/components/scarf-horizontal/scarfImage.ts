@@ -11,6 +11,13 @@ export type ScarfDetails = {
   record: ReturnType<typeof countResults>;
 };
 
+export type ScarfImageTheme = {
+  backgroundColor: string;
+  color: string;
+  borderColor: string;
+  fontFamily: string;
+};
+
 const seriesNames: Record<SeriesType, string> = {
   PRESEASON: "시범",
   REGULAR_SEASON: "정규",
@@ -19,7 +26,8 @@ const seriesNames: Record<SeriesType, string> = {
 
 function drawScarf(
   { season, team, series, rows, record }: ScarfDetails,
-  legend: LegendItem[]
+  legend: LegendItem[],
+  theme: ScarfImageTheme
 ) {
   const canvas = document.createElement("canvas");
   // Wrap long score-based patterns instead of losing thin stripes to rounding.
@@ -34,13 +42,13 @@ function drawScarf(
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
 
-  ctx.fillStyle = "#faf9f6";
+  ctx.fillStyle = theme.backgroundColor;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#202124";
-  ctx.font = "bold 54px sans-serif";
+  ctx.fillStyle = theme.color;
+  ctx.font = `bold 54px ${theme.fontFamily}`;
   ctx.fillText(`${season}  ${TEAM_NAMES[team]}`, 60, 83);
   ctx.textAlign = "right";
-  ctx.font = "34px sans-serif";
+  ctx.font = `34px ${theme.fontFamily}`;
   ctx.fillText(series.map(s => seriesNames[s]).join(" · "), width + 60, 82);
   ctx.textAlign = "left";
   const { wins, draws, losses, cancels } = record;
@@ -51,7 +59,7 @@ function drawScarf(
     145
   );
 
-  ctx.strokeStyle = "#b5b5b5";
+  ctx.strokeStyle = theme.borderColor;
   const edge = (i: number) => Math.round((i * width) / perBand);
   for (let b = 0; b < bands; b++) {
     const y = 190 + b * (height + 20);
@@ -64,22 +72,26 @@ function drawScarf(
     ctx.strokeRect(59.5, y - 0.5, edge(count) + 1, height + 1);
   }
 
-  ctx.font = "32px sans-serif";
+  ctx.font = `32px ${theme.fontFamily}`;
   legend.forEach(({ color, label }, i) => {
     const x = 60 + (i % columns) * (width / columns);
     const y = legendTop + Math.floor(i / columns) * 60;
     ctx.fillStyle = color;
     ctx.fillRect(x, y, 34, 34);
     ctx.strokeRect(x, y, 34, 34);
-    ctx.fillStyle = "#202124";
+    ctx.fillStyle = theme.color;
     ctx.fillText(label, x + 50, y + 28);
   });
   return canvas;
 }
 
-export async function saveScarf(details: ScarfDetails, legend: LegendItem[]) {
+export async function saveScarf(
+  details: ScarfDetails,
+  legend: LegendItem[],
+  theme: ScarfImageTheme
+) {
   const name = `kbo-knit-${details.season}-${details.team}.png`;
-  const canvas = drawScarf(details, legend);
+  const canvas = drawScarf(details, legend, theme);
   // Keep file sharing within the original tap's transient user activation.
   const url = canvas.toDataURL("image/png");
   if (!url.startsWith("data:image/png;base64,"))

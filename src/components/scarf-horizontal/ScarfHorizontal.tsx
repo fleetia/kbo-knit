@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Section, SectionHeader } from "@fleetia/lagrange";
 
 import { saveScarf, type ScarfDetails } from "./scarfImage";
@@ -25,6 +25,7 @@ export function ScarfHorizontal({
   season,
   record
 }: Props) {
+  const previewRef = useRef<HTMLElement>(null);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const legend = buildLegend(colors, awaySame, showCancelLegend);
@@ -34,10 +35,19 @@ export function ScarfHorizontal({
     : 0;
 
   async function handleSave() {
+    const preview = previewRef.current;
+    if (!preview) return;
     setSaving(true);
     setFailed(false);
     try {
-      await saveScarf({ rows, season, team, series, record }, legend);
+      const { backgroundColor, color, borderTopColor, fontFamily } =
+        getComputedStyle(preview);
+      await saveScarf({ rows, season, team, series, record }, legend, {
+        backgroundColor,
+        color,
+        borderColor: borderTopColor,
+        fontFamily
+      });
     } catch {
       setFailed(true);
     } finally {
@@ -46,7 +56,11 @@ export function ScarfHorizontal({
   }
 
   return (
-    <Section aria-label="가로 미리보기" className={s.container}>
+    <Section
+      ref={previewRef}
+      aria-label="가로 미리보기"
+      className={s.container}
+    >
       <SectionHeader
         title="가로 미리보기"
         headingVariant="subsection"

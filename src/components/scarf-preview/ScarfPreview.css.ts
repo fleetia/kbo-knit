@@ -29,6 +29,13 @@ export const scarf = style({
 export const row = style({
   display: "flex",
   height: 10,
+  appearance: "none",
+  WebkitAppearance: "none",
+  boxSizing: "border-box",
+  textAlign: "inherit",
+  minWidth: 0,
+  minHeight: 0,
+  margin: 0,
   border: 0,
   padding: 0,
   background: "transparent",

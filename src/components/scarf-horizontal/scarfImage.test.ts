@@ -43,6 +43,12 @@ const details: ScarfDetails = {
   record: countResults(games)
 };
 const legend = buildLegend(colors, false);
+const theme = {
+  backgroundColor: "rgb(255, 255, 255)",
+  color: "rgb(51, 51, 51)",
+  borderColor: "rgb(221, 221, 221)",
+  fontFamily: "system-ui, sans-serif"
+};
 
 function mockBrowser(canShare: boolean, touch = true) {
   vi.stubGlobal(
@@ -79,7 +85,7 @@ afterEach(() => {
 
 it("downloads all expanded rows but counts each game once", async () => {
   const { share, download, stripes, ctx } = mockBrowser(false);
-  await saveScarf(details, legend);
+  await saveScarf(details, legend, theme);
   expect(stripes).toEqual(["#123456", "#123456", "#123456", "#abcdef"]);
   expect(ctx.fillText.mock.calls.map(([label]) => label)).toEqual([
     "2025  LG 트윈스",
@@ -96,14 +102,14 @@ it("downloads all expanded rows but counts each game once", async () => {
 
 it("downloads on desktop even if file sharing is supported", async () => {
   const { share, download } = mockBrowser(true, false);
-  await saveScarf(details, legend);
+  await saveScarf(details, legend, theme);
   expect(share).not.toHaveBeenCalled();
   expect(download).toHaveBeenCalledOnce();
 });
 
 it("shares a PNG file without starting a second download", async () => {
   const { share, download } = mockBrowser(true);
-  await saveScarf(details, legend);
+  await saveScarf(details, legend, theme);
   expect(share).toHaveBeenCalledWith({
     files: [
       expect.objectContaining({
@@ -120,8 +126,8 @@ it("respects cancellation and only falls back on an actual sharing failure", asy
   share
     .mockRejectedValueOnce(new DOMException("Cancelled", "AbortError"))
     .mockRejectedValueOnce(new Error("Unavailable"));
-  await saveScarf(details, legend);
+  await saveScarf(details, legend, theme);
   expect(download).not.toHaveBeenCalled();
-  await saveScarf(details, legend);
+  await saveScarf(details, legend, theme);
   expect(download).toHaveBeenCalledOnce();
 });

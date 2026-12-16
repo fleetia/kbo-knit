@@ -1,3 +1,4 @@
+import { Button } from "@fleetia/lagrange";
 import { useLayoutEffect, useRef } from "react";
 import { useCurrentRow } from "../../hooks/useCurrentRow";
 import type { ScarfRow } from "../../types/game.types";
@@ -39,8 +40,10 @@ export function KnittingGuide({ rows, checked, onToggleCheck }: Props) {
           {doneCount} / {total}단 완료 ({percentage}%)
         </span>
         {next ? (
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="compact"
             className={s.resume}
             onClick={() => {
               scrollToNext();
@@ -48,7 +51,7 @@ export function KnittingGuide({ rows, checked, onToggleCheck }: Props) {
             }}
           >
             다음 단: {currentRow + 1}단 ({next.date} vs {next.opponent})
-          </button>
+          </Button>
         ) : total > 0 ? (
           <span role="status">모든 단을 완성했어요!</span>
         ) : null}
