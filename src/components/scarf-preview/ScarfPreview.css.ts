@@ -29,10 +29,22 @@ export const scarf = style({
 export const row = style({
   display: "flex",
   height: 10,
+  border: 0,
+  padding: 0,
+  background: "transparent",
+  font: "inherit",
   cursor: "pointer",
   transition: "height 0.15s, opacity 0.15s",
   selectors: {
-    "&:hover": { height: 24 }
+    "&:hover": { height: 24 },
+    "&:focus-visible": {
+      height: 28,
+      outline: `2px solid ${vars.color.textDark}`,
+      outlineOffset: -2,
+      position: "relative",
+      zIndex: 1,
+      opacity: 1
+    }
   },
   "@media": {
     "(min-width: 768px)": { height: 12 }
@@ -75,7 +87,7 @@ export const tooltip = style({
   pointerEvents: "none"
 });
 
-globalStyle(`${row}:hover ${tooltip}`, {
+globalStyle(`${row}:hover ${tooltip}, ${row}:focus-visible ${tooltip}`, {
   display: "block"
 });
 

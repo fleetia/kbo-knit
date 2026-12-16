@@ -5,6 +5,8 @@ export const container = style({});
 
 export const header = style({
   display: "flex",
+  flexWrap: "wrap",
+  gap: "0.5rem",
   justifyContent: "space-between",
   alignItems: "center",
   marginBottom: "0.6rem"
@@ -15,7 +17,25 @@ export const progress = style({
   color: vars.color.textMuted
 });
 
+export const resume = style({
+  color: vars.color.white,
+  background: vars.color.activeBg,
+  border: 0,
+  borderRadius: vars.radius.md,
+  fontSize: vars.fontSize.md,
+  padding: "0.65rem 0.8rem",
+  cursor: "pointer",
+  wordBreak: "keep-all"
+});
+
+export const current = style({
+  background: vars.color.hoverBg,
+  boxShadow: `inset 3px 0 ${vars.color.accent}`,
+  fontWeight: 700
+});
+
 export const list = style({
+  position: "relative",
   fontSize: vars.fontSize.base,
   lineHeight: 1.6,
   color: vars.color.textLight,
