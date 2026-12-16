@@ -40,10 +40,9 @@ export function ScarfHorizontal({
     setSaving(true);
     setFailed(false);
     try {
-      const { backgroundColor, color, borderTopColor, fontFamily } =
-        getComputedStyle(preview);
+      const { color, borderTopColor, fontFamily } = getComputedStyle(preview);
       await saveScarf({ rows, season, team, series, record }, legend, {
-        backgroundColor,
+        backgroundColor: getComputedStyle(document.body).backgroundColor,
         color,
         borderColor: borderTopColor,
         fontFamily
