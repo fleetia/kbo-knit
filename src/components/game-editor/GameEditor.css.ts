@@ -1,5 +1,5 @@
+import { kboDetails, themeVars } from "../../styles/lagrange.css";
 import { style } from "@vanilla-extract/css";
-import { vars } from "../../styles/theme.css";
 
 export const addButton = style({
   display: "flex",
@@ -9,15 +9,15 @@ export const addButton = style({
   width: "100%",
   padding: "0.6rem",
   background: "none",
-  border: `1px dashed ${vars.color.text}`,
+  border: `1px dashed ${themeVars.semantic.color.content.primary}`,
   borderRadius: "4px",
-  color: vars.color.text,
-  fontSize: vars.fontSize.md,
+  color: themeVars.semantic.color.content.primary,
+  fontSize: kboDetails.fontSize.md,
   cursor: "pointer",
   transition: "all 0.15s",
   ":hover": {
-    background: vars.color.text,
-    color: vars.color.white
+    background: themeVars.semantic.color.content.primary,
+    color: themeVars.semantic.color.surface.raised
   }
 });
 
@@ -34,11 +34,11 @@ export const row = style({
 
 export const submitButton = style({
   padding: "0.5rem 1rem",
-  background: vars.color.text,
-  color: vars.color.white,
+  background: themeVars.semantic.color.content.primary,
+  color: themeVars.semantic.color.surface.raised,
   border: "none",
   borderRadius: "4px",
-  fontSize: vars.fontSize.md,
+  fontSize: kboDetails.fontSize.md,
   cursor: "pointer",
   fontWeight: 600,
   transition: "opacity 0.15s",
@@ -63,9 +63,9 @@ export const listItem = style({
   alignItems: "center",
   justifyContent: "space-between",
   padding: "0.5rem 0.6rem",
-  border: `1px solid ${vars.color.text}`,
+  border: `1px solid ${themeVars.semantic.color.content.primary}`,
   borderRadius: "4px",
-  fontSize: vars.fontSize.md
+  fontSize: kboDetails.fontSize.md
 });
 
 export const listInfo = style({
@@ -75,31 +75,31 @@ export const listInfo = style({
 });
 
 export const listDate = style({
-  fontSize: vars.fontSize.sm,
-  color: vars.color.textLight
+  fontSize: kboDetails.fontSize.sm,
+  color: themeVars.semantic.color.content.secondary
 });
 
 export const deleteButton = style({
   background: "none",
   border: "none",
-  color: vars.color.text,
+  color: themeVars.semantic.color.content.primary,
   cursor: "pointer",
-  fontSize: vars.fontSize.lg,
+  fontSize: kboDetails.fontSize.lg,
   padding: "0.2rem 0.4rem",
   ":hover": {
-    color: vars.color.error
+    color: themeVars.semantic.color.status.critical
   }
 });
 
 export const divider = style({
-  borderTop: `1px solid ${vars.color.text}`,
+  borderTop: `1px solid ${themeVars.semantic.color.content.primary}`,
   margin: "0.5rem 0",
   padding: 0
 });
 
 export const sectionTitle = style({
-  fontSize: vars.fontSize.sm,
+  fontSize: kboDetails.fontSize.sm,
   fontWeight: 600,
-  color: vars.color.text,
+  color: themeVars.semantic.color.content.primary,
   margin: 0
 });

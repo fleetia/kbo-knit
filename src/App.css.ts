@@ -1,6 +1,6 @@
+import { kboDetails } from "./styles/lagrange.css";
 import { style } from "@vanilla-extract/css";
 import { themeVars } from "@fleetia/lagrange/theme";
-import { vars } from "./styles/theme.css";
 
 export const app = style({
   display: "grid",
@@ -14,19 +14,19 @@ export const app = style({
 });
 
 export const title = style({
-  fontSize: vars.fontSize["4xl"],
+  fontSize: kboDetails.fontSize["4xl"],
   letterSpacing: "normal",
   "@media": {
-    "(min-width: 768px)": { fontSize: vars.fontSize["5xl"] }
+    "(min-width: 768px)": { fontSize: kboDetails.fontSize["5xl"] }
   }
 });
 
 export const subtitle = style({
-  color: vars.color.textMuted,
-  fontSize: vars.fontSize.md,
+  color: kboDetails.color.textMuted,
+  fontSize: kboDetails.fontSize.md,
   marginTop: "-0.8rem",
   "@media": {
-    "(min-width: 768px)": { fontSize: vars.fontSize.xl }
+    "(min-width: 768px)": { fontSize: kboDetails.fontSize.xl }
   }
 });
 
@@ -68,7 +68,7 @@ export const tabPanel = style({
   borderTop: 0,
   backgroundColor: themeVars.semantic.color.surface.raised,
   padding: "1rem",
-  color: vars.color.text
+  color: themeVars.semantic.color.content.primary
 });
 
 export const settings = style({
@@ -84,32 +84,32 @@ export const settings = style({
 
 export const loading = style({
   textAlign: "center",
-  color: vars.color.textMuted,
+  color: kboDetails.color.textMuted,
   padding: "2rem 0",
-  fontSize: vars.fontSize.xl
+  fontSize: kboDetails.fontSize.xl
 });
 
 export const error = style({
   textAlign: "center",
-  color: vars.color.error,
+  color: themeVars.semantic.color.status.critical,
   padding: "2rem 0",
-  fontSize: vars.fontSize.xl
+  fontSize: kboDetails.fontSize.xl
 });
 
 export const empty = style({
   textAlign: "center",
-  color: vars.color.textPlaceholder,
+  color: kboDetails.color.textPlaceholder,
   padding: "3rem 0",
-  fontSize: vars.fontSize.xl
+  fontSize: kboDetails.fontSize.xl
 });
 
 export const footer = style({
   marginTop: "2rem",
   padding: "1.5rem 0",
-  borderTop: `1px solid ${vars.color.border}`,
+  borderTop: `1px solid ${kboDetails.color.border}`,
   textAlign: "center",
-  fontSize: vars.fontSize.md,
-  color: vars.color.textPlaceholder,
+  fontSize: kboDetails.fontSize.md,
+  color: kboDetails.color.textPlaceholder,
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
@@ -122,9 +122,9 @@ export const footerIcons = style({
 });
 
 export const footerLink = style({
-  color: vars.color.textPlaceholder,
+  color: kboDetails.color.textPlaceholder,
   textDecoration: "none",
-  ":hover": { color: vars.color.textLight }
+  ":hover": { color: themeVars.semantic.color.content.secondary }
 });
 
 export const footerCredits = style({

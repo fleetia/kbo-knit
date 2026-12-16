@@ -1,5 +1,5 @@
+import { kboDetails, themeVars } from "../../styles/lagrange.css";
 import { style, globalStyle } from "@vanilla-extract/css";
-import { vars } from "../../styles/theme.css";
 
 export const container = style({});
 
@@ -11,19 +11,19 @@ export const header = style({
 });
 
 export const stats = style({
-  fontSize: vars.fontSize.base,
-  color: vars.color.textMuted,
+  fontSize: kboDetails.fontSize.base,
+  color: kboDetails.color.textMuted,
   "@media": {
-    "(min-width: 768px)": { fontSize: vars.fontSize.md }
+    "(min-width: 768px)": { fontSize: kboDetails.fontSize.md }
   }
 });
 
 export const scarf = style({
   display: "flex",
   flexDirection: "column",
-  borderRadius: vars.radius.md,
+  borderRadius: kboDetails.radius.md,
   overflow: "hidden",
-  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.06)"
+  boxShadow: kboDetails.cardShadow
 });
 
 export const row = style({
@@ -46,7 +46,7 @@ export const row = style({
     "&:hover": { height: 24 },
     "&:focus-visible": {
       height: 28,
-      outline: `2px solid ${vars.color.textDark}`,
+      outline: `2px solid ${kboDetails.color.textDark}`,
       outlineOffset: -2,
       position: "relative",
       zIndex: 1,
@@ -87,9 +87,9 @@ export const tooltip = style({
   position: "absolute",
   left: "50%",
   transform: "translateX(-50%)",
-  fontSize: vars.fontSize.xs,
-  color: vars.color.white,
-  textShadow: "0 1px 2px rgba(0, 0, 0, 0.5)",
+  fontSize: kboDetails.fontSize.xs,
+  color: themeVars.semantic.color.surface.raised,
+  textShadow: kboDetails.labelShadow,
   whiteSpace: "nowrap",
   pointerEvents: "none"
 });

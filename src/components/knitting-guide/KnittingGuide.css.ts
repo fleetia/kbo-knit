@@ -1,6 +1,6 @@
+import { kboDetails } from "../../styles/lagrange.css";
 import { themeVars } from "@fleetia/lagrange/theme";
 import { style } from "@vanilla-extract/css";
-import { vars } from "../../styles/theme.css";
 
 export const container = style({});
 
@@ -14,8 +14,8 @@ export const header = style({
 });
 
 export const progress = style({
-  fontSize: vars.fontSize.base,
-  color: vars.color.textMuted
+  fontSize: kboDetails.fontSize.base,
+  color: kboDetails.color.textMuted
 });
 
 export const resume = style({
@@ -32,15 +32,15 @@ export const current = style({
 
 export const list = style({
   position: "relative",
-  fontSize: vars.fontSize.base,
+  fontSize: kboDetails.fontSize.base,
   lineHeight: 1.6,
-  color: vars.color.textLight,
+  color: themeVars.semantic.color.content.secondary,
   fontFamily: "monospace",
   maxHeight: "60vh",
   overflowY: "auto",
   WebkitOverflowScrolling: "touch",
   "@media": {
-    "(min-width: 768px)": { fontSize: vars.fontSize.md, maxHeight: 500 }
+    "(min-width: 768px)": { fontSize: kboDetails.fontSize.md, maxHeight: 500 }
   }
 });
 
@@ -49,12 +49,12 @@ export const row = style({
   alignItems: "center",
   gap: "0.4rem",
   padding: "0.3rem",
-  borderRadius: vars.radius.sm,
+  borderRadius: kboDetails.radius.sm,
   transition: "background 0.1s",
   cursor: "pointer",
   minHeight: 32,
   selectors: {
-    "&:active": { background: vars.color.hoverBg }
+    "&:active": { background: themeVars.semantic.color.selection.surface }
   },
   "@media": {
     "(min-width: 768px)": {
@@ -73,7 +73,7 @@ export const checkbox = style({
   width: 18,
   height: 18,
   cursor: "pointer",
-  accentColor: vars.color.accent,
+  accentColor: themeVars.semantic.color.interaction.focus,
   flexShrink: 0,
   "@media": {
     "(min-width: 768px)": { width: 16, height: 16 }
@@ -83,9 +83,9 @@ export const checkbox = style({
 export const rowNum = style({
   width: 24,
   textAlign: "right",
-  color: vars.color.textFaint,
+  color: kboDetails.color.textFaint,
   flexShrink: 0,
-  fontSize: vars.fontSize.sm
+  fontSize: kboDetails.fontSize.sm
 });
 
 export const swatch = style({
@@ -93,6 +93,6 @@ export const swatch = style({
   width: 12,
   height: 12,
   borderRadius: 2,
-  border: "1px solid rgba(0, 0, 0, 0.1)",
+  border: kboDetails.softRule,
   flexShrink: 0
 });
