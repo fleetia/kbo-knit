@@ -1,3 +1,4 @@
+import { themeVars } from "@fleetia/lagrange/theme";
 import { style } from "@vanilla-extract/css";
 import { vars } from "../../styles/theme.css";
 
@@ -18,20 +19,14 @@ export const progress = style({
 });
 
 export const resume = style({
-  color: vars.color.white,
-  background: vars.color.activeBg,
-  border: 0,
-  borderRadius: vars.radius.md,
-  fontSize: vars.fontSize.md,
-  padding: "0.65rem 0.8rem",
-  cursor: "pointer",
+  maxWidth: "100%",
+  whiteSpace: "normal",
+  textAlign: "start",
   wordBreak: "keep-all"
 });
 
 export const current = style({
-  background: vars.color.hoverBg,
-  boxShadow: `inset 3px 0 ${vars.color.accent}`,
-  fontWeight: 700
+  background: themeVars.semantic.color.selection.surface
 });
 
 export const list = style({
