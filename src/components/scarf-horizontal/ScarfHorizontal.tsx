@@ -3,7 +3,7 @@ import { Button, Section, SectionHeader } from "@fleetia/lagrange";
 
 import { saveScarf, type ScarfDetails } from "./scarfImage";
 import type { ScarfColors } from "../../types/game.types";
-import { buildLegend } from "../../utils/legendUtils";
+import { buildLegend, countLegendRows } from "../../utils/legendUtils";
 import { Legend } from "../legend/Legend";
 import * as s from "./ScarfHorizontal.css";
 
@@ -11,6 +11,7 @@ const REGULAR_SEASON_GAMES = 144;
 
 type Props = ScarfDetails & {
   colors: ScarfColors;
+  checked: Record<string, boolean>;
   awaySame: boolean;
   showCancelLegend?: boolean;
 };
@@ -18,6 +19,7 @@ type Props = ScarfDetails & {
 export function ScarfHorizontal({
   rows,
   colors,
+  checked,
   awaySame,
   series,
   showCancelLegend,
@@ -80,7 +82,7 @@ export function ScarfHorizontal({
           ))}
       </div>
 
-      <Legend items={legend} />
+      <Legend items={countLegendRows(legend, rows, checked)} />
     </Section>
   );
 }

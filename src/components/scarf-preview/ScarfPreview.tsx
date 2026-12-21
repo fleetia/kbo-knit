@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import type { ScarfRow, ScarfColors } from "../../types/game.types";
 import { RESULT_LABELS } from "../../constants/teams";
-import { buildLegend } from "../../utils/legendUtils";
+import { buildLegend, countLegendRows } from "../../utils/legendUtils";
 import { Legend } from "../legend/Legend";
 import * as s from "./ScarfPreview.css";
 
@@ -87,7 +87,7 @@ export function ScarfPreview({
         })}
       </div>
 
-      <Legend items={legend} />
+      <Legend items={countLegendRows(legend, rows, checked)} />
     </div>
   );
 }
