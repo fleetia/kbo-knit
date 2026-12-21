@@ -1,7 +1,9 @@
 import { Radio, RadioGroup, Switch, VisuallyHidden } from "@fleetia/lagrange";
+import { rowCounterHint, yarnColorName } from "../../utils/rowCounterHint";
 import { useCurrentRow } from "../../hooks/useCurrentRow";
 import type { CheckTiming, ScarfRow } from "../../types/game.types";
 import * as s from "./RowCounter.css";
+import * as extra from "./RowCounterExtras.css";
 
 type Props = {
   rows: ScarfRow[];
@@ -28,6 +30,7 @@ export function RowCounter({
 }: Props) {
   const { currentRow, isAllDone } = useCurrentRow(rows, checked);
 
+  const hint = !isAllDone ? rowCounterHint(rows, currentRow) : undefined;
   const displayRow = currentRow + 1;
   const currentRowData = rows[currentRow] ?? rows[rows.length - 1];
 
@@ -87,6 +90,24 @@ export function RowCounter({
         </div>
       )}
 
+      {hint && (
+        <div className={extra.yarnHint} role="status">
+          <span>
+            이 경기 {hint.position}/{hint.total}단
+          </span>
+          {hint.nextColor && (
+            <span className={extra.nextYarn}>
+              <span
+                aria-hidden="true"
+                className={extra.nextSwatch}
+                style={{ backgroundColor: hint.nextColor }}
+              />
+              다음 단부터 {yarnColorName(hint.nextColor)}으로 바꿔요{" "}
+              <small>({hint.nextColor})</small>
+            </span>
+          )}
+        </div>
+      )}
       <div className={s.counterSection}>
         <div className={s.counterRow}>
           <button
