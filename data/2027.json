@@ -1,0 +1,6080 @@
+{
+  "season": 2027,
+  "games": [
+    {
+      "gameKey": "20270320-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-20",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270320-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-20",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270320-LOTTE-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-20",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270320-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-20",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270320-DOOSAN-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-20",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270321-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-21",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270321-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-21",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270321-LOTTE-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-21",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270321-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-21",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270321-DOOSAN-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-21",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270323-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-23",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270323-LOTTE-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-23",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270323-DOOSAN-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-23",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270323-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-23",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270323-HANWHA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-23",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270324-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-24",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270324-LOTTE-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-24",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270324-DOOSAN-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-24",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270324-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-24",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270324-HANWHA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-24",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270325-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-25",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270325-LOTTE-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-25",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270325-DOOSAN-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-25",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270325-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-25",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270325-HANWHA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-25",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270326-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-26",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270326-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-26",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270326-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-26",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270326-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-26",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270326-SAMSUNG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-26",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270327-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-27",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270327-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-27",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270327-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-27",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270327-SAMSUNG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-27",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270327-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-27",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270328-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-28",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270328-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-28",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270328-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-28",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270328-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-28",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270328-SAMSUNG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-28",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270330-SAMSUNG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-30",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270330-HANWHA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-30",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270330-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-30",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270330-KT-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-30",
+      "awayTeam": "KT",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270330-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-30",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270331-SAMSUNG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-31",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270331-HANWHA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-31",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270331-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-31",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270331-KT-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-31",
+      "awayTeam": "KT",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270331-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-03-31",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270401-SAMSUNG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-01",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270401-HANWHA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-01",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270401-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-01",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270401-KT-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-01",
+      "awayTeam": "KT",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270401-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-01",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270402-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-02",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270402-HANWHA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-02",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270402-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-02",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270402-LOTTE-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-02",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270402-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-02",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270403-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-03",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270403-HANWHA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-03",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270403-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-03",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270403-LOTTE-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-03",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270403-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-03",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270404-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-04",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270404-HANWHA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-04",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270404-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-04",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270404-LOTTE-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-04",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270404-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-04",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270406-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-06",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270406-SAMSUNG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-06",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270406-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-06",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270406-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-06",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270406-NC-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-06",
+      "awayTeam": "NC",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270407-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-07",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270407-SAMSUNG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-07",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270407-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-07",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270407-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-07",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270407-NC-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-07",
+      "awayTeam": "NC",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270408-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-08",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270408-SAMSUNG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-08",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270408-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-08",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270408-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-08",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270408-NC-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-08",
+      "awayTeam": "NC",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270409-KIA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-09",
+      "awayTeam": "KIA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270409-KT-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-09",
+      "awayTeam": "KT",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270409-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-09",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270409-SSG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-09",
+      "awayTeam": "SSG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270409-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-09",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270410-KIA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-10",
+      "awayTeam": "KIA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270410-KT-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-10",
+      "awayTeam": "KT",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270410-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-10",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270410-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-10",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270410-SSG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-10",
+      "awayTeam": "SSG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270411-KIA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-11",
+      "awayTeam": "KIA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270411-KT-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-11",
+      "awayTeam": "KT",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270411-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-11",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270411-SSG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-11",
+      "awayTeam": "SSG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270411-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-11",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270413-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-13",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270413-KIWOOM-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-13",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270413-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-13",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270413-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-13",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270413-NC-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-13",
+      "awayTeam": "NC",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270414-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-14",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270414-KIWOOM-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-14",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270414-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-14",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270414-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-14",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270414-NC-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-14",
+      "awayTeam": "NC",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270415-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-15",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270415-KIWOOM-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-15",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270415-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-15",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270415-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-15",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270415-NC-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-15",
+      "awayTeam": "NC",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270416-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-16",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270416-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-16",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270416-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-16",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270416-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-16",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270416-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-16",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270417-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-17",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270417-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-17",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270417-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-17",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270417-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-17",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270417-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-17",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270418-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-18",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270418-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-18",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270418-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-18",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270418-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-18",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270418-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-18",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270420-KT-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-20",
+      "awayTeam": "KT",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270420-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-20",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270420-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-20",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270420-DOOSAN-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-20",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270420-KIWOOM-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-20",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270421-KT-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-21",
+      "awayTeam": "KT",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270421-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-21",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270421-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-21",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270421-DOOSAN-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-21",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270421-KIWOOM-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-21",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270422-KT-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-22",
+      "awayTeam": "KT",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270422-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-22",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270422-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-22",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270422-DOOSAN-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-22",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270422-KIWOOM-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-22",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270423-KIWOOM-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-23",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270423-LG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-23",
+      "awayTeam": "LG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270423-SSG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-23",
+      "awayTeam": "SSG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270423-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-23",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270423-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-23",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270424-KIWOOM-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-24",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270424-LG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-24",
+      "awayTeam": "LG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270424-SSG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-24",
+      "awayTeam": "SSG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270424-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-24",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270424-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-24",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270425-KIWOOM-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-25",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270425-LG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-25",
+      "awayTeam": "LG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270425-SSG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-25",
+      "awayTeam": "SSG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270425-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-25",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270425-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-25",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270427-HANWHA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-27",
+      "awayTeam": "HANWHA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270427-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-27",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270427-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-27",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270427-KT-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-27",
+      "awayTeam": "KT",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270427-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-27",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270428-HANWHA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-28",
+      "awayTeam": "HANWHA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270428-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-28",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270428-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-28",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270428-KT-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-28",
+      "awayTeam": "KT",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270428-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-28",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270429-HANWHA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-29",
+      "awayTeam": "HANWHA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270429-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-29",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270429-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-29",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270429-KT-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-29",
+      "awayTeam": "KT",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270429-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-29",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270430-SSG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-30",
+      "awayTeam": "SSG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270430-DOOSAN-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-30",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270430-LOTTE-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-30",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270430-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-30",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270430-KIA-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-04-30",
+      "awayTeam": "KIA",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270501-SSG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-01",
+      "awayTeam": "SSG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270501-DOOSAN-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-01",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270501-LOTTE-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-01",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270501-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-01",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270501-KIA-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-01",
+      "awayTeam": "KIA",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270502-SSG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-02",
+      "awayTeam": "SSG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270502-DOOSAN-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-02",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270502-LOTTE-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-02",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270502-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-02",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270502-KIA-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-02",
+      "awayTeam": "KIA",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270504-LG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-04",
+      "awayTeam": "LG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270504-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-04",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270504-KIA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-04",
+      "awayTeam": "KIA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270504-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-04",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270504-SSG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-04",
+      "awayTeam": "SSG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270505-LG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-05",
+      "awayTeam": "LG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270505-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-05",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270505-KIA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-05",
+      "awayTeam": "KIA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270505-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-05",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270505-SSG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-05",
+      "awayTeam": "SSG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270506-LG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-06",
+      "awayTeam": "LG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270506-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-06",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270506-KIA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-06",
+      "awayTeam": "KIA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270506-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-06",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270506-SSG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-06",
+      "awayTeam": "SSG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270507-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-07",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270507-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-07",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270507-NC-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-07",
+      "awayTeam": "NC",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270507-HANWHA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-07",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270507-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-07",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270508-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-08",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270508-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-08",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270508-NC-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-08",
+      "awayTeam": "NC",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270508-HANWHA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-08",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270508-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-08",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270509-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-09",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270509-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-09",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270509-NC-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-09",
+      "awayTeam": "NC",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270509-HANWHA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-09",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270509-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-09",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270511-NC-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-11",
+      "awayTeam": "NC",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270511-SSG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-11",
+      "awayTeam": "SSG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270511-DOOSAN-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-11",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270511-KIWOOM-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-11",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270511-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-11",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270512-NC-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-12",
+      "awayTeam": "NC",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270512-SSG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-12",
+      "awayTeam": "SSG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270512-DOOSAN-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-12",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270512-KIWOOM-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-12",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270512-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-12",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270513-NC-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-13",
+      "awayTeam": "NC",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270513-SSG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-13",
+      "awayTeam": "SSG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270513-DOOSAN-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-13",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270513-KIWOOM-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-13",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270513-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-13",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270514-LOTTE-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-14",
+      "awayTeam": "LOTTE",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270514-KT-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-14",
+      "awayTeam": "KT",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270514-SAMSUNG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-14",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270514-LG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-14",
+      "awayTeam": "LG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270514-KIA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-14",
+      "awayTeam": "KIA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270515-LOTTE-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-15",
+      "awayTeam": "LOTTE",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270515-KT-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-15",
+      "awayTeam": "KT",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270515-LG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-15",
+      "awayTeam": "LG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270515-KIA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-15",
+      "awayTeam": "KIA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270515-SAMSUNG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-15",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270516-LOTTE-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-16",
+      "awayTeam": "LOTTE",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270516-KT-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-16",
+      "awayTeam": "KT",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270516-SAMSUNG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-16",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270516-LG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-16",
+      "awayTeam": "LG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270516-KIA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-16",
+      "awayTeam": "KIA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270518-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-18",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270518-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-18",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270518-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-18",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270518-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-18",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270518-LG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-18",
+      "awayTeam": "LG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270519-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-19",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270519-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-19",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270519-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-19",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270519-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-19",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270519-LG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-19",
+      "awayTeam": "LG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270520-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-20",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270520-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-20",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270520-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-20",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270520-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-20",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270520-LG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-20",
+      "awayTeam": "LG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270521-KT-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-21",
+      "awayTeam": "KT",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270521-SSG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-21",
+      "awayTeam": "SSG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270521-NC-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-21",
+      "awayTeam": "NC",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270521-DOOSAN-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-21",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270521-KIWOOM-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-21",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270522-KT-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-22",
+      "awayTeam": "KT",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270522-SSG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-22",
+      "awayTeam": "SSG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270522-NC-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-22",
+      "awayTeam": "NC",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270522-DOOSAN-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-22",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270522-KIWOOM-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-22",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270523-KT-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-23",
+      "awayTeam": "KT",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270523-SSG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-23",
+      "awayTeam": "SSG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270523-NC-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-23",
+      "awayTeam": "NC",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270523-DOOSAN-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-23",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270523-KIWOOM-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-23",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270525-KIWOOM-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-25",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270525-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-25",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270525-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-25",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270525-KT-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-25",
+      "awayTeam": "KT",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270525-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-25",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270526-KIWOOM-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-26",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270526-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-26",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270526-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-26",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270526-KT-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-26",
+      "awayTeam": "KT",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270526-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-26",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270527-KIWOOM-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-27",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270527-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-27",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270527-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-27",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270527-KT-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-27",
+      "awayTeam": "KT",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270527-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-27",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270528-HANWHA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-28",
+      "awayTeam": "HANWHA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270528-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-28",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270528-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-28",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270528-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-28",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270528-KIA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-28",
+      "awayTeam": "KIA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270529-HANWHA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-29",
+      "awayTeam": "HANWHA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270529-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-29",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270529-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-29",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270529-KIA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-29",
+      "awayTeam": "KIA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270529-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-29",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270530-HANWHA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-30",
+      "awayTeam": "HANWHA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270530-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-30",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270530-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-30",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270530-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-30",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270530-KIA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-05-30",
+      "awayTeam": "KIA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270601-KIA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-01",
+      "awayTeam": "KIA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270601-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-01",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270601-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-01",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270601-SAMSUNG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-01",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270601-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-01",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270602-KIA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-02",
+      "awayTeam": "KIA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270602-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-02",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270602-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-02",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270602-SAMSUNG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-02",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270602-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-02",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270603-KIA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-03",
+      "awayTeam": "KIA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270603-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-03",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270603-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-03",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270603-SAMSUNG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-03",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270603-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-03",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270604-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-04",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270604-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-04",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270604-DOOSAN-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-04",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270604-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-04",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270604-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-04",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270605-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-05",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270605-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-05",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270605-DOOSAN-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-05",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270605-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-05",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270605-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-05",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270606-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-06",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270606-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-06",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270606-DOOSAN-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-06",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270606-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-06",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270606-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-06",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270608-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-08",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270608-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-08",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270608-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-08",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270608-LOTTE-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-08",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270608-NC-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-08",
+      "awayTeam": "NC",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270609-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-09",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270609-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-09",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270609-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-09",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270609-LOTTE-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-09",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270609-NC-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-09",
+      "awayTeam": "NC",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270610-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-10",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270610-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-10",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270610-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-10",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270610-LOTTE-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-10",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270610-NC-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-10",
+      "awayTeam": "NC",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270611-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-11",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270611-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-11",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270611-SSG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-11",
+      "awayTeam": "SSG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270611-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-11",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270611-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-11",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270612-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-12",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270612-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-12",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270612-SSG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-12",
+      "awayTeam": "SSG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270612-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-12",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270612-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-12",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270613-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-13",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270613-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-13",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270613-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-13",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270613-SSG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-13",
+      "awayTeam": "SSG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270613-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-13",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270615-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-15",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270615-KT-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-15",
+      "awayTeam": "KT",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270615-HANWHA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-15",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270615-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-15",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270615-DOOSAN-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-15",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270616-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-16",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270616-KT-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-16",
+      "awayTeam": "KT",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270616-HANWHA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-16",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270616-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-16",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270616-DOOSAN-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-16",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270617-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-17",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270617-KT-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-17",
+      "awayTeam": "KT",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270617-HANWHA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-17",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270617-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-17",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270617-DOOSAN-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-17",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270618-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-18",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270618-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-18",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270618-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-18",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270618-LG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-18",
+      "awayTeam": "LG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270618-SSG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-18",
+      "awayTeam": "SSG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270619-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-19",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270619-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-19",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270619-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-19",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270619-LG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-19",
+      "awayTeam": "LG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270619-SSG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-19",
+      "awayTeam": "SSG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270620-SSG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-20",
+      "awayTeam": "SSG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270620-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-20",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270620-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-20",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270620-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-20",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270620-LG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-20",
+      "awayTeam": "LG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270622-NC-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-22",
+      "awayTeam": "NC",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270622-DOOSAN-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-22",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270622-HANWHA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-22",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270622-LOTTE-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-22",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270622-KIWOOM-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-22",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270623-NC-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-23",
+      "awayTeam": "NC",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270623-DOOSAN-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-23",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270623-HANWHA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-23",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270623-LOTTE-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-23",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270623-KIWOOM-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-23",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270624-NC-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-24",
+      "awayTeam": "NC",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270624-DOOSAN-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-24",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270624-HANWHA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-24",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270624-LOTTE-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-24",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270624-KIWOOM-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-24",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270625-LG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-25",
+      "awayTeam": "LG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270625-KIWOOM-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-25",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270625-KT-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-25",
+      "awayTeam": "KT",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270625-SAMSUNG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-25",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270625-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-25",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270626-LG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-26",
+      "awayTeam": "LG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270626-KIWOOM-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-26",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270626-KT-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-26",
+      "awayTeam": "KT",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270626-SAMSUNG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-26",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270626-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-26",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270627-LG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-27",
+      "awayTeam": "LG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270627-KIWOOM-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-27",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270627-KT-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-27",
+      "awayTeam": "KT",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270627-SAMSUNG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-27",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270627-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-27",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270629-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-29",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270629-LG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-29",
+      "awayTeam": "LG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270629-KT-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-29",
+      "awayTeam": "KT",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270629-KIA-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-29",
+      "awayTeam": "KIA",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270629-SAMSUNG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-29",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270630-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-30",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270630-LG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-30",
+      "awayTeam": "LG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270630-KT-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-30",
+      "awayTeam": "KT",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270630-KIA-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-30",
+      "awayTeam": "KIA",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270630-SAMSUNG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-06-30",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270701-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-01",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270701-LG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-01",
+      "awayTeam": "LG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270701-KT-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-01",
+      "awayTeam": "KT",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270701-KIA-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-01",
+      "awayTeam": "KIA",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270701-SAMSUNG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-01",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270708-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-08",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270708-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-08",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270708-LOTTE-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-08",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270708-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-08",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270708-DOOSAN-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-08",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270709-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-09",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270709-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-09",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270709-LOTTE-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-09",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270709-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-09",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270709-DOOSAN-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-09",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270710-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-10",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270710-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-10",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270710-LOTTE-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-10",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270710-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-10",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270710-DOOSAN-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-10",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270711-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-11",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270711-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-11",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270711-LOTTE-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-11",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270711-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-11",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270711-DOOSAN-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-11",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270713-LOTTE-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-13",
+      "awayTeam": "LOTTE",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270713-HANWHA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-13",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270713-SSG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-13",
+      "awayTeam": "SSG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270713-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-13",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270713-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-13",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270714-LOTTE-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-14",
+      "awayTeam": "LOTTE",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270714-HANWHA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-14",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270714-SSG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-14",
+      "awayTeam": "SSG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270714-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-14",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270714-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-14",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270715-LOTTE-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-15",
+      "awayTeam": "LOTTE",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270715-HANWHA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-15",
+      "awayTeam": "HANWHA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270715-SSG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-15",
+      "awayTeam": "SSG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270715-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-15",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270715-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-15",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270716-SAMSUNG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-16",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270716-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-16",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270716-KIA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-16",
+      "awayTeam": "KIA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270716-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-16",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270716-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-16",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270717-SAMSUNG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-17",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270717-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-17",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270717-KIA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-17",
+      "awayTeam": "KIA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270717-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-17",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270717-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-17",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270718-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-18",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270718-SAMSUNG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-18",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270718-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-18",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270718-KIA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-18",
+      "awayTeam": "KIA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270718-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-18",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270720-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-20",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270720-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-20",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270720-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-20",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270720-NC-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-20",
+      "awayTeam": "NC",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270720-LG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-20",
+      "awayTeam": "LG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270721-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-21",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270721-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-21",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270721-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-21",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270721-NC-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-21",
+      "awayTeam": "NC",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270721-LG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-21",
+      "awayTeam": "LG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270722-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-22",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270722-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-22",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270722-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-22",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270722-NC-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-22",
+      "awayTeam": "NC",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270722-LG-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-22",
+      "awayTeam": "LG",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270723-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-23",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270723-LOTTE-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-23",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270723-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-23",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270723-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-23",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270723-HANWHA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-23",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270724-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-24",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270724-LOTTE-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-24",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270724-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-24",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270724-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-24",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270724-HANWHA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-24",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270725-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-25",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270725-LOTTE-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-25",
+      "awayTeam": "LOTTE",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270725-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-25",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270725-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-25",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270725-HANWHA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-25",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270727-SSG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-27",
+      "awayTeam": "SSG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270727-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-27",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270727-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-27",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270727-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-27",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270727-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-27",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270728-SSG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-28",
+      "awayTeam": "SSG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270728-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-28",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270728-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-28",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270728-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-28",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270728-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-28",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270729-SSG-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-29",
+      "awayTeam": "SSG",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270729-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-29",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270729-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-29",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270729-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-29",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270729-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-29",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270730-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-30",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270730-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-30",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270730-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-30",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270730-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-30",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270730-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-30",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270731-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-31",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270731-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-31",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270731-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-31",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270731-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-31",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270731-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-07-31",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270801-HANWHA-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-01",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270801-SAMSUNG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-01",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270801-KT-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-01",
+      "awayTeam": "KT",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270801-KIA-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-01",
+      "awayTeam": "KIA",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270801-LG-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-01",
+      "awayTeam": "LG",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270803-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-03",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270803-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-03",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270803-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-03",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270803-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-03",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270803-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-03",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270804-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-04",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270804-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-04",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270804-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-04",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270804-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-04",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270804-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-04",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270805-DOOSAN-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-05",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270805-KIWOOM-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-05",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270805-NC-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-05",
+      "awayTeam": "NC",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270805-SAMSUNG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-05",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270805-LOTTE-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-05",
+      "awayTeam": "LOTTE",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270806-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-06",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270806-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-06",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270806-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-06",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270806-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-06",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270806-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-06",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270807-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-07",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270807-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-07",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270807-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-07",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270807-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-07",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270807-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-07",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270808-HANWHA-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-08",
+      "awayTeam": "HANWHA",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270808-KIA-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-08",
+      "awayTeam": "KIA",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270808-DOOSAN-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-08",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270808-SSG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-08",
+      "awayTeam": "SSG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270808-KIWOOM-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-08",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270810-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-10",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270810-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-10",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270810-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-10",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270810-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-10",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270810-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-10",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270811-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-11",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270811-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-11",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270811-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-11",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270811-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-11",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270811-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-11",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270812-KT-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-12",
+      "awayTeam": "KT",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270812-NC-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-12",
+      "awayTeam": "NC",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270812-LG-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-12",
+      "awayTeam": "LG",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270812-SSG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-12",
+      "awayTeam": "SSG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270812-LOTTE-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-12",
+      "awayTeam": "LOTTE",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270813-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-13",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270813-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-13",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270813-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-13",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270813-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-13",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270813-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-13",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270814-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-14",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270814-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-14",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270814-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-14",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270814-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-14",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270814-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-14",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270815-DOOSAN-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-15",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270815-LOTTE-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-15",
+      "awayTeam": "LOTTE",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270815-NC-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-15",
+      "awayTeam": "NC",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270815-KIA-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-15",
+      "awayTeam": "KIA",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270815-SAMSUNG-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-15",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270817-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-17",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270817-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-17",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270817-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-17",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270817-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-17",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270817-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-17",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270818-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-18",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270818-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-18",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270818-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-18",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270818-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-18",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270818-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-18",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270819-KIA-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-19",
+      "awayTeam": "KIA",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270819-KIWOOM-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-19",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270819-SSG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-19",
+      "awayTeam": "SSG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270819-LG-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-19",
+      "awayTeam": "LG",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270819-HANWHA-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-19",
+      "awayTeam": "HANWHA",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270820-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-20",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270820-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-20",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270820-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-20",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270820-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-20",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270820-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-20",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270821-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-21",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270821-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-21",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270821-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-21",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270821-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-21",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270821-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-21",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270822-KT-KIWOOM-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-22",
+      "awayTeam": "KT",
+      "homeTeam": "KIWOOM",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270822-SSG-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-22",
+      "awayTeam": "SSG",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270822-LG-SAMSUNG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-22",
+      "awayTeam": "LG",
+      "homeTeam": "SAMSUNG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270822-HANWHA-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-22",
+      "awayTeam": "HANWHA",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270822-LOTTE-NC-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-22",
+      "awayTeam": "LOTTE",
+      "homeTeam": "NC",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270824-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-24",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270824-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-24",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270824-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-24",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270824-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-24",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270824-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-24",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270825-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-25",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270825-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-25",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270825-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-25",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270825-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-25",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270825-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-25",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270826-KIWOOM-LG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-26",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "LG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270826-KIA-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-26",
+      "awayTeam": "KIA",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270826-SAMSUNG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-26",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270826-NC-KT-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-26",
+      "awayTeam": "NC",
+      "homeTeam": "KT",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270826-DOOSAN-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-26",
+      "awayTeam": "DOOSAN",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270827-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-27",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270827-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-27",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270827-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-27",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270827-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-27",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270827-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-27",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270828-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-28",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270828-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-28",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270828-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-28",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270828-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-28",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270828-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-28",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270829-NC-DOOSAN-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-29",
+      "awayTeam": "NC",
+      "homeTeam": "DOOSAN",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270829-SAMSUNG-LOTTE-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-29",
+      "awayTeam": "SAMSUNG",
+      "homeTeam": "LOTTE",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270829-LG-SSG-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-29",
+      "awayTeam": "LG",
+      "homeTeam": "SSG",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270829-KIWOOM-KIA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-29",
+      "awayTeam": "KIWOOM",
+      "homeTeam": "KIA",
+      "awayScore": null,
+      "homeScore": null
+    },
+    {
+      "gameKey": "20270829-KT-HANWHA-1",
+      "seriesType": "REGULAR_SEASON",
+      "date": "2027-08-29",
+      "awayTeam": "KT",
+      "homeTeam": "HANWHA",
+      "awayScore": null,
+      "homeScore": null
+    }
+  ]
+}

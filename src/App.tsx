@@ -1,3 +1,5 @@
+import { regularSchedule } from "./utils/regularSchedule";
+import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
 import { Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
@@ -93,6 +95,25 @@ export function App() {
       ? "진행된 경기가 없습니다."
       : null;
 
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Seoul"
+  }).format(new Date());
+  const schedule = useMemo(
+    () => regularSchedule(games, state.team, today, allGames),
+    [games, state.team, today, allGames]
+  );
+  const showSchedule =
+    !isLoading &&
+    !error &&
+    state.series.includes("REGULAR_SEASON") &&
+    games.some(g => g.seriesType === "REGULAR_SEASON") &&
+    schedule.remaining > 0;
+  const forward = {
+    schedule,
+    team: state.team,
+    fixedRows: state.rowMode === "perGame" ? state.rowCount : null
+  };
+
   return (
     <div className={s.app}>
       <h1 className={s.title}>크보니트</h1>
@@ -144,6 +165,11 @@ export function App() {
             {activeTab === "pattern" &&
               (hasRows ? (
                 <ScarfPreview
+                  futurePattern={
+                    showSchedule ? (
+                      <RemainingSchedule {...forward} />
+                    ) : undefined
+                  }
                   rows={scarfRows}
                   colors={actions.scarfColors}
                   awaySame={state.awaySame}
@@ -156,8 +182,11 @@ export function App() {
                   onToggleCheck={handleToggleCheck}
                 />
               ) : (
-                <p className={s.empty}>{emptyMessage}</p>
+                !showSchedule && <p className={s.empty}>{emptyMessage}</p>
               ))}
+            {activeTab === "pattern" && !hasRows && showSchedule && (
+              <RemainingSchedule {...forward} />
+            )}
           </TabPanel>
           <TabPanel value="guide" className={s.tabPanel}>
             {activeTab === "guide" &&
@@ -168,8 +197,15 @@ export function App() {
                   onToggleCheck={handleToggleCheck}
                 />
               ) : (
-                <p className={s.empty}>{emptyMessage}</p>
+                !showSchedule && <p className={s.empty}>{emptyMessage}</p>
               ))}
+            {activeTab === "guide" && showSchedule && (
+              <RemainingSchedule
+                key={`${state.season}-${state.team}`}
+                {...forward}
+                guide
+              />
+            )}
           </TabPanel>
           <TabPanel value="counter" className={s.tabPanel}>
             {activeTab === "counter" &&

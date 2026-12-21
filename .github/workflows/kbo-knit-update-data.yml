@@ -7,18 +7,95 @@ on:
     # 9~10월은 화요일도 실행 (취소경기 보충)
     - cron: "0 18 * 9,10 1"
   workflow_dispatch:
+    inputs:
+      season:
+        description: "대상 시즌 (YYYY, 비우면 올해)"
+        type: string
+        required: false
+      all_months:
+        description: "시즌 전체 (3~10월)"
+        type: boolean
+        default: false
+      dry_run:
+        description: "데이터 확인용: 배포 없이 JSON artifact만 업로드"
+        type: boolean
+        default: true
 
-permissions:
-  packages: read
-  id-token: write
-  contents: write
+permissions: {}
 
 jobs:
+  dry-run:
+    if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Resolve scraper arguments
+        id: scrape-inputs
+        env:
+          SEASON: ${{ inputs.season }}
+          ALL_MONTHS: ${{ inputs.all_months }}
+        run: |
+          if [[ -n "$SEASON" && ! "$SEASON" =~ ^20[0-9]{2}$ ]]; then
+            echo "::error::Season must be a four-digit year from 2000 through 2099"
+            exit 1
+          fi
+          season=$(node --input-type=module -e '
+            import { parseOptions } from "./scrape-kbo-utils.mjs";
+            const args = [process.env.SEASON, process.env.ALL_MONTHS === "true" ? "--all" : ""].filter(Boolean);
+            console.log(parseOptions(args).season);
+          ')
+          echo "season=$season" >> "$GITHUB_OUTPUT"
+
+      - name: Install scraper dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kbo-dry-run" --ignore-scripts --no-audit --no-fund playwright@1.65.2
+          ln -s "$RUNNER_TEMP/kbo-dry-run/node_modules" node_modules
+          node node_modules/playwright/cli.js install --with-deps chromium
+
+      - name: Scrape candidate JSON
+        env:
+          SEASON: ${{ steps.scrape-inputs.outputs.season }}
+          ALL_MONTHS: ${{ inputs.all_months }}
+        run: |
+          args=("$SEASON")
+          if [[ "$ALL_MONTHS" == "true" ]]; then args+=(--all); fi
+          node scrape-kbo.mjs "${args[@]}"
+          test -s "data/$SEASON.json"
+          test -s data/seasons.json
+
+      - name: Upload candidate JSON only
+        uses: actions/upload-artifact@v4
+        with:
+          name: kbo-dry-run-${{ steps.scrape-inputs.outputs.season }}
+          path: |
+            data/${{ steps.scrape-inputs.outputs.season }}.json
+            data/seasons.json
+          if-no-files-found: error
+          retention-days: 7
+
   scrape-and-update:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+        (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+    permissions:
+      packages: read
+      id-token: write
+      contents: write
     runs-on: ubuntu-latest
     env:
       NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -58,7 +135,17 @@ jobs:
           fi
 
       - name: Run KBO scraper
-        run: node scrape-kbo.mjs
+        env:
+          SEASON: ${{ inputs.season }}
+          ALL_MONTHS: ${{ inputs.all_months }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          args=()
+          if [[ -n "$SEASON" ]]; then args+=("$SEASON"); fi
+          if [[ "$ALL_MONTHS" == "true" ]]; then args+=(--all)
+          elif [[ "$EVENT_NAME" == "schedule" ]]; then args+=(--next-month)
+          fi
+          node scrape-kbo.mjs "${args[@]}"
 
       - name: Format scraped data
         run: pnpm exec prettier --write "data/*.json"
@@ -66,7 +153,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          git diff --quiet data/ && echo "changed=false" >> $GITHUB_OUTPUT || echo "changed=true" >> $GITHUB_OUTPUT
+          if [[ -n "$(git status --porcelain -- data/)" ]]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Commit and push
         if: steps.changes.outputs.changed == 'true'
