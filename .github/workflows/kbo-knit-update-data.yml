@@ -6,14 +6,6 @@ on:
     - cron: "0 18 * 3-10 0,2,3,4,5,6"
     # 9~10월은 화요일도 실행 (취소경기 보충)
     - cron: "0 18 * 9,10 1"
-  pull_request:
-    types: [opened, synchronize, reopened]
-    branches: [main]
-    paths:
-      - scrape-kbo*.mjs
-      - scripts/fetch-initial-2027-schedule.mjs
-      - scripts/validate-2027-schedule.mjs
-      - .github/workflows/kbo-knit-update-data.yml
   workflow_dispatch:
     inputs:
       season:
@@ -24,7 +16,6 @@ on:
         description: "시즌 전체 (3~10월)"
         type: boolean
         default: false
-
       dry_run:
         description: "데이터 확인용: 배포 없이 JSON artifact만 업로드"
         type: boolean
@@ -33,42 +24,61 @@ on:
 permissions: {}
 
 jobs:
-  check-schedule:
-    if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.dry_run) ||
-      (github.event_name == 'pull_request' &&
-        github.event.pull_request.head.repo.full_name == github.repository &&
-        github.head_ref == 'codex/kbo-regular-season-forecast')
+  dry-run:
+    if: github.event_name == 'workflow_dispatch' && inputs.dry_run
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Check KBO non-regular May empty table
-        run: node scripts/fetch-initial-2027-schedule.mjs --check-empty
-      - name: Collect candidate data without deploying
+
+      - name: Resolve scraper arguments
+        id: scrape-inputs
         env:
-          SEASON: ${{ inputs.season || '2027' }}
-          ALL_MONTHS: ${{ github.event_name == 'pull_request' || inputs.all_months }}
+          SEASON: ${{ inputs.season }}
+          ALL_MONTHS: ${{ inputs.all_months }}
         run: |
-          if [[ "$SEASON" != "2027" || "$ALL_MONTHS" != "true" ]]; then
-            echo "::error::This artifact-only validation requires season=2027 and all_months=true"
+          if [[ -n "$SEASON" && ! "$SEASON" =~ ^20[0-9]{2}$ ]]; then
+            echo "::error::Season must be a four-digit year from 2000 through 2099"
             exit 1
           fi
-          node scripts/fetch-initial-2027-schedule.mjs
-          node scripts/validate-2027-schedule.mjs
+          season=$(node --input-type=module -e '
+            import { parseOptions } from "./scrape-kbo-utils.mjs";
+            const args = [process.env.SEASON, process.env.ALL_MONTHS === "true" ? "--all" : ""].filter(Boolean);
+            console.log(parseOptions(args).season);
+          ')
+          echo "season=$season" >> "$GITHUB_OUTPUT"
+
+      - name: Install scraper dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kbo-dry-run" --ignore-scripts --no-audit --no-fund playwright@1.65.2
+          ln -s "$RUNNER_TEMP/kbo-dry-run/node_modules" node_modules
+          node node_modules/playwright/cli.js install --with-deps chromium
+
+      - name: Scrape candidate JSON
+        env:
+          SEASON: ${{ steps.scrape-inputs.outputs.season }}
+          ALL_MONTHS: ${{ inputs.all_months }}
+        run: |
+          args=("$SEASON")
+          if [[ "$ALL_MONTHS" == "true" ]]; then args+=(--all); fi
+          node scrape-kbo.mjs "${args[@]}"
+          test -s "data/$SEASON.json"
+          test -s data/seasons.json
+
       - name: Upload candidate JSON only
         uses: actions/upload-artifact@v4
         with:
-          name: kbo-dry-run-${{ inputs.season || '2027' }}
+          name: kbo-dry-run-${{ steps.scrape-inputs.outputs.season }}
           path: |
-            data/${{ inputs.season || '2027' }}.json
+            data/${{ steps.scrape-inputs.outputs.season }}.json
             data/seasons.json
           if-no-files-found: error
           retention-days: 7
