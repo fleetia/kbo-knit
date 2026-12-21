@@ -87,10 +87,19 @@ it("shares one undo behavior across the pattern and counter without replaying a 
   expect(screen.queryByRole("button", { name: "되돌리기" })).toBeNull();
   const minus = screen.getByRole("button", { name: "이전 단" });
   fireEvent.click(minus);
-  expect(screen.getByText("1단을 체크 해제했어요.")).toBeTruthy();
+  expect(screen.getByRole("status").textContent).toBe("");
+  expect(screen.queryByRole("button", { name: "되돌리기" })).toBeNull();
   fireEvent.keyDown(minus, { key: "z", metaKey: true });
+  const plus = screen.getAllByRole("button", { name: "다음 단" })[1];
+  fireEvent.click(plus);
+  expect(screen.getByRole("status").textContent).toBe("");
+  expect(screen.queryByRole("button", { name: "되돌리기" })).toBeNull();
+  fireEvent.keyDown(plus, { key: "z", ctrlKey: true });
   fireEvent.click(screen.getByRole("tab", { name: "목도리 패턴" }));
   expect(
     screen.getByRole("button", { name: /^4단,/ }).getAttribute("aria-pressed")
   ).toBe("true");
+  expect(
+    screen.getByRole("button", { name: /^5단,/ }).getAttribute("aria-pressed")
+  ).toBe("false");
 });

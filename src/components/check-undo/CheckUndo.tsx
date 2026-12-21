@@ -26,6 +26,12 @@ export function CheckUndo({ toggle, children }: Props) {
     const change = toggle(key);
     if (!change) return;
     setLast({ ...change, source });
+    if (change.count < 2) {
+      setVisible(false);
+      setHovered(false);
+      setFocused(false);
+      return;
+    }
     setMessage(
       `${change.count}단을 ${change.checked ? "완료로 표시했어요" : "체크 해제했어요"}.`
     );
@@ -40,9 +46,10 @@ export function CheckUndo({ toggle, children }: Props) {
         ? "마지막 단 변경을 되돌렸어요."
         : "진행 상태가 바뀌어 되돌릴 수 없어요."
     );
-    setVisible(true);
+    setVisible(last.count >= 2);
     if (last.source.isConnected) last.source.focus({ preventScroll: true });
     setFocused(false);
+    setHovered(false);
   }
   return (
     <div
@@ -67,27 +74,42 @@ export function CheckUndo({ toggle, children }: Props) {
         }
       }}
     >
-      <div
-        className={visible ? s.strip : undefined}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={event => {
-          if (!event.currentTarget.contains(event.relatedTarget))
-            setFocused(false);
-        }}
-      >
-        <span role="status">{visible ? message : ""}</span>
-        {visible && last && (
+      <div className={s.slot}>
+        <div className={`${s.strip} ${s.measure}`} aria-hidden="true">
+          <span>진행 상태가 바뀌어 되돌릴 수 없어요.</span>
           <Button
             type="button"
             variant="secondary"
             size="compact"
-            onClick={undo}
+            tabIndex={-1}
           >
             되돌리기
           </Button>
-        )}
+        </div>
+        <div
+          className={visible ? s.strip : s.inactive}
+          onMouseEnter={() => {
+            if (visible) setHovered(true);
+          }}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={() => setFocused(true)}
+          onBlur={event => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              setFocused(false);
+          }}
+        >
+          <span role="status">{visible ? message : ""}</span>
+          {visible && last && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="compact"
+              onClick={undo}
+            >
+              되돌리기
+            </Button>
+          )}
+        </div>
       </div>
       {children(record)}
     </div>
