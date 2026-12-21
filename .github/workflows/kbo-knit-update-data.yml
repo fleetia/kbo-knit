@@ -7,6 +7,15 @@ on:
     # 9~10월은 화요일도 실행 (취소경기 보충)
     - cron: "0 18 * 9,10 1"
   workflow_dispatch:
+    inputs:
+      season:
+        description: "대상 시즌 (YYYY, 비우면 올해)"
+        type: string
+        required: false
+      all_months:
+        description: "시즌 전체 (3~10월)"
+        type: boolean
+        default: false
 
 permissions:
   packages: read
@@ -18,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -58,7 +67,14 @@ jobs:
           fi
 
       - name: Run KBO scraper
-        run: node scrape-kbo.mjs
+        env:
+          SEASON: ${{ inputs.season }}
+          ALL_MONTHS: ${{ inputs.all_months }}
+        run: |
+          args=()
+          if [[ -n "$SEASON" ]]; then args+=("$SEASON"); fi
+          if [[ "$ALL_MONTHS" == "true" ]]; then args+=(--all); fi
+          node scrape-kbo.mjs "${args[@]}"
 
       - name: Format scraped data
         run: pnpm exec prettier --write "data/*.json"
@@ -66,7 +82,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          git diff --quiet data/ && echo "changed=false" >> $GITHUB_OUTPUT || echo "changed=true" >> $GITHUB_OUTPUT
+          if [[ -n "$(git status --porcelain -- data/)" ]]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Commit and push
         if: steps.changes.outputs.changed == 'true'
