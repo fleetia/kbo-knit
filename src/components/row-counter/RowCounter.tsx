@@ -1,5 +1,6 @@
+import type { LegendItem } from "../../utils/legendUtils";
 import { Radio, RadioGroup, Switch, VisuallyHidden } from "@fleetia/lagrange";
-import { rowCounterHint, yarnColorName } from "../../utils/rowCounterHint";
+import { rowCounterHint, yarnLegendLabel } from "../../utils/rowCounterHint";
 import { useCurrentRow } from "../../hooks/useCurrentRow";
 import type { CheckTiming, ScarfRow } from "../../types/game.types";
 import * as s from "./RowCounter.css";
@@ -7,6 +8,7 @@ import * as extra from "./RowCounterExtras.css";
 
 type Props = {
   rows: ScarfRow[];
+  legend: readonly LegendItem[];
   checked: Record<string, boolean>;
   onToggleCheck: (rowKey: string) => void;
   checkTiming: CheckTiming;
@@ -19,6 +21,7 @@ type Props = {
 
 export function RowCounter({
   rows,
+  legend,
   checked,
   onToggleCheck,
   checkTiming,
@@ -31,6 +34,9 @@ export function RowCounter({
   const { currentRow, isAllDone } = useCurrentRow(rows, checked);
 
   const hint = !isAllDone ? rowCounterHint(rows, currentRow) : undefined;
+  const nextYarnLabel = hint?.nextColor
+    ? yarnLegendLabel(hint.nextColor, legend)
+    : "";
   const displayRow = currentRow + 1;
   const currentRowData = rows[currentRow] ?? rows[rows.length - 1];
 
@@ -90,11 +96,13 @@ export function RowCounter({
         </div>
       )}
 
-      {hint && (
+      {hint && (hint.position || hint.nextColor) && (
         <div className={extra.yarnHint} role="status">
-          <span>
-            이 경기 {hint.position}/{hint.total}단
-          </span>
+          {hint.position && (
+            <span>
+              이 경기 {hint.position.current}/{hint.position.total}단
+            </span>
+          )}
           {hint.nextColor && (
             <span className={extra.nextYarn}>
               <span
@@ -102,8 +110,8 @@ export function RowCounter({
                 className={extra.nextSwatch}
                 style={{ backgroundColor: hint.nextColor }}
               />
-              다음 단부터 {yarnColorName(hint.nextColor)}으로 바꿔요{" "}
-              <small>({hint.nextColor})</small>
+              다음 단부터{" "}
+              {nextYarnLabel ? `“${nextYarnLabel}” 실로` : "다른 실로"} 바꿔요
             </span>
           )}
         </div>
