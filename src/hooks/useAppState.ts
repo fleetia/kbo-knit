@@ -14,6 +14,12 @@ import { DEFAULT_STATE } from "../constants/defaults";
 import { useCloudState } from "./useCloudState";
 import type { CloudSnapshot, CloudStore } from "../cloud/types";
 
+export type CheckChange = {
+  count: number;
+  checked: boolean;
+  restore: () => boolean;
+};
+
 type AppActions = {
   setSeason: (season: number) => void;
   setTeam: (team: TeamCode) => void;
@@ -24,7 +30,7 @@ type AppActions = {
     gameKey: string,
     allRowKeys?: string[],
     trackUndo?: boolean
-  ) => (() => boolean) | undefined;
+  ) => CheckChange | undefined;
   setRowMode: (mode: RowMode) => void;
   setRowCount: (count: number) => void;
   setCancelRowCount: (count: number) => void;
@@ -150,7 +156,7 @@ export function useAppState(): [
 
   const toggleChecked = useCallback(
     (gameKey: string, allRowKeys?: string[], trackUndo = false) => {
-      let undo: (() => boolean) | undefined;
+      let change: CheckChange | undefined;
       setState(prev => {
         const wasChecked = prev.checked[gameKey];
 
@@ -184,7 +190,7 @@ export function useAppState(): [
           );
           const account = store.getSnapshot().account?.sub;
           let used = false;
-          undo = () => {
+          const restore = () => {
             if (used || store.getSnapshot().account?.sub !== account)
               return false;
             used = true;
@@ -208,10 +214,11 @@ export function useAppState(): [
             });
             return restored;
           };
+          change = { count: changedKeys.length, checked: !wasChecked, restore };
         }
         return { ...prev, checked };
       });
-      return undo;
+      return change;
     },
     [setState, store]
   );

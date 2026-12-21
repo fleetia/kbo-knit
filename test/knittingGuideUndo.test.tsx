@@ -64,3 +64,33 @@ it("restores only the last knitting guide change, including every affected row",
     true
   );
 });
+
+it("shares one undo behavior across the pattern and counter without replaying a previous tab", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) =>
+      url.startsWith("/data/")
+        ? Response.json(data)
+        : new Response(null, { status: 401 })
+    )
+  );
+  render(<App />);
+  fireEvent.click(await screen.findByRole("tab", { name: "목도리 패턴" }));
+  const forth = screen.getByRole("button", { name: /^4단,/ });
+  fireEvent.click(forth);
+  expect(forth.getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByText("4단을 완료로 표시했어요.")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "되돌리기" }));
+  expect(forth.getAttribute("aria-pressed")).toBe("false");
+  fireEvent.click(forth);
+  fireEvent.click(screen.getByRole("tab", { name: "단수 카운터" }));
+  expect(screen.queryByRole("button", { name: "되돌리기" })).toBeNull();
+  const minus = screen.getByRole("button", { name: "이전 단" });
+  fireEvent.click(minus);
+  expect(screen.getByText("1단을 체크 해제했어요.")).toBeTruthy();
+  fireEvent.keyDown(minus, { key: "z", metaKey: true });
+  fireEvent.click(screen.getByRole("tab", { name: "목도리 패턴" }));
+  expect(
+    screen.getByRole("button", { name: /^4단,/ }).getAttribute("aria-pressed")
+  ).toBe("true");
+});

@@ -28,15 +28,6 @@ export const resume = style({
   wordBreak: "keep-all"
 });
 
-export const undoStrip = style({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "0.5rem",
-  minHeight: "2.5rem",
-  fontSize: vars.fontSize.md
-});
-
 export const current = style({
   background: vars.color.hoverBg,
   boxShadow: `inset 3px 0 ${vars.color.accent}`,
