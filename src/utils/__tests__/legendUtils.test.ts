@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import type { ScarfColors } from "../../types/game.types";
-import { buildLegend } from "../legendUtils";
+import { buildLegend, countLegendRows } from "../legendUtils";
 
 const colors: ScarfColors = {
   home: { win: "#ff0000", draw: "#888888", loss: "#000000", cancel: "#777777" },
@@ -27,5 +27,40 @@ describe("buildLegend", () => {
       "원정 패"
     ]);
     expect(items[3].color).toBe("#0000ff");
+  });
+});
+
+describe("countLegendRows", () => {
+  it("counts expanded rows, coalesces matching home/away colors and omits stale checks", () => {
+    const legend = buildLegend(
+      { ...colors, away: { ...colors.away, win: "#F00" } },
+      false,
+      true
+    );
+    const rows = [
+      { color: "#FF0000", rowKey: "home/1" },
+      { color: "#ff0000", rowKey: "home/2" },
+      { color: "#f00", rowKey: "away/1" },
+      { color: colors.home.cancel, rowKey: "rain/1" }
+    ];
+    const checked = { "home/2": true, "away/1": true, hidden: true };
+    const items = countLegendRows(legend, rows, checked);
+    expect(items[0]).toEqual({
+      label: "홈 승 / 원정 승",
+      color: "#ff0000",
+      total: 3,
+      remaining: 1
+    });
+    expect(items.find(x => x.label === "홈 취소")).toMatchObject({
+      total: 1,
+      remaining: 1
+    });
+    expect(items.find(x => x.label === "홈 무")).toMatchObject({
+      total: 0,
+      remaining: 0
+    });
+    expect(countLegendRows(legend, rows.slice(0, 1), checked)[0]).toMatchObject(
+      { total: 1, remaining: 1 }
+    );
   });
 });
