@@ -58,3 +58,12 @@ describe("schedule snapshots", () => {
     expect(mergeSnapshots(source, [])).toEqual(source);
   });
 });
+
+it("refreshes the current and following KST calendar month on a scheduled run", () => {
+  expect(
+    parseOptions(["--next-month"], new Date("2027-03-31T15:30:00Z"))
+  ).toEqual({ season: 2027, months: [4, 5] });
+  expect(
+    parseOptions(["--next-month"], new Date("2027-12-10T00:00:00Z"))
+  ).toEqual({ season: 2027, months: [12] });
+});

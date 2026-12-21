@@ -28,9 +28,25 @@ describe("official regular-season schedule", () => {
     const r = regularSchedule(fixture, "HANWHA", "2027-03-21");
     expect(r.played).toBe(1);
     expect(r.remaining).toBe(143);
-    expect(r.unassigned).toBe(141);
+    expect(r.unassigned).toBe(140);
     expect(r.upcoming.map(x => x.gameKey)).toEqual([dh1.gameKey, dh2.gameKey]);
+    expect(r.awaitingResults.map(g => g.gameKey)).toEqual(["old-pending"]);
     expect(r.opening).toBeNull();
+  });
+  it("counts a manually entered result once and leaves the other doubleheader game scheduled", () => {
+    const date = "2027-03-20";
+    const first = match("20270320-HANWHA-LG-1", date);
+    const second = match("20270320-HANWHA-LG-2", date);
+    const manual = match("custom-1", date, { awayScore: 5, homeScore: 3 });
+    const r = regularSchedule([first, second], "HANWHA", date, [
+      first,
+      second,
+      manual
+    ]);
+    expect(r.played).toBe(1);
+    expect(r.remaining).toBe(143);
+    expect(r.upcoming.map(g => g.gameKey)).toEqual([second.gameKey]);
+    expect(r.unassigned).toBe(142);
   });
   it("counts a real scoreless draw on a scored league date", () => {
     const fixture = [

@@ -1,11 +1,23 @@
+import { useState } from "react";
+import { Button } from "@fleetia/lagrange";
 import { TEAM_NAMES } from "../../constants/teams";
 import type { TeamCode } from "../../types/game.types";
 import type { RegularSchedule } from "../../utils/regularSchedule";
+import { pendingRow, scarf } from "../scarf-preview/ScarfPreview.css";
 import * as s from "./RemainingSchedule.css";
-function dateLabel(date: string) {
-  const [, m, d] = date.split("-");
-  return Number(m) + "월 " + Number(d) + "일";
-}
+
+const dateFormat = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "UTC",
+  month: "long",
+  day: "numeric"
+});
+const dayFormat = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "UTC",
+  weekday: "short"
+});
+const PAGE_SIZE = 10;
+const dateLabel = (date: string) => dateFormat.format(new Date(date));
+
 export function RemainingSchedule({
   schedule,
   team,
@@ -17,44 +29,72 @@ export function RemainingSchedule({
   fixedRows: number | null;
   guide?: boolean;
 }) {
-  const { remaining, upcoming, unassigned, opening } = schedule;
+  const { remaining, upcoming, awaitingResults, unassigned, opening } =
+    schedule;
+  const [limit, setLimit] = useState(PAGE_SIZE);
   if (!remaining) return null;
+  const openingLabel = opening
+    ? TEAM_NAMES[team] + " · " + dateLabel(opening) + " 개막 · "
+    : "";
+  const countLabel =
+    "남은 경기 " +
+    remaining +
+    (fixedRows !== null ? " · 예상 " + remaining * fixedRows + "단" : "");
   return (
     <section
       className={s.section}
       aria-label={guide ? "다가오는 경기" : "정규시즌 남은 경기"}
     >
       <h3 className={s.label}>
-        {guide ? "다가오는 경기" : "여기부터 남은 경기 " + remaining}
+        {guide ? "다가오는 경기" : (openingLabel || "여기부터 ") + countLabel}
       </h3>
-      <p>
-        {opening && dateLabel(opening) + " 개막 · "}남은 경기 {remaining}
-        {fixedRows !== null && " · 예상 " + remaining * fixedRows + "단"}
-      </p>
+      {guide && (
+        <p>
+          {openingLabel}
+          {countLabel}
+        </p>
+      )}
+      {(unassigned > 0 || awaitingResults.length > 0) && (
+        <p>
+          {awaitingResults.length > 0 &&
+            "결과 집계 중 " + awaitingResults.length + "경기"}
+          {awaitingResults.length > 0 && unassigned > 0 && " · "}
+          {unassigned > 0 && "추후 편성 " + unassigned + "경기"}
+        </p>
+      )}
       {guide ? (
         upcoming.length > 0 && (
-          <ul className={s.games} tabIndex={0} aria-label="편성된 경기 목록">
-            {upcoming.map(g => (
-              <li key={g.gameKey}>
-                {dateLabel(g.date)} · {g.homeTeam === team ? "홈" : "원정"} ·{" "}
-                {TEAM_NAMES[g.homeTeam === team ? g.awayTeam : g.homeTeam]}
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className={s.games} aria-label="편성된 경기 목록">
+              {upcoming.slice(0, limit).map(g => (
+                <li key={g.gameKey}>
+                  {dateLabel(g.date)} ({dayFormat.format(new Date(g.date))}) ·{" "}
+                  {g.homeTeam === team ? "홈" : "원정"} ·{" "}
+                  {TEAM_NAMES[g.homeTeam === team ? g.awayTeam : g.homeTeam]}
+                </li>
+              ))}
+            </ul>
+            {upcoming.length > limit && (
+              <Button
+                variant="secondary"
+                onClick={() => setLimit(n => n + PAGE_SIZE)}
+              >
+                더 보기
+              </Button>
+            )}
+          </>
         )
-      ) : (
+      ) : fixedRows !== null ? (
         <div
-          className={s.outlines}
+          className={scarf}
           role="region"
           aria-label="체크할 수 없는 예정 패턴 미리보기"
-          tabIndex={0}
         >
-          {Array.from({ length: remaining * (fixedRows ?? 1) }, (_, i) => (
-            <span aria-hidden="true" className={s.outline} key={i} />
+          {Array.from({ length: remaining * fixedRows }, (_, i) => (
+            <span aria-hidden="true" className={pendingRow} key={i} />
           ))}
         </div>
-      )}
-      {unassigned > 0 && <p>추후 편성 {unassigned}경기</p>}
+      ) : null}
     </section>
   );
 }

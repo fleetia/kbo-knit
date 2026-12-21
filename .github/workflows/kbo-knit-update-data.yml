@@ -6,6 +6,14 @@ on:
     - cron: "0 18 * 3-10 0,2,3,4,5,6"
     # 9~10월은 화요일도 실행 (취소경기 보충)
     - cron: "0 18 * 9,10 1"
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - scrape-kbo*.mjs
+      - scripts/fetch-initial-2027-schedule.mjs
+      - scripts/validate-2027-schedule.mjs
+      - .github/workflows/kbo-knit-update-data.yml
   workflow_dispatch:
     inputs:
       season:
@@ -17,13 +25,63 @@ on:
         type: boolean
         default: false
 
-permissions:
-  packages: read
-  id-token: write
-  contents: write
+      dry_run:
+        description: "데이터 확인용: 배포 없이 JSON artifact만 업로드"
+        type: boolean
+        default: true
+
+permissions: {}
 
 jobs:
+  check-schedule:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.dry_run) ||
+      (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'codex/kbo-regular-season-forecast')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check KBO non-regular May empty table
+        run: node scripts/fetch-initial-2027-schedule.mjs --check-empty
+      - name: Collect candidate data without deploying
+        env:
+          SEASON: ${{ inputs.season || '2027' }}
+          ALL_MONTHS: ${{ github.event_name == 'pull_request' || inputs.all_months }}
+        run: |
+          if [[ "$SEASON" != "2027" || "$ALL_MONTHS" != "true" ]]; then
+            echo "::error::This artifact-only validation requires season=2027 and all_months=true"
+            exit 1
+          fi
+          node scripts/fetch-initial-2027-schedule.mjs
+          node scripts/validate-2027-schedule.mjs
+      - name: Upload candidate JSON only
+        uses: actions/upload-artifact@v4
+        with:
+          name: kbo-dry-run-${{ inputs.season || '2027' }}
+          path: |
+            data/${{ inputs.season || '2027' }}.json
+            data/seasons.json
+          if-no-files-found: error
+          retention-days: 7
+
   scrape-and-update:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+        (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+    permissions:
+      packages: read
+      id-token: write
+      contents: write
     runs-on: ubuntu-latest
     env:
       NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -70,10 +128,13 @@ jobs:
         env:
           SEASON: ${{ inputs.season }}
           ALL_MONTHS: ${{ inputs.all_months }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           args=()
           if [[ -n "$SEASON" ]]; then args+=("$SEASON"); fi
-          if [[ "$ALL_MONTHS" == "true" ]]; then args+=(--all); fi
+          if [[ "$ALL_MONTHS" == "true" ]]; then args+=(--all)
+          elif [[ "$EVENT_NAME" == "schedule" ]]; then args+=(--next-month)
+          fi
           node scrape-kbo.mjs "${args[@]}"
 
       - name: Format scraped data

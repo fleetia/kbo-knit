@@ -1,4 +1,5 @@
 import { style, globalStyle } from "@vanilla-extract/css";
+import { themeVars } from "@fleetia/lagrange/theme";
 import { vars } from "../../styles/theme.css";
 
 export const container = style({});
@@ -26,30 +27,44 @@ export const scarf = style({
   boxShadow: "0 2px 8px rgba(0, 0, 0, 0.06)"
 });
 
-export const row = style({
+const rowGeometry = style({
   display: "flex",
+  boxSizing: "border-box",
   height: 10,
-  border: 0,
-  padding: 0,
-  background: "transparent",
-  font: "inherit",
-  cursor: "pointer",
-  transition: "height 0.15s, opacity 0.15s",
-  selectors: {
-    "&:hover": { height: 24 },
-    "&:focus-visible": {
-      height: 28,
-      outline: `2px solid ${vars.color.textDark}`,
-      outlineOffset: -2,
-      position: "relative",
-      zIndex: 1,
-      opacity: 1
-    }
-  },
+  width: "100%",
   "@media": {
     "(min-width: 768px)": { height: 12 }
   }
 });
+export const pendingRow = style([
+  rowGeometry,
+  {
+    border: `${themeVars.semantic.border.width.hairline} solid ${themeVars.semantic.color.border.subtle}`,
+    selectors: { "& + &": { borderBlockStart: 0 } }
+  }
+]);
+export const row = style([
+  rowGeometry,
+  {
+    border: 0,
+    padding: 0,
+    background: "transparent",
+    font: "inherit",
+    cursor: "pointer",
+    transition: "height 0.15s, opacity 0.15s",
+    selectors: {
+      "&:hover": { height: 24 },
+      "&:focus-visible": {
+        height: 28,
+        outline: `2px solid ${vars.color.textDark}`,
+        outlineOffset: -2,
+        position: "relative",
+        zIndex: 1,
+        opacity: 1
+      }
+    }
+  }
+]);
 
 globalStyle(`${row}:hover`, {
   "@media": {

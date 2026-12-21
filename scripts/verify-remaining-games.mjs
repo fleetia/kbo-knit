@@ -117,7 +117,9 @@ try {
         await page.getByRole("tab", { name, exact: true }).click();
         if (after) {
           await page
-            .getByText("3월 20일 개막 · 남은 경기 144 · 예상 288단")
+            .getByText(
+              "한화 이글스 · 3월 20일 개막 · 남은 경기 144 · 예상 288단"
+            )
             .waitFor();
           await page.getByText("추후 편성 9경기").waitFor();
           assert.equal(await page.getByRole("checkbox").count(), 0);
@@ -125,8 +127,25 @@ try {
             await page.getByRole("button", { name: /이미지로 저장/ }).count(),
             0
           );
-          if (tab === "guide")
-            assert.equal(await page.getByRole("listitem").count(), 135);
+          if (tab === "guide") {
+            assert.equal(await page.getByRole("listitem").count(), 10);
+            await page.getByText(/3월 20일 \(토\)/).waitFor();
+          } else {
+            const forecast = page.getByRole("region", { name: /예정 패턴/ });
+            assert.equal(await forecast.locator("span").count(), 288);
+            const geometry = await forecast
+              .locator("span")
+              .first()
+              .boundingBox();
+            assert.equal(geometry.height, width < 768 ? 10 : 12);
+            assert.ok(geometry.width > 290);
+            assert.equal(
+              await forecast.evaluate(
+                el => el.scrollHeight === el.clientHeight
+              ),
+              true
+            );
+          }
         } else await page.getByText("진행된 경기가 없습니다.").waitFor();
         await page.evaluate(() => document.fonts.ready);
         assert.ok(
@@ -141,6 +160,8 @@ try {
           });
       }
       if (after) {
+        await page.getByRole("button", { name: "더 보기" }).click();
+        assert.equal(await page.getByRole("listitem").count(), 20);
         await page.getByRole("tab", { name: "옵션", exact: true }).click();
         await page
           .getByRole("option", { name: "2027", exact: true })
@@ -166,7 +187,7 @@ try {
           exact: true
         });
         await pattern.click();
-        await page.getByText("남은 경기 143 · 예상 286단").waitFor();
+        await page.getByText("여기부터 남은 경기 143 · 예상 286단").waitFor();
         assert.equal(
           await page.getByRole("button", { name: /단, / }).count(),
           2
@@ -178,7 +199,7 @@ try {
         assert.equal(await page.getByRole("checkbox").count(), 2);
         await page.getByRole("checkbox").first().check();
         await page.getByText("1 / 2단 완료 (50%)").waitFor();
-        assert.equal(await page.getByRole("listitem").count(), 134);
+        assert.equal(await page.getByRole("listitem").count(), 10);
       }
       assert.deepEqual(errors, []);
       await ctx.close();

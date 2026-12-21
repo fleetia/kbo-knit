@@ -8,7 +8,6 @@ import * as s from "./ScarfPreview.css";
 type Props = {
   rows: ScarfRow[];
   futurePattern?: ReactNode;
-  remainingLabel?: string;
   colors: ScarfColors;
   awaySame: boolean;
   wins: number;
@@ -23,7 +22,6 @@ type Props = {
 export function ScarfPreview({
   rows,
   futurePattern,
-  remainingLabel,
   colors,
   awaySame,
   wins,
@@ -61,7 +59,6 @@ export function ScarfPreview({
         <span className={s.stats}>
           {wins + draws + losses}경기 | {wins}승 {draws}무 {losses}패
           {cancels > 0 && ` | 취소 ${cancels}`}
-          {remainingLabel && ` | ${remainingLabel}`}
         </span>
       </div>
 

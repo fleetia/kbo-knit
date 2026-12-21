@@ -99,8 +99,8 @@ export function App() {
     timeZone: "Asia/Seoul"
   }).format(new Date());
   const schedule = useMemo(
-    () => regularSchedule(games, state.team, today),
-    [games, state.team, today]
+    () => regularSchedule(games, state.team, today, allGames),
+    [games, state.team, today, allGames]
   );
   const showSchedule =
     !isLoading &&
@@ -165,9 +165,6 @@ export function App() {
             {activeTab === "pattern" &&
               (hasRows ? (
                 <ScarfPreview
-                  remainingLabel={
-                    showSchedule ? `남은 경기 ${schedule.remaining}` : undefined
-                  }
                   futurePattern={
                     showSchedule ? (
                       <RemainingSchedule {...forward} />
@@ -203,7 +200,11 @@ export function App() {
                 !showSchedule && <p className={s.empty}>{emptyMessage}</p>
               ))}
             {activeTab === "guide" && showSchedule && (
-              <RemainingSchedule {...forward} guide />
+              <RemainingSchedule
+                key={`${state.season}-${state.team}`}
+                {...forward}
+                guide
+              />
             )}
           </TabPanel>
           <TabPanel value="counter" className={s.tabPanel}>

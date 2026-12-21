@@ -160,7 +160,15 @@ const scrapeMonth = async (page, season, month, series) => {
   }
   if (!games.length) {
     const message = await page.locator("#tblScheduleList tbody").innerText();
-    if (!/경기.{0,12}(없|미편성)|일정.{0,12}없|데이터.{0,8}없/.test(message))
+    const knownEmpty =
+      /경기.{0,12}(없|미편성)|일정.{0,12}없|데이터.{0,8}없/.test(message);
+    if (series !== "0,9,6") {
+      console.log(
+        `KBO non-regular empty table ${season}-${month} (${series}): ${JSON.stringify(message.trim())}`
+      );
+      return []; // Recognized table, no playable rows; nothing to overwrite.
+    }
+    if (!knownEmpty)
       throw new Error(
         `Unrecognized empty schedule for ${season}-${month} (${series})`
       );
@@ -181,15 +189,28 @@ const writeJson = (path, value) => {
 };
 
 const main = async () => {
-  const { season, months } = parseOptions(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  const checkEmpty = args.length === 1 && args[0] === "--check-empty";
+  const { season, months } = checkEmpty
+    ? { season: 2026, months: [5] }
+    : parseOptions(args);
   const outPath = join(OUT_DIR, `${season}.json`);
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined
+  });
   try {
     const page = await (await browser.newContext()).newPage();
     await page.goto(KBO_URL, { waitUntil: "networkidle", timeout: 30000 });
 
     await select(page, "#ddlYear", String(season));
+    if (checkEmpty) {
+      const games = await scrapeMonth(page, season, 5, "1");
+      if (games.length)
+        throw new Error("Expected no KBO exhibition games in May 2026");
+      return;
+    }
     const seriesTypes = (await options(page, "#ddlSeries")).filter(s =>
       Object.hasOwn(SERIES_MAP, s)
     );
@@ -197,12 +218,12 @@ const main = async () => {
       throw new Error("Regular season not found");
     const snapshots = [];
     for (const month of months)
-      for (const series of seriesTypes)
-        snapshots.push({
-          month,
-          series: SERIES_MAP[series],
-          games: await scrapeMonth(page, season, month, series)
-        });
+      for (const series of seriesTypes) {
+        const games = await scrapeMonth(page, season, month, series);
+        if (games.length || series === "0,9,6") {
+          snapshots.push({ month, series: SERIES_MAP[series], games });
+        }
+      }
     const existing = readExisting(outPath);
     const games = mergeSnapshots(existing, snapshots);
     if (!games.length)

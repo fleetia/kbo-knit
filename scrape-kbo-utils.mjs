@@ -5,11 +5,14 @@ export function isCancelledGame(scores, cancellationReason) {
 
 export function parseOptions(args, now = new Date()) {
   let season,
-    all = false;
+    all = false,
+    next = false;
   for (const arg of args) {
-    if (arg === "--all" && !all) all = true;
+    if (arg === "--all" && !all && !next) all = true;
+    else if (arg === "--next-month" && !next && !all) next = true;
     else if (/^20\d{2}$/.test(arg) && !season) season = Number(arg);
-    else throw new Error("Usage: node scrape-kbo.mjs [YYYY] [--all]");
+    else
+      throw new Error("Usage: node scrape-kbo.mjs [YYYY] [--all|--next-month]");
   }
   const parts = new Intl.DateTimeFormat("en", {
     timeZone: "Asia/Seoul",
@@ -17,9 +20,14 @@ export function parseOptions(args, now = new Date()) {
     month: "numeric"
   }).formatToParts(now);
   const value = type => Number(parts.find(part => part.type === type).value);
+  const month = value("month");
   return {
     season: season ?? value("year"),
-    months: all ? Array.from({ length: 8 }, (_, i) => i + 3) : [value("month")]
+    months: all
+      ? Array.from({ length: 8 }, (_, i) => i + 3)
+      : next && month < 12
+        ? [month, month + 1]
+        : [month]
   };
 }
 
