@@ -1,3 +1,4 @@
+import { buildLegend } from "./utils/legendUtils";
 import { useCallback, useMemo } from "react";
 import { Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
@@ -175,6 +176,11 @@ export function App() {
             {activeTab === "counter" &&
               (hasRows ? (
                 <RowCounter
+                  legend={buildLegend(
+                    actions.scarfColors,
+                    state.awaySame,
+                    showCancelLegend
+                  )}
                   rows={scarfRows}
                   checked={state.checked}
                   onToggleCheck={handleToggleCheck}
