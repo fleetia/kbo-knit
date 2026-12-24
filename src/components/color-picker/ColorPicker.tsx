@@ -1,4 +1,5 @@
 import {
+  Button,
   ColorPicker as ColorControl,
   FieldGroup,
   Switch
@@ -13,6 +14,7 @@ type Props = {
   colors: AppState["colors"];
   awaySame: boolean;
   onAwaySameChange: (awaySame: boolean) => void;
+  onResetTeamColors: () => void;
   onColorChange: (key: ColorKey, value: string) => void;
 };
 
@@ -20,6 +22,7 @@ export function ColorPicker({
   colors,
   awaySame,
   onAwaySameChange,
+  onResetTeamColors,
   onColorChange
 }: Props) {
   return (
@@ -142,6 +145,14 @@ export function ColorPicker({
           </div>
         </div>
       )}
+      <Button
+        type="button"
+        variant="secondary"
+        size="compact"
+        onClick={onResetTeamColors}
+      >
+        팀 기본 색으로
+      </Button>
     </FieldGroup>
   );
 }

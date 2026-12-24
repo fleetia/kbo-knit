@@ -62,6 +62,17 @@ export type TabKey = "pattern" | "guide" | "counter" | "options";
 
 export type CheckTiming = "start" | "end";
 
+export type YarnPalette = {
+  homeWin: string;
+  homeDraw: string;
+  homeLoss: string;
+  homeCancel: string;
+  awayWin: string;
+  awayDraw: string;
+  awayLoss: string;
+  awayCancel: string;
+};
+
 export type AppState = {
   activeTab?: TabKey;
   checkTiming?: CheckTiming;
@@ -71,16 +82,9 @@ export type AppState = {
   team: TeamCode;
   awaySame: boolean;
   series: SeriesType[];
-  colors: {
-    homeWin: string;
-    homeDraw: string;
-    homeLoss: string;
-    homeCancel: string;
-    awayWin: string;
-    awayDraw: string;
-    awayLoss: string;
-    awayCancel: string;
-  };
+  colors: YarnPalette;
+  // The active team uses colors; only inactive team palettes need a snapshot.
+  teamPalettes?: Partial<Record<TeamCode, YarnPalette>>;
   checked: Record<string, boolean>;
   checkedMap?: Record<string, Record<string, boolean>>;
   rowMode: RowMode;
