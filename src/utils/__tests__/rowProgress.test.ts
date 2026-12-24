@@ -55,7 +55,29 @@ describe("game-based progress across layouts", () => {
         resolve(change(change(partial, { rowCount: 2 }), { rowCount: 5 }), rows)
           .checked
       )
-    ).toHaveLength(5);
+    ).toHaveLength(2);
+  });
+  it("does not promote partial games when an intermediate layout temporarily fits", () => {
+    const partial = {
+      ...initial,
+      rowCount: 4,
+      checked: { "game-1-0": true, "game-1-1": true }
+    };
+    const narrowed = change(partial, { rowCount: 2 });
+    for (const target of [4, 5]) {
+      expect(
+        resolve(change(narrowed, { rowCount: target }), rows).checked
+      ).toEqual(partial.checked);
+    }
+  });
+  it("recovers stale legacy row keys only when they exactly match a new row", () => {
+    const stale = {
+      ...initial,
+      checked: { "game-1-2": true, "game-1-8": true }
+    };
+    const restored = resolve(change(stale, { rowCount: 3 }), rows);
+    expect(restored.checked).toEqual({ "game-1-2": true });
+    expect(restored.pendingRows?.["2026-HANWHA"][0].keys).toEqual(["game-1-8"]);
   });
   it("survives cancelled game rows being hidden and shown", () => {
     const cancel: ScarfRow = { ...row, result: "cancel" };

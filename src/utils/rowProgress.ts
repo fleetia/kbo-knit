@@ -15,7 +15,6 @@ const repeat = (r: ScarfRow, l: RowLayout) =>
   getRowRepeat(r, l.rowMode, l.rowCount, l.cancelRowCount);
 
 // Keep the original row encoding until the matching season's game data is available.
-// Only distinct intervening layouts matter: a partial game becomes complete when it fits.
 export function changeRowLayout(
   state: AppState,
   patch: Partial<RowLayout>
@@ -24,14 +23,12 @@ export function changeRowLayout(
   const source = { rowMode, rowCount, cancelRowCount };
   const target = { ...source, ...patch };
   if (same(source, target)) return state;
-  const pendingRows: Record<string, PendingRows[]> = {};
-  for (const [id, batches] of Object.entries(state.pendingRows ?? {})) {
-    pendingRows[id] = batches.map(b =>
-      b.layouts.some(l => same(l, source))
-        ? b
-        : { ...b, layouts: [...b.layouts, source] }
-    );
-  }
+  const pendingRows = Object.fromEntries(
+    Object.entries(state.pendingRows ?? {}).map(([id, batches]) => [
+      id,
+      [...batches]
+    ])
+  );
   for (const [id, checks] of Object.entries({
     ...state.checkedMap,
     [scope(state)]: state.checked
@@ -54,6 +51,15 @@ export function resolveRowProgress(
       .filter(r => r.date.startsWith(state.season + "-"))
       .map(r => [r.gameKey, r])
   );
+  const matches = (key: string, layout: RowLayout) => {
+    const exact = games.get(key);
+    if (exact && repeat(exact, layout) === 1) return exact;
+    const suffix = key.match(/^(.*)-(0|[1-9]\d*)$/);
+    const game = suffix ? games.get(suffix[1]) : undefined;
+    if (!game || !suffix) return undefined;
+    const count = repeat(game, layout);
+    return count > 1 && Number(suffix[2]) < count ? game : undefined;
+  };
   const checked = { ...state.checked },
     remaining: PendingRows[] = [];
   let consumed = false;
@@ -61,17 +67,11 @@ export function resolveRowProgress(
     const missing: string[] = [],
       counts = new Map<ScarfRow, number>();
     for (const key of new Set(b.keys)) {
-      let r = games.get(key);
-      if (!r || repeat(r, b.layouts[0]) !== 1) {
-        const suffix = key.match(/^(.*)-(0|[1-9]\d*)$/);
-        r = suffix ? games.get(suffix[1]) : undefined;
-        if (
-          r &&
-          suffix &&
-          (repeat(r, b.layouts[0]) <= 1 ||
-            Number(suffix[2]) >= repeat(r, b.layouts[0]))
-        )
-          r = undefined;
+      const r = matches(key, b.layouts[0]);
+      if (!r && matches(key, state)) {
+        checked[key] = true;
+        consumed = true;
+        continue;
       }
       if (!r || repeat(r, state) === 0) {
         missing.push(key);
@@ -82,10 +82,7 @@ export function resolveRowProgress(
     }
     for (const [r, n] of counts) {
       const total = repeat(r, state);
-      const full = b.layouts.some(l => {
-        const length = repeat(r, l);
-        return length > 0 && n >= length;
-      });
+      const full = n === repeat(r, b.layouts[0]);
       for (let i = 0; i < (full ? total : Math.min(n, total)); i++)
         checked[total === 1 ? r.gameKey : `${r.gameKey}-${i}`] = true;
     }
