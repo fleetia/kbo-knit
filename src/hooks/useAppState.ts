@@ -10,7 +10,11 @@ import type {
   TabKey,
   TeamCode
 } from "../types/game.types";
-import { changeRowLayout, resolveRowProgress } from "../utils/rowProgress";
+import {
+  changeRowLayout,
+  editVisibleRows,
+  resolveRowProgress
+} from "../utils/rowProgress";
 import { TEAM_COLORS } from "../constants/teams";
 import { DEFAULT_STATE } from "../constants/defaults";
 import { useCloudState } from "./useCloudState";
@@ -170,34 +174,21 @@ export function useAppState(): [
         const prev = resolveRowProgress(raw, rows);
         const wasChecked = prev.checked[gameKey];
 
-        if (!allRowKeys) {
-          const checked = wasChecked
-            ? Object.fromEntries(
-                Object.entries(prev.checked).filter(([k]) => k !== gameKey)
-              )
-            : { ...prev.checked, [gameKey]: true };
-          return { ...prev, checked };
-        }
-
-        const idx = allRowKeys.indexOf(gameKey);
-        if (idx === -1) return prev;
-
-        const keysToToggle = new Set(
-          wasChecked ? allRowKeys.slice(idx) : allRowKeys.slice(0, idx + 1)
+        const idx = allRowKeys?.indexOf(gameKey);
+        if (idx === -1) return raw;
+        const keys =
+          !allRowKeys || idx === undefined
+            ? [gameKey]
+            : wasChecked
+              ? allRowKeys.slice(idx)
+              : allRowKeys.slice(0, idx + 1);
+        const changedKeys = keys.filter(
+          key => Boolean(prev.checked[key]) === Boolean(wasChecked)
         );
-        const checked = wasChecked
-          ? Object.fromEntries(
-              Object.entries(prev.checked).filter(([k]) => !keysToToggle.has(k))
-            )
-          : {
-              ...prev.checked,
-              ...Object.fromEntries([...keysToToggle].map(k => [k, true]))
-            };
+        if (!changedKeys.length) return raw;
+        const edit = editVisibleRows(raw, rows, changedKeys, !wasChecked);
 
         if (trackUndo) {
-          const changedKeys = [...keysToToggle].filter(
-            key => Boolean(prev.checked[key]) !== Boolean(checked[key])
-          );
           const account = store.getSnapshot().account?.sub;
           let used = false;
           const restore = () => {
@@ -206,27 +197,17 @@ export function useAppState(): [
             used = true;
             let restored = false;
             setState(current => {
-              if (
-                knittingScope(current) !== knittingScope(prev) ||
-                changedKeys.some(key => current.checked[key] !== checked[key])
-              )
+              if (knittingScope(current) !== knittingScope(prev))
                 return current;
-              const restoredChecks = { ...current.checked };
-              for (const key of changedKeys) {
-                if (Object.hasOwn(prev.checked, key)) {
-                  restoredChecks[key] = prev.checked[key];
-                } else {
-                  delete restoredChecks[key];
-                }
-              }
-              restored = true;
-              return { ...current, checked: restoredChecks };
+              const result = edit.undo(current);
+              restored = result !== current;
+              return result;
             });
             return restored;
           };
           change = { count: changedKeys.length, checked: !wasChecked, restore };
         }
-        return { ...prev, checked };
+        return edit.next;
       });
       return change;
     },

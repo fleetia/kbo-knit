@@ -4,7 +4,7 @@ import type {
   PendingRows,
   ScarfRow
 } from "../types/game.types";
-import { getRowRepeat } from "./gameUtils";
+import { expandScarfRows, getRowRepeat } from "./gameUtils";
 
 const scope = (state: AppState) => `${state.season}-${state.team}`;
 const same = (a: RowLayout, b: RowLayout) =>
@@ -42,6 +42,14 @@ export function changeRowLayout(
 export function resolveRowProgress(
   state: AppState,
   rows: ScarfRow[]
+): AppState {
+  return materializeRows(state, rows);
+}
+
+function materializeRows(
+  state: AppState,
+  rows: ScarfRow[],
+  consumedBatches?: PendingRows[]
 ): AppState {
   const id = scope(state),
     batches = state.pendingRows?.[id];
@@ -86,6 +94,13 @@ export function resolveRowProgress(
       for (let i = 0; i < (full ? total : Math.min(n, total)); i++)
         checked[total === 1 ? r.gameKey : `${r.gameKey}-${i}`] = true;
     }
+    if (consumedBatches && missing.length < b.keys.length) {
+      const deferred = new Set(missing);
+      consumedBatches.push({
+        ...b,
+        keys: b.keys.filter(key => !deferred.has(key))
+      });
+    }
     if (missing.length) remaining.push({ ...b, keys: missing });
   }
   if (!consumed) return state;
@@ -93,4 +108,75 @@ export function resolveRowProgress(
   if (remaining.length) pendingRows[id] = remaining;
   else delete pendingRows[id];
   return { ...state, checked, pendingRows };
+}
+
+// Materialize only games whose visible checks actually change. A shorter
+// layout may display a partial game as full without it having been completed.
+export function editVisibleRows(
+  raw: AppState,
+  rows: ScarfRow[],
+  keys: string[],
+  mark: boolean
+) {
+  const changedKeys = new Set(keys);
+  const findAffectedRows = () =>
+    rows.filter(row =>
+      expandScarfRows(
+        [row],
+        raw.rowMode,
+        raw.rowCount,
+        raw.cancelRowCount
+      ).some(r => changedKeys.has(r.rowKey))
+    );
+  const affectedRows = raw.pendingRows?.[scope(raw)]?.length
+    ? findAffectedRows()
+    : undefined;
+  const consumed: PendingRows[] = [];
+  const materialized = affectedRows
+    ? materializeRows(raw, affectedRows, consumed)
+    : raw;
+  const checked = { ...materialized.checked };
+  for (const key of changedKeys) {
+    if (mark) checked[key] = true;
+    else delete checked[key];
+  }
+  const next = { ...materialized, checked };
+  const guardedKeys = new Set(changedKeys);
+  if (consumed.length) {
+    for (const row of expandScarfRows(
+      affectedRows ?? [],
+      raw.rowMode,
+      raw.rowCount,
+      raw.cancelRowCount
+    ))
+      guardedKeys.add(row.rowKey);
+  }
+
+  function undo(current: AppState): AppState {
+    // A concurrent edit in another game is fine. Never reapply old source
+    // rows over newer sync data for the games this edit materialized.
+    if (
+      [...guardedKeys].some(key => current.checked[key] !== checked[key]) ||
+      (current.pendingRows?.[scope(current)]?.length &&
+        resolveRowProgress(current, affectedRows ?? findAffectedRows()) !==
+          current)
+    )
+      return current;
+    const restored = { ...current.checked };
+    for (const key of guardedKeys) {
+      if (Object.hasOwn(raw.checked, key)) restored[key] = raw.checked[key];
+      else delete restored[key];
+    }
+    if (!consumed.length) return { ...current, checked: restored };
+    const id = scope(current);
+    return {
+      ...current,
+      checked: restored,
+      pendingRows: {
+        ...current.pendingRows,
+        [id]: [...(current.pendingRows?.[id] ?? []), ...consumed]
+      }
+    };
+  }
+  return { next, undo };
 }
