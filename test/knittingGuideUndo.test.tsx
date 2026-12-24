@@ -103,3 +103,54 @@ it("shares one undo behavior across the pattern and counter without replaying a 
     screen.getByRole("button", { name: /^5단,/ }).getAttribute("aria-pressed")
   ).toBe("false");
 });
+
+it("keeps earlier knitting progress after checking the next game in a shorter layout and reloading", async () => {
+  const games = ["first", "next"].map((gameKey, i) => ({
+    gameKey,
+    date: `2026-04-0${i + 1}`,
+    homeTeam: "HANWHA",
+    awayTeam: "LG",
+    homeScore: 3,
+    awayScore: 2,
+    seriesType: "REGULAR_SEASON"
+  }));
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) =>
+      url.startsWith("/data/")
+        ? Response.json({ season: 2026, games })
+        : new Response(null, { status: 401 })
+    )
+  );
+  localStorage.setItem(
+    "kbo-knit",
+    JSON.stringify({ season: 2026, activeTab: "guide", rowCount: 4 })
+  );
+  const app = render(<App />);
+  const rows = () => screen.getAllByRole<HTMLInputElement>("checkbox");
+  const count = async (n: number) => {
+    fireEvent.click(await screen.findByRole("tab", { name: "옵션" }));
+    const input = screen.getByRole("spinbutton", { name: "경기 기준 줄 수" });
+    fireEvent.change(input, { target: { value: String(n) } });
+    fireEvent.blur(input);
+    fireEvent.click(screen.getByRole("tab", { name: "뜨개 가이드" }));
+  };
+  await screen.findAllByRole("checkbox");
+  fireEvent.click(rows()[2]);
+  await count(2);
+  fireEvent.click(rows()[2]);
+  app.unmount();
+  render(<App />);
+  await screen.findAllByRole("checkbox");
+  await count(4);
+  expect(rows().map(r => r.checked)).toEqual([
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false
+  ]);
+});
