@@ -15,6 +15,7 @@ import {
 } from "../utils/gameUtils";
 
 type ScarfData = {
+  baseScarfRows: ScarfRow[];
   scarfRows: ScarfRow[];
   rowKeys: string[];
   wins: number;
@@ -54,5 +55,5 @@ export function useScarfData(
 
   const rowKeys = useMemo(() => scarfRows.map(r => r.rowKey), [scarfRows]);
 
-  return { scarfRows, rowKeys, wins, draws, losses, cancels };
+  return { baseScarfRows, scarfRows, rowKeys, wins, draws, losses, cancels };
 }

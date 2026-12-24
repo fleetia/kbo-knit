@@ -103,7 +103,7 @@ export function buildScarfRows(
   });
 }
 
-function getRowRepeat(
+export function getRowRepeat(
   row: ScarfRow,
   mode: RowMode,
   count: number,
