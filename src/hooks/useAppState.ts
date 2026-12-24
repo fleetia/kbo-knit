@@ -4,11 +4,13 @@ import type {
   CheckTiming,
   Game,
   RowMode,
+  ScarfRow,
   ScarfColors,
   SeriesType,
   TabKey,
   TeamCode
 } from "../types/game.types";
+import { changeRowLayout, resolveRowProgress } from "../utils/rowProgress";
 import { TEAM_COLORS } from "../constants/teams";
 import { DEFAULT_STATE } from "../constants/defaults";
 import { useCloudState } from "./useCloudState";
@@ -29,7 +31,8 @@ type AppActions = {
   toggleChecked: (
     gameKey: string,
     allRowKeys?: string[],
-    trackUndo?: boolean
+    trackUndo?: boolean,
+    rows?: ScarfRow[]
   ) => CheckChange | undefined;
   setRowMode: (mode: RowMode) => void;
   setRowCount: (count: number) => void;
@@ -140,24 +143,31 @@ export function useAppState(): [
   );
 
   const setRowMode = useCallback(
-    (rowMode: RowMode) => setState(prev => ({ ...prev, rowMode })),
+    (rowMode: RowMode) => setState(prev => changeRowLayout(prev, { rowMode })),
     [setState]
   );
 
   const setRowCount = useCallback(
-    (rowCount: number) => setState(prev => ({ ...prev, rowCount })),
+    (rowCount: number) => setState(prev => changeRowLayout(prev, { rowCount })),
     [setState]
   );
 
   const setCancelRowCount = useCallback(
-    (cancelRowCount: number) => setState(prev => ({ ...prev, cancelRowCount })),
+    (cancelRowCount: number) =>
+      setState(prev => changeRowLayout(prev, { cancelRowCount })),
     [setState]
   );
 
   const toggleChecked = useCallback(
-    (gameKey: string, allRowKeys?: string[], trackUndo = false) => {
+    (
+      gameKey: string,
+      allRowKeys?: string[],
+      trackUndo = false,
+      rows: ScarfRow[] = []
+    ) => {
       let change: CheckChange | undefined;
-      setState(prev => {
+      setState(raw => {
+        const prev = resolveRowProgress(raw, rows);
         const wasChecked = prev.checked[gameKey];
 
         if (!allRowKeys) {

@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from "react";
+import { resolveRowProgress } from "./utils/rowProgress";
 import { Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CheckUndo } from "./components/check-undo/CheckUndo";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
@@ -43,21 +44,26 @@ export function App() {
     actions.removeCustomGame
   );
 
-  const { scarfRows, rowKeys, wins, draws, losses, cancels } = useScarfData(
-    allGames,
-    state.team,
-    state.series,
-    actions.scarfColors,
-    state.rowMode,
-    state.rowCount,
-    state.cancelRowCount
-  );
+  const { baseScarfRows, scarfRows, rowKeys, wins, draws, losses, cancels } =
+    useScarfData(
+      allGames,
+      state.team,
+      state.series,
+      actions.scarfColors,
+      state.rowMode,
+      state.rowCount,
+      state.cancelRowCount
+    );
 
+  const checked = useMemo(
+    () => resolveRowProgress(state, baseScarfRows).checked,
+    [state, baseScarfRows]
+  );
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
   const handleToggleCheck = useCallback(
-    (key: string) => actions.toggleChecked(key, rowKeys, true),
-    [actions, rowKeys]
+    (key: string) => actions.toggleChecked(key, rowKeys, true, baseScarfRows),
+    [actions, rowKeys, baseScarfRows]
   );
 
   const checkScope = JSON.stringify([cloud.account?.sub, knittingScope(state)]);
@@ -157,7 +163,7 @@ export function App() {
                       losses={losses}
                       cancels={cancels}
                       showCancelLegend={showCancelLegend}
-                      checked={state.checked}
+                      checked={checked}
                       onToggleCheck={toggle}
                     />
                   )}
@@ -173,7 +179,7 @@ export function App() {
                   {toggle => (
                     <KnittingGuide
                       rows={scarfRows}
-                      checked={state.checked}
+                      checked={checked}
                       onToggleCheck={toggle}
                     />
                   )}
@@ -189,7 +195,7 @@ export function App() {
                   {toggle => (
                     <RowCounter
                       rows={scarfRows}
-                      checked={state.checked}
+                      checked={checked}
                       onToggleCheck={toggle}
                       checkTiming={state.checkTiming ?? "start"}
                       onCheckTimingChange={actions.setCheckTiming}

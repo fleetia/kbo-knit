@@ -62,6 +62,13 @@ export type TabKey = "pattern" | "guide" | "counter" | "options";
 
 export type CheckTiming = "start" | "end";
 
+export type RowLayout = {
+  rowMode: RowMode;
+  rowCount: number;
+  cancelRowCount: number;
+};
+export type PendingRows = { keys: string[]; layouts: RowLayout[] };
+
 export type AppState = {
   activeTab?: TabKey;
   checkTiming?: CheckTiming;
@@ -82,6 +89,7 @@ export type AppState = {
     awayCancel: string;
   };
   checked: Record<string, boolean>;
+  pendingRows?: Record<string, PendingRows[]>;
   checkedMap?: Record<string, Record<string, boolean>>;
   rowMode: RowMode;
   rowCount: number;
