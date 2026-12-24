@@ -21,6 +21,7 @@ type AppActions = {
   toggleSeries: (series: SeriesType) => void;
   setColor: (key: keyof AppState["colors"], value: string) => void;
   toggleChecked: (gameKey: string, allRowKeys?: string[]) => void;
+  setRowsPer10cm: (value: number | undefined) => void;
   setRowMode: (mode: RowMode) => void;
   setRowCount: (count: number) => void;
   setCancelRowCount: (count: number) => void;
@@ -115,6 +116,12 @@ export function useAppState(): [
   const setColor = useCallback(
     (key: keyof AppState["colors"], value: string) =>
       setState(prev => ({ ...prev, colors: { ...prev.colors, [key]: value } })),
+    [setState]
+  );
+
+  const setRowsPer10cm = useCallback(
+    (rowsPer10cm: number | undefined) =>
+      setState(prev => ({ ...prev, rowsPer10cm })),
     [setState]
   );
 
@@ -237,6 +244,7 @@ export function useAppState(): [
       toggleSeries,
       setColor,
       toggleChecked,
+      setRowsPer10cm,
       setRowMode,
       setRowCount,
       setCancelRowCount,

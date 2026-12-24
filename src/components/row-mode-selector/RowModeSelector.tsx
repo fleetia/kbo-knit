@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { FieldGroup, Select, TextField } from "@fleetia/lagrange";
 
+import { ScarfLength, type LengthEstimate } from "../scarf-length/ScarfLength";
+import { isRowGauge } from "../../utils/scarfLength";
 import type { RowMode } from "../../types/game.types";
 import * as s from "./RowModeSelector.css";
 
 type Props = {
+  rowsPer10cm?: number;
+  onGaugeChange: (value: number | undefined) => void;
+  estimatedLength: LengthEstimate;
   mode: RowMode;
   count: number;
   cancelCount: number;
@@ -33,6 +38,9 @@ function clampCancelCount(v: string): number {
 }
 
 export function RowModeSelector({
+  rowsPer10cm,
+  onGaugeChange,
+  estimatedLength,
   mode,
   count,
   cancelCount,
@@ -43,6 +51,10 @@ export function RowModeSelector({
   const [draft, setDraft] = useState<string | null>(null);
   const [cancelDraft, setCancelDraft] = useState<string | null>(null);
 
+  const gaugeId = useId();
+  const [gaugeDraft, setGaugeDraft] = useState<string | null>(null);
+  const gaugeText = gaugeDraft ?? String(rowsPer10cm ?? "");
+  const invalidGauge = gaugeText !== "" && !isRowGauge(Number(gaugeText));
   return (
     <FieldGroup legend="줄 수 설정" className={s.group}>
       <div className={s.row}>
@@ -93,6 +105,35 @@ export function RowModeSelector({
         />
         <span>줄 (0=숨김)</span>
       </div>
+      <div className={s.row}>
+        <label htmlFor={gaugeId}>10cm에 몇 단</label>
+        <TextField
+          id={gaugeId}
+          type="number"
+          inputMode="decimal"
+          step="any"
+          min="0"
+          aria-invalid={invalidGauge || undefined}
+          aria-describedby={`${gaugeId}-help`}
+          value={gaugeText}
+          onChange={event => {
+            const value = event.currentTarget.value;
+            setGaugeDraft(value);
+            if (value === "") onGaugeChange(undefined);
+            else if (isRowGauge(Number(value))) onGaugeChange(Number(value));
+          }}
+          onBlur={() => {
+            if (!invalidGauge) setGaugeDraft(null);
+          }}
+          className={s.countInput}
+        />
+      </div>
+      <div id={`${gaugeId}-help`}>
+        {invalidGauge
+          ? "0보다 큰 단 수를 입력하세요."
+          : "세로 10cm의 단 수를 입력하면 길이가 보여요."}
+      </div>
+      {!invalidGauge && <ScarfLength estimate={estimatedLength} />}
     </FieldGroup>
   );
 }

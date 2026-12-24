@@ -4,6 +4,7 @@ import { CloudAccount } from "./components/cloud-account/CloudAccount";
 import { useAppState } from "./hooks/useAppState";
 import { useKboData } from "./hooks/useKboData";
 import { useCustomGameSync } from "./hooks/useCustomGameSync";
+import { estimateScarfLength } from "./utils/scarfLength";
 import { useScarfData } from "./hooks/useScarfData";
 import { hasStoredValue } from "./hooks/useLocalStorage";
 import type { TabKey } from "./types/game.types";
@@ -52,6 +53,14 @@ export function App() {
     state.cancelRowCount
   );
 
+  const estimatedLength = useMemo(
+    () =>
+      !isLoading && !error
+        ? estimateScarfLength(rowKeys, state.checked, state.rowsPer10cm)
+        : null,
+    [isLoading, error, rowKeys, state.checked, state.rowsPer10cm]
+  );
+
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
   const handleToggleCheck = useCallback(
@@ -75,6 +84,9 @@ export function App() {
           onColorChange={actions.setColor}
         />
         <RowModeSelector
+          rowsPer10cm={state.rowsPer10cm}
+          onGaugeChange={actions.setRowsPer10cm}
+          estimatedLength={estimatedLength}
           mode={state.rowMode}
           count={state.rowCount}
           cancelCount={state.cancelRowCount}
@@ -84,7 +96,7 @@ export function App() {
         />
       </div>
     ),
-    [state, actions, cloud, cloudStore]
+    [state, actions, cloud, cloudStore, estimatedLength]
   );
 
   const hasRows = !isLoading && !error && scarfRows.length > 0;
@@ -175,6 +187,7 @@ export function App() {
             {activeTab === "counter" &&
               (hasRows ? (
                 <RowCounter
+                  estimatedLength={estimatedLength}
                   rows={scarfRows}
                   checked={state.checked}
                   onToggleCheck={handleToggleCheck}
