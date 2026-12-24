@@ -145,14 +145,16 @@ export function ColorPicker({
           </div>
         </div>
       )}
-      <Button
-        type="button"
-        variant="secondary"
-        size="compact"
-        onClick={onResetTeamColors}
-      >
-        팀 기본 색으로
-      </Button>
+      <div className={s.colorRow}>
+        <Button
+          type="button"
+          variant="secondary"
+          size="compact"
+          onClick={onResetTeamColors}
+        >
+          팀 기본 색으로
+        </Button>
+      </div>
     </FieldGroup>
   );
 }
