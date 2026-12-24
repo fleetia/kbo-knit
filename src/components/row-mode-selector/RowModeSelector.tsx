@@ -105,16 +105,19 @@ export function RowModeSelector({
         />
         <span>줄 (0=숨김)</span>
       </div>
-      <div className={s.row}>
-        <label htmlFor={gaugeId}>10cm에 몇 단</label>
+      <div className={s.gauge}>
+        <label htmlFor={gaugeId}>10cm에</label>
         <TextField
           id={gaugeId}
           type="number"
           inputMode="decimal"
           step="any"
           min="0"
+          aria-label="10cm에 몇 단"
           aria-invalid={invalidGauge || undefined}
-          aria-describedby={`${gaugeId}-help`}
+          aria-describedby={
+            invalidGauge || gaugeText === "" ? `${gaugeId}-help` : undefined
+          }
           value={gaugeText}
           onChange={event => {
             const value = event.currentTarget.value;
@@ -127,13 +130,19 @@ export function RowModeSelector({
           }}
           className={s.countInput}
         />
+        <span>단</span>
+        {invalidGauge || gaugeText === "" ? (
+          <p className={s.gaugeDetail} id={`${gaugeId}-help`}>
+            {invalidGauge
+              ? "0보다 큰 단 수를 입력하세요."
+              : "세로 10cm의 단 수를 입력하면 길이가 보여요."}
+          </p>
+        ) : (
+          <div className={s.gaugeDetail}>
+            <ScarfLength estimate={estimatedLength} />
+          </div>
+        )}
       </div>
-      <div id={`${gaugeId}-help`}>
-        {invalidGauge
-          ? "0보다 큰 단 수를 입력하세요."
-          : "세로 10cm의 단 수를 입력하면 길이가 보여요."}
-      </div>
-      {!invalidGauge && <ScarfLength estimate={estimatedLength} />}
     </FieldGroup>
   );
 }
