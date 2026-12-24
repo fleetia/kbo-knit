@@ -73,6 +73,7 @@ export function App() {
           awaySame={state.awaySame}
           onAwaySameChange={actions.setAwaySame}
           onColorChange={actions.setColor}
+          onResetTeamColors={actions.resetTeamColors}
         />
         <RowModeSelector
           mode={state.rowMode}
