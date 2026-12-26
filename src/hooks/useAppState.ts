@@ -15,10 +15,17 @@ import {
   editVisibleRows,
   resolveRowProgress
 } from "../utils/rowProgress";
-import { TEAM_COLORS } from "../constants/teams";
+import { TEAM_COLORS, TEAM_NAMES } from "../constants/teams";
 import { DEFAULT_STATE } from "../constants/defaults";
 import { useCloudState } from "./useCloudState";
 import type { CloudSnapshot, CloudStore } from "../cloud/types";
+
+import {
+  applyOfficialGameMatches,
+  getScarfColors,
+  scoreCorrection,
+  type OfficialGameMatch
+} from "../utils/officialGameProgress";
 
 export type CheckChange = {
   count: number;
@@ -47,6 +54,7 @@ type AppActions = {
   setStockinetteOddKnit: (oddKnit: boolean) => void;
   addCustomGame: (game: Game) => void;
   removeCustomGame: (gameKey: string) => void;
+  reconcileOfficialGames: (matches: OfficialGameMatch[]) => string[];
   scarfColors: ScarfColors;
 };
 
@@ -254,25 +262,37 @@ export function useAppState(): [
     [setState]
   );
 
+  const reconcileOfficialGames = useCallback(
+    (matches: OfficialGameMatch[]) => {
+      const messages: string[] = [];
+      setState(prev => {
+        const next = applyOfficialGameMatches(prev, matches);
+        if (next === prev) return prev;
+        for (const pair of matches) {
+          if (
+            !prev.customGames.some(g => g.gameKey === pair.custom.gameKey) ||
+            next.customGames.some(g => g.gameKey === pair.custom.gameKey)
+          )
+            continue;
+          const team =
+            prev.team === pair.custom.awayTeam
+              ? prev.team
+              : pair.custom.homeTeam;
+          const message = scoreCorrection(pair, team, prev);
+          if (message)
+            messages.push(
+              pair.custom.date + " · " + TEAM_NAMES[team] + " " + message
+            );
+        }
+        return next;
+      });
+      return messages;
+    },
+    [setState]
+  );
+
   const scarfColors: ScarfColors = useMemo(() => {
-    const { colors, awaySame } = state;
-    const home = {
-      win: colors.homeWin,
-      draw: colors.homeDraw,
-      loss: colors.homeLoss,
-      cancel: colors.homeCancel
-    };
-    return {
-      home,
-      away: awaySame
-        ? home
-        : {
-            win: colors.awayWin,
-            draw: colors.awayDraw,
-            loss: colors.awayLoss,
-            cancel: colors.awayCancel
-          }
-    };
+    return getScarfColors(state);
   }, [state]);
 
   return [
@@ -293,6 +313,7 @@ export function useAppState(): [
       setStockinetteOddKnit,
       addCustomGame,
       removeCustomGame,
+      reconcileOfficialGames,
       scarfColors
     },
     cloud,

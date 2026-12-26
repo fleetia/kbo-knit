@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { resolveRowProgress } from "./utils/rowProgress";
-import { Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
+import { Button, Text, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CheckUndo } from "./components/check-undo/CheckUndo";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
 import { knittingScope, useAppState } from "./hooks/useAppState";
@@ -37,11 +37,13 @@ export function App() {
   const activeTab = rawState.activeTab ?? DEFAULT_TAB;
   const { games, isLoading, error } = useKboData(rawState.season);
 
-  const allGames = useCustomGameSync(
+  const { allGames, messages, dismiss } = useCustomGameSync(
     games,
     rawState.customGames ?? [],
     rawState.season,
-    actions.removeCustomGame
+    rawState.claimedOfficialGames,
+    actions.reconcileOfficialGames,
+    cloud.account?.sub
   );
 
   const { baseScarfRows, scarfRows, rowKeys, wins, draws, losses, cancels } =
@@ -111,6 +113,21 @@ export function App() {
 
       {isLoading && <p className={s.loading}>데이터 로딩 중...</p>}
       {error && <p className={s.error}>{error}</p>}
+
+      {messages.length > 0 && (
+        <div>
+          <div role="status">
+            {messages.map((message, index) => (
+              <Text as="p" key={index}>
+                {message}
+              </Text>
+            ))}
+          </div>
+          <Button variant="quiet" size="compact" onClick={dismiss}>
+            안내 닫기
+          </Button>
+        </div>
+      )}
 
       {hasRows && (
         <>

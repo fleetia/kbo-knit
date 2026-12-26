@@ -1,30 +1,53 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Game } from "../types/game.types";
-import { getMatchupKey, getRealMatchups } from "../utils/gameUtils";
+import {
+  matchOfficialGames,
+  type OfficialGameMatch
+} from "../utils/officialGameProgress";
 
 export function useCustomGameSync(
   games: Game[],
   customGames: Game[],
   season: number,
-  removeCustomGame: (gameKey: string) => void
-): Game[] {
+  claimed: string[] | undefined,
+  reconcile: (matches: OfficialGameMatch[]) => string[],
+  owner: string | undefined
+) {
+  const [notice, setNotice] = useState<{
+    owner: string | undefined;
+    season: number;
+    messages: string[];
+  }>();
   const seasonCustom = useMemo(
-    () => customGames.filter(g => g.date.startsWith(String(season))),
+    () => customGames.filter(g => g.date.startsWith(season + "-")),
     [customGames, season]
   );
-
-  const realMatchups = useMemo(() => getRealMatchups(games), [games]);
+  const matches = useMemo(
+    () => matchOfficialGames(seasonCustom, games, claimed),
+    [games, seasonCustom, claimed]
+  );
 
   useEffect(() => {
-    seasonCustom
-      .filter(g => realMatchups.has(getMatchupKey(g)))
-      .forEach(g => removeCustomGame(g.gameKey));
-  }, [seasonCustom, realMatchups, removeCustomGame]);
+    if (!matches.length) return;
+    const messages = reconcile(matches);
+    if (messages.length) {
+      // Store only the notice resulting from a successful synchronous store edit.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setNotice({ owner, season, messages });
+    }
+  }, [matches, reconcile, owner, season]);
 
-  return useMemo(() => {
-    const filtered = seasonCustom.filter(
-      g => !realMatchups.has(getMatchupKey(g))
-    );
-    return filtered.length === 0 ? games : [...games, ...filtered];
-  }, [games, seasonCustom, realMatchups]);
+  const allGames = useMemo(() => {
+    const matched = new Set(matches.map(m => m.custom.gameKey));
+    const remaining = seasonCustom.filter(g => !matched.has(g.gameKey));
+    return remaining.length ? [...games, ...remaining] : games;
+  }, [games, seasonCustom, matches]);
+  return {
+    allGames,
+    messages:
+      notice && notice.owner === owner && notice.season === season
+        ? notice.messages
+        : [],
+    dismiss: () => setNotice(undefined)
+  };
 }

@@ -94,5 +94,6 @@ export type AppState = {
   rowMode: RowMode;
   rowCount: number;
   cancelRowCount: number;
+  claimedOfficialGames?: string[];
   customGames: Game[];
 };
