@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Button, Section, SectionHeader, Text } from "@fleetia/lagrange";
 
+import type { PaletteSettings } from "../../cloud/validation";
+import { PaletteCopyButton } from "../palette-link/PaletteCopyButton";
+import * as paletteStyles from "../palette-link/PaletteLink.css";
 import { saveScarf, type ScarfDetails } from "./scarfImage";
 import type { ScarfColors } from "../../types/game.types";
 import { buildLegend } from "../../utils/legendUtils";
@@ -10,6 +13,8 @@ import * as s from "./ScarfHorizontal.css";
 const REGULAR_SEASON_GAMES = 144;
 
 type Props = ScarfDetails & {
+  palette?: PaletteSettings;
+  previewOnly?: boolean;
   colors: ScarfColors;
   awaySame: boolean;
   showCancelLegend?: boolean;
@@ -17,6 +22,8 @@ type Props = ScarfDetails & {
 };
 
 export function ScarfHorizontal({
+  palette,
+  previewOnly,
   rows,
   colors,
   awaySame,
@@ -63,15 +70,20 @@ export function ScarfHorizontal({
         headingVariant="subsection"
         rule="none"
         aside={
-          <Button
-            type="button"
-            variant="secondary"
-            size="compact"
-            disabled={saving}
-            onClick={handleSave}
-          >
-            이미지로 저장
-          </Button>
+          !previewOnly && (
+            <div className={paletteStyles.actions}>
+              <Button
+                type="button"
+                variant="secondary"
+                size="compact"
+                disabled={saving}
+                onClick={handleSave}
+              >
+                이미지로 저장
+              </Button>
+              {palette && <PaletteCopyButton palette={palette} />}
+            </div>
+          )
         }
       />
       {attendance && attendedCount > 0 && (

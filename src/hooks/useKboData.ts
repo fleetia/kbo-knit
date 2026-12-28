@@ -29,7 +29,9 @@ export function useKboData(season: number): UseKboDataReturn {
         return res.json() as Promise<KboData>;
       })
       .then(data => {
-        setGames(data.games as Game[]);
+        if (!Array.isArray(data?.games))
+          throw new Error(`${season}년 데이터를 읽을 수 없어요.`);
+        setGames(data.games);
         setIsLoading(false);
       })
       .catch((err: Error) => {

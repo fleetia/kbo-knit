@@ -1,6 +1,11 @@
 import type { AppState } from "../types/game.types";
 
-export const CURRENT_YEAR = new Date().getFullYear();
+export const CURRENT_YEAR = Number(
+  new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Seoul",
+    year: "numeric"
+  }).format(new Date())
+);
 
 export const DEFAULT_STATE: AppState = {
   season: CURRENT_YEAR,
