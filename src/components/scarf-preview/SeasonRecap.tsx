@@ -11,7 +11,7 @@ export function SeasonRecap({
   onJump
 }: {
   data: ReturnType<typeof seasonRecap>;
-  onJump: (streak: Streak) => void;
+  onJump: (result: "win" | "loss", streak: Streak) => void;
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -19,6 +19,8 @@ export function SeasonRecap({
     <section className={s.section} aria-label="시즌 돌아보기">
       <Button
         type="button"
+        variant="secondary"
+        size="compact"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
@@ -52,7 +54,7 @@ export function SeasonRecap({
                       type="button"
                       variant="secondary"
                       size="compact"
-                      onClick={() => onJump(st)}
+                      onClick={() => onJump(result, st)}
                       aria-label={`${st.count}${label} 구간 보기, ${st.from}단부터 ${st.to}단까지`}
                     >
                       {st.count}

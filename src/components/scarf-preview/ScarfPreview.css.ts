@@ -1,4 +1,5 @@
 import { style, globalStyle } from "@vanilla-extract/css";
+import { themeVars } from "@fleetia/lagrange/theme";
 import { vars } from "../../styles/theme.css";
 
 export const container = style({});
@@ -98,3 +99,17 @@ globalStyle(`${expanded} ${tooltip}`, {
 globalStyle(`${done} ${tooltip}`, {
   textDecoration: "line-through"
 });
+
+const recapBorder = themeVars.semantic.color.content.primary;
+globalStyle(`${row}[data-recap-marked]`, {
+  borderInline: `thick double ${recapBorder}`
+});
+globalStyle(`${row}[data-recap-start]`, {
+  borderBlockStart: `2px dashed ${recapBorder}`
+});
+globalStyle(`${row}[data-recap-end]`, {
+  borderBlockEnd: `2px dashed ${recapBorder}`
+});
+
+globalStyle(`${row}${done}[data-recap-marked]`, { opacity: 1 });
+globalStyle(`${row}${done}[data-recap-marked] ${bar}`, { opacity: 0.35 });

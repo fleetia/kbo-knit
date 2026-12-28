@@ -26,10 +26,3 @@ export const line = style({
 });
 export const record = style({ margin: 0 });
 export const label = style({ margin: 0, fontSize: t.typography.size.label });
-export const marked = style({
-  borderInline: `thick double ${t.color.content.primary}`,
-  opacity: 1
-});
-export const edge = style({
-  borderBlockEnd: `dashed ${t.color.content.primary}`
-});

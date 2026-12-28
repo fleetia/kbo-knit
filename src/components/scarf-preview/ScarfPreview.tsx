@@ -5,7 +5,6 @@ import { buildLegend } from "../../utils/legendUtils";
 import { Legend } from "../legend/Legend";
 import { SeasonRecap } from "./SeasonRecap";
 import { seasonRecap, type Streak } from "../../utils/seasonRecap";
-import * as recapStyle from "./SeasonRecap.css";
 import * as s from "./ScarfPreview.css";
 
 type Props = {
@@ -38,13 +37,10 @@ export function ScarfPreview({
 
   const recap = useMemo(() => seasonRecap(rows), [rows]);
   const scarf = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useState<Streak | null>(null);
-  const marked =
-    selected && (selected === recap.best.win || selected === recap.best.loss)
-      ? selected
-      : null;
-  const jump = (streak: Streak) => {
-    setSelected(streak);
+  const [selected, setSelected] = useState<"win" | "loss" | null>(null);
+  const marked = selected ? recap.best[selected] : null;
+  const jump = (result: "win" | "loss", streak: Streak) => {
+    setSelected(result);
     const first = scarf.current?.children.item(
       streak.from - 1
     ) as HTMLButtonElement | null;
@@ -91,14 +87,17 @@ export function ScarfPreview({
           const inRange = Boolean(
             marked && i + 1 >= marked.from && i + 1 <= marked.to
           );
-          const edge = marked && (i + 1 === marked.from || i + 1 === marked.to);
+
           return (
             <button
               key={r.rowKey}
               type="button"
               aria-label={`${inRange ? "선택한 구간, " : ""}${i + 1}단, ${r.date} ${r.isHome ? "홈" : "원정"} vs ${r.opponent}, ${result}`}
               aria-pressed={isDone}
-              className={`${s.row} ${inRange ? recapStyle.marked : ""} ${edge ? recapStyle.edge : ""} ${isDone ? s.done : ""} ${isExpanded ? s.expanded : ""}`}
+              data-recap-marked={inRange || undefined}
+              data-recap-start={marked?.from === i + 1 || undefined}
+              data-recap-end={marked?.to === i + 1 || undefined}
+              className={`${s.row} ${isDone ? s.done : ""} ${isExpanded ? s.expanded : ""}`}
               onClick={event => handleRowClick(r.rowKey, event.detail > 0)}
             >
               <span className={s.bar} style={{ background: r.color }}>
