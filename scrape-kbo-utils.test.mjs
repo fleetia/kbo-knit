@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCancelledGame, parseOptions } from "./scrape-kbo-utils.mjs";
+import { isCancelledGame } from "./scrape-kbo-utils.mjs";
 
 describe("isCancelledGame", () => {
   it.each(["우천취소", "한파취소", "강설취소", "그라운드사정", "기타"])(
