@@ -34,6 +34,7 @@ export type CheckChange = {
 };
 
 type AppActions = {
+  toggleAttendance: (gameKey: string, matches?: OfficialGameMatch[]) => void;
   setSeason: (season: number) => void;
   setTeam: (team: TeamCode) => void;
   setAwaySame: (awaySame: boolean) => void;
@@ -87,6 +88,19 @@ export function useAppState(): [
       cancelRowCount: rawState.cancelRowCount ?? DEFAULT_STATE.cancelRowCount
     }),
     [rawState]
+  );
+
+  const toggleAttendance = useCallback(
+    (gameKey: string, matches: OfficialGameMatch[] = []) => {
+      setState(raw => {
+        const prev = applyOfficialGameMatches(raw, matches);
+        const keys = new Set(prev.attendedGameKeys);
+        if (keys.has(gameKey)) keys.delete(gameKey);
+        else keys.add(gameKey);
+        return { ...prev, attendedGameKeys: [...keys] };
+      });
+    },
+    [setState]
   );
 
   const setSeason = useCallback(
@@ -274,6 +288,9 @@ export function useAppState(): [
     (gameKey: string) =>
       setState(prev => ({
         ...prev,
+        ...(prev.attendedGameKeys?.includes(gameKey) && {
+          attendedGameKeys: prev.attendedGameKeys.filter(key => key !== gameKey)
+        }),
         customGames: (prev.customGames ?? []).filter(g => g.gameKey !== gameKey)
       })),
     [setState]
@@ -325,6 +342,7 @@ export function useAppState(): [
   return [
     state,
     {
+      toggleAttendance,
       setSeason,
       setTeam,
       setAwaySame,

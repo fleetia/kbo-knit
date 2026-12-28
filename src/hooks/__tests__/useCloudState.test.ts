@@ -958,7 +958,8 @@ describe("official result reconciliation during cloud startup", () => {
         season: 2026,
         team: "HANWHA",
         customGames: [manual],
-        checked: { [manual.gameKey]: true }
+        checked: { [manual.gameKey]: true },
+        attendedGameKeys: [manual.gameKey, "untouched"]
       };
       writeStored(OWNER_KEY, "user-a");
       writeStored(localKey("user-a"), {
@@ -1007,6 +1008,15 @@ describe("official result reconciliation during cloud startup", () => {
       expect(readLocal("user-a")?.state.checked).toEqual({
         [official.gameKey]: true
       });
+      act(() =>
+        first.result.current.actions.toggleAttendance(
+          official.gameKey,
+          first.result.current.view.matches
+        )
+      );
+      expect(readLocal("user-a")?.state.attendedGameKeys).toEqual([
+        "untouched"
+      ]);
       act(() => {
         for (const key of later) actions.toggleChecked(key, keys);
         actions.setAwaySame(false);
@@ -1020,6 +1030,9 @@ describe("official result reconciliation during cloud startup", () => {
         Object.fromEntries(keys.map(key => [key, true]))
       );
       expect(reopened.result.current.view.displayState.customGames).toEqual([]);
+      expect(
+        reopened.result.current.view.displayState.attendedGameKeys
+      ).toEqual(["untouched"]);
       expect(
         network.mock.calls.some(([, opts]) => opts?.method === "PUT")
       ).toBe(false);

@@ -96,4 +96,5 @@ export type AppState = {
   cancelRowCount: number;
   claimedOfficialGames?: string[];
   customGames: Game[];
+  attendedGameKeys?: string[];
 };

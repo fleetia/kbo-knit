@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from "react";
+import { countResults } from "./utils/gameUtils";
 import { resolveRowProgress } from "./utils/rowProgress";
 import { Button, Text, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CheckUndo } from "./components/check-undo/CheckUndo";
@@ -59,6 +60,15 @@ export function App() {
   const state = useMemo(
     () => resolveRowProgress(displayState, baseScarfRows),
     [displayState, baseScarfRows]
+  );
+  const attended = useMemo(
+    () => new Set(state.attendedGameKeys),
+    [state.attendedGameKeys]
+  );
+  // Base rows have one game each, in the selected team's perspective, before row expansion.
+  const attendance = useMemo(
+    () => countResults(baseScarfRows.filter(row => attended.has(row.gameKey))),
+    [baseScarfRows, attended]
   );
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
@@ -135,6 +145,7 @@ export function App() {
             team={state.team}
             season={state.season}
             record={{ wins, draws, losses, cancels }}
+            attendance={attendance}
             rows={scarfRows}
             colors={actions.scarfColors}
             awaySame={state.awaySame}
@@ -172,6 +183,7 @@ export function App() {
                 <CheckUndo key={checkScope} toggle={handleToggleCheck}>
                   {toggle => (
                     <ScarfPreview
+                      attended={attended}
                       rows={scarfRows}
                       colors={actions.scarfColors}
                       awaySame={state.awaySame}
@@ -195,6 +207,10 @@ export function App() {
                 <CheckUndo key={checkScope} toggle={handleToggleCheck}>
                   {toggle => (
                     <KnittingGuide
+                      attended={attended}
+                      onToggleAttendance={gameKey =>
+                        actions.toggleAttendance(gameKey, matches)
+                      }
                       rows={scarfRows}
                       checked={state.checked}
                       onToggleCheck={toggle}
@@ -211,6 +227,7 @@ export function App() {
                 <CheckUndo key={checkScope} toggle={handleToggleCheck}>
                   {toggle => (
                     <RowCounter
+                      attended={attended}
                       rows={scarfRows}
                       checked={state.checked}
                       onToggleCheck={toggle}

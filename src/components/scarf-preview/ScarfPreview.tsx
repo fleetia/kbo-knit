@@ -15,6 +15,7 @@ type Props = {
   cancels: number;
   showCancelLegend?: boolean;
   checked: Record<string, boolean>;
+  attended?: ReadonlySet<string>;
   onToggleCheck: (gameKey: string, source: HTMLElement) => void;
 };
 
@@ -28,6 +29,7 @@ export function ScarfPreview({
   cancels,
   showCancelLegend,
   checked,
+  attended,
   onToggleCheck
 }: Props) {
   const legend = buildLegend(colors, awaySame, showCancelLegend);
@@ -67,12 +69,13 @@ export function ScarfPreview({
             r.result === "cancel"
               ? "취소"
               : `${r.score} ${RESULT_LABELS[r.result]}`;
+          const attendance = attended?.has(r.gameKey) ? " · 직관" : "";
           const isExpanded = expandedKey === r.rowKey;
           return (
             <button
               key={r.rowKey}
               type="button"
-              aria-label={`${i + 1}단, ${r.date} ${r.isHome ? "홈" : "원정"} vs ${r.opponent}, ${result}`}
+              aria-label={`${i + 1}단, ${r.date} ${r.isHome ? "홈" : "원정"} vs ${r.opponent}, ${result}${attendance}`}
               aria-pressed={isDone}
               className={`${s.row} ${isDone ? s.done : ""} ${isExpanded ? s.expanded : ""}`}
               onClick={event =>
@@ -82,6 +85,7 @@ export function ScarfPreview({
               <span className={s.bar} style={{ background: r.color }}>
                 <span className={s.tooltip}>
                   {r.date} {r.prefix} vs {r.opponent} {result}
+                  {attendance}
                 </span>
               </span>
             </button>
