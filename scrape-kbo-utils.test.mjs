@@ -31,7 +31,7 @@ describe("November schedule collection", () => {
   it("uses Korean dates for a daily run at the November boundary", () => {
     expect(parseOptions([], new Date("2026-10-31T18:00:00Z"))).toEqual({
       season: 2026,
-      months: [11]
+      months: [10, 11]
     });
   });
   it.each(["WC\n승리팀", "준PO\n승리팀", "PO 승리팀"])(
@@ -46,4 +46,28 @@ describe("November schedule collection", () => {
       expect(isPostseasonPlaceholder(name)).toBe(false);
     }
   );
+});
+
+describe("KST daily scrape coverage", () => {
+  it.each([
+    ["2026-04-30T18:00:00Z", [4, 5]],
+    ["2026-10-31T18:00:00Z", [10, 11]],
+    ["2026-11-30T18:00:00Z", [11, 12]],
+    ["2026-11-01T18:00:00Z", [11]]
+  ])("collects both dates without a duplicate month at %s", (time, months) => {
+    expect(parseOptions([], new Date(time))).toEqual({ season: 2026, months });
+  });
+
+  it("includes the previous month with --next-month", () => {
+    expect(
+      parseOptions(["--next-month"], new Date("2026-04-30T18:00:00Z")).months
+    ).toEqual([4, 5, 6]);
+  });
+
+  it("does not fetch last December using the new season ID", () => {
+    expect(parseOptions([], new Date("2026-12-31T18:00:00Z"))).toEqual({
+      season: 2027,
+      months: [1]
+    });
+  });
 });
