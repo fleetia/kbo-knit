@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCancelledGame } from "./scrape-kbo-utils.mjs";
+import { isCancelledGame, parseOptions } from "./scrape-kbo-utils.mjs";
 
 describe("isCancelledGame", () => {
   it.each(["우천취소", "한파취소", "강설취소", "그라운드사정", "기타"])(
@@ -23,7 +23,7 @@ describe("schedule snapshots", () => {
   it("handles all months, local dates and rejects invalid options", () => {
     expect(parseOptions(["2027", "--all"])).toEqual({
       season: 2027,
-      months: [3, 4, 5, 6, 7, 8, 9, 10]
+      months: [3, 4, 5, 6, 7, 8, 9, 10, 11]
     });
     expect(parseOptions([], new Date("2026-12-31T18:00Z"))).toEqual({
       season: 2027,
@@ -62,8 +62,32 @@ describe("schedule snapshots", () => {
 it("refreshes the current and following KST calendar month on a scheduled run", () => {
   expect(
     parseOptions(["--next-month"], new Date("2027-03-31T15:30:00Z"))
-  ).toEqual({ season: 2027, months: [4, 5] });
+  ).toEqual({ season: 2027, months: [3, 4, 5] });
   expect(
     parseOptions(["--next-month"], new Date("2027-12-10T00:00:00Z"))
   ).toEqual({ season: 2027, months: [12] });
+});
+
+describe("KST daily scrape coverage", () => {
+  it.each([
+    ["2026-04-30T18:00:00Z", [4, 5]],
+    ["2026-10-31T18:00:00Z", [10, 11]],
+    ["2026-11-30T18:00:00Z", [11, 12]],
+    ["2026-11-01T18:00:00Z", [11]]
+  ])("collects both dates without a duplicate month at %s", (time, months) => {
+    expect(parseOptions([], new Date(time))).toEqual({ season: 2026, months });
+  });
+
+  it("includes the previous month with --next-month", () => {
+    expect(
+      parseOptions(["--next-month"], new Date("2026-04-30T18:00:00Z")).months
+    ).toEqual([4, 5, 6]);
+  });
+
+  it("does not fetch last December using the new season ID", () => {
+    expect(parseOptions([], new Date("2026-12-31T18:00:00Z"))).toEqual({
+      season: 2027,
+      months: [1]
+    });
+  });
 });

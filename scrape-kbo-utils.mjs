@@ -14,20 +14,28 @@ export function parseOptions(args, now = new Date()) {
     else
       throw new Error("Usage: node scrape-kbo.mjs [YYYY] [--all|--next-month]");
   }
-  const parts = new Intl.DateTimeFormat("en", {
+  const seoulCalendar = new Intl.DateTimeFormat("en", {
     timeZone: "Asia/Seoul",
     year: "numeric",
     month: "numeric"
-  }).formatToParts(now);
-  const value = type => Number(parts.find(part => part.type === type).value);
-  const month = value("month");
+  });
+  const calendarMonth = date => {
+    const parts = seoulCalendar.formatToParts(date);
+    const value = type => Number(parts.find(part => part.type === type).value);
+    return { year: value("year"), month: value("month") };
+  };
+  const today = calendarMonth(now);
+  const yesterday = calendarMonth(
+    new Date(now.getTime() - 24 * 60 * 60 * 1000)
+  );
+  const targetSeason = season ?? today.year;
+  const months = new Set();
+  if (yesterday.year === today.year) months.add(yesterday.month);
+  months.add(today.month);
+  if (next && today.month < 12) months.add(today.month + 1);
   return {
-    season: season ?? value("year"),
-    months: all
-      ? Array.from({ length: 8 }, (_, i) => i + 3)
-      : next && month < 12
-        ? [month, month + 1]
-        : [month]
+    season: targetSeason,
+    months: all ? Array.from({ length: 9 }, (_, i) => i + 3) : [...months]
   };
 }
 
@@ -55,3 +63,10 @@ export function mergeSnapshots(existing, snapshots) {
     (a, b) => a.date.localeCompare(b.date) || a.gameKey.localeCompare(b.gameKey)
   );
 }
+
+// A future postseason round names the feeder bracket, not an actual club.
+// Ignore only these undecided rows, not other names or malformed results.
+export const isPostseasonPlaceholder = name =>
+  /^(?:WC|준PO|PO|KS|와일드카드(?:결정전)?|준플레이오프|플레이오프|한국시리즈)\s*승리팀$/i.test(
+    name.trim()
+  );

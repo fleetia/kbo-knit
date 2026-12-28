@@ -11,6 +11,7 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import {
   isCancelledGame,
+  isPostseasonPlaceholder,
   parseOptions,
   mergeSnapshots
 } from "./scrape-kbo-utils.mjs";
@@ -118,6 +119,11 @@ const parseRow = async (row, season, seriesValue, state) => {
   if (!teams) {
     throw new Error("Could not parse KBO teams");
   }
+  if (
+    SERIES_MAP[seriesValue] === "POSTSEASON" &&
+    (isPostseasonPlaceholder(teams.away) || isPostseasonPlaceholder(teams.home))
+  )
+    return null;
   if (
     !Object.values(TEAM_CODE_MAP).includes(teams.away) ||
     !Object.values(TEAM_CODE_MAP).includes(teams.home)
