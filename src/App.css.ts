@@ -89,11 +89,13 @@ export const loading = style({
   fontSize: vars.fontSize.xl
 });
 
-export const error = style({
-  textAlign: "center",
-  color: vars.color.error,
-  padding: "2rem 0",
-  fontSize: vars.fontSize.xl
+export const notice = style({
+  display: "grid",
+  justifyItems: "center",
+  gap: themeVars.semantic.space.sm,
+  paddingBlock: themeVars.semantic.space.md,
+  color: themeVars.semantic.color.content.primary,
+  textAlign: "center"
 });
 
 export const empty = style({

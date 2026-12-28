@@ -68,12 +68,15 @@ const serveRootData = (): Plugin => ({
   name: "serve-root-data",
   configureServer(server) {
     server.middlewares.use("/data", (req, res, next) => {
-      const filePath = join(dataDir, req.url!.replace(/^\//, ""));
+      const pathname = new URL(req.url ?? "/", "http://localhost").pathname;
+      if (!/^\/[\w-]+\.json$/.test(pathname)) return next();
+      const filePath = join(dataDir, pathname);
       if (existsSync(filePath) && filePath.endsWith(".json")) {
         res.setHeader("Content-Type", "application/json");
         res.end(readFileSync(filePath, "utf-8"));
       } else {
-        next();
+        res.statusCode = 404;
+        res.end();
       }
     });
   },
