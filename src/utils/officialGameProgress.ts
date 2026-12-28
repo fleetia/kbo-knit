@@ -13,7 +13,6 @@ import {
 } from "./gameUtils";
 
 export type OfficialGameMatch = { custom: Game; official: Game };
-const matchup = (g: Game) => g.seriesType + ":" + getMatchupKey(g);
 const sameScore = (a: Game, b: Game) =>
   a.status === b.status &&
   a.awayScore === b.awayScore &&
@@ -39,7 +38,7 @@ export function matchOfficialGames(
       const official = available.find(
         g =>
           !used.has(g.gameKey) &&
-          matchup(g) === matchup(custom) &&
+          getMatchupKey(g) === getMatchupKey(custom) &&
           (!exactOnly || sameScore(g, custom))
       );
       if (!official) continue;

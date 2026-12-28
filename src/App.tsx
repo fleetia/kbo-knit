@@ -37,11 +37,9 @@ export function App() {
   const activeTab = rawState.activeTab ?? DEFAULT_TAB;
   const { games, isLoading, error } = useKboData(rawState.season);
 
-  const { allGames, messages, dismiss } = useCustomGameSync(
+  const { allGames, displayState, messages, dismiss } = useCustomGameSync(
     games,
-    rawState.customGames ?? [],
-    rawState.season,
-    rawState.claimedOfficialGames,
+    rawState,
     actions.reconcileOfficialGames,
     cloud.account?.sub
   );
@@ -58,8 +56,8 @@ export function App() {
     );
 
   const state = useMemo(
-    () => resolveRowProgress(rawState, baseScarfRows),
-    [rawState, baseScarfRows]
+    () => resolveRowProgress(displayState, baseScarfRows),
+    [displayState, baseScarfRows]
   );
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 

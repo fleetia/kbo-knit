@@ -140,7 +140,7 @@ it("reserves exact doubleheader scores first, and never reuses yesterday's match
     match(first.customGames, [official, o2], first.claimedOfficialGames)
   ).toEqual([{ custom, official: o2 }]);
 });
-it("does not transfer future/placeholder results, different series, or manually removed games", () => {
+it("does not transfer future/placeholder results, different dates, or manually removed games", () => {
   expect(
     match(
       [custom],
@@ -151,9 +151,10 @@ it("does not transfer future/placeholder results, different series, or manually 
       ]
     )
   ).toEqual([]);
-  expect(match([custom], [{ ...official, seriesType: "POSTSEASON" }])).toEqual(
-    []
-  );
+  const postseason = { ...official, seriesType: "POSTSEASON" as const };
+  expect(match([custom], [postseason])).toEqual([
+    { custom, official: postseason }
+  ]);
   const removed = state({
     customGames: [],
     checked: { [custom.gameKey]: true }

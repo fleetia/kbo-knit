@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Game } from "../types/game.types";
+import type { AppState, Game } from "../types/game.types";
 import {
+  applyOfficialGameMatches,
   matchOfficialGames,
   type OfficialGameMatch
 } from "../utils/officialGameProgress";
 
 export function useCustomGameSync(
   games: Game[],
-  customGames: Game[],
-  season: number,
-  claimed: string[] | undefined,
+  state: AppState,
   reconcile: (matches: OfficialGameMatch[]) => string[],
   owner: string | undefined
 ) {
@@ -18,6 +17,7 @@ export function useCustomGameSync(
     season: number;
     messages: string[];
   }>();
+  const { season, customGames, claimedOfficialGames: claimed } = state;
   const seasonCustom = useMemo(
     () => customGames.filter(g => g.date.startsWith(season + "-")),
     [customGames, season]
@@ -25,6 +25,13 @@ export function useCustomGameSync(
   const matches = useMemo(
     () => matchOfficialGames(seasonCustom, games, claimed),
     [games, seasonCustom, claimed]
+  );
+
+  // A projection keeps both the rows and their checkmarks consistent while the
+  // cloud store is loading, offline, or waiting for a write. Never stamp it here.
+  const displayState = useMemo(
+    () => (matches.length ? applyOfficialGameMatches(state, matches) : state),
+    [state, matches]
   );
 
   useEffect(() => {
@@ -44,6 +51,7 @@ export function useCustomGameSync(
   }, [games, seasonCustom, matches]);
   return {
     allGames,
+    displayState,
     messages:
       notice && notice.owner === owner && notice.season === season
         ? notice.messages

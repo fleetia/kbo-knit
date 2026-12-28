@@ -144,3 +144,25 @@ it("refuses undo over newer synchronized progress for an affected game", () => {
   h.count(4);
   expect(h.checks()).toEqual(["A-0"]);
 });
+
+it("will not restore an unchecked custom row after the official game replaces it", () => {
+  const h = setup(0, { "A-0": true });
+  h.edit(s => ({
+    ...s,
+    customGames: [
+      {
+        gameKey: "A",
+        date: "2026-04-05",
+        homeTeam: "HANWHA",
+        awayTeam: "LG",
+        seriesType: "REGULAR_SEASON",
+        homeScore: 3,
+        awayScore: 2
+      }
+    ]
+  }));
+  const change = h.toggle("A-0");
+  h.edit(s => ({ ...s, customGames: [] }));
+  expect(change?.restore()).toBe(false);
+  expect(h.snapshot().state.checked).toEqual({});
+});

@@ -198,6 +198,14 @@ export function useAppState(): [
 
         if (trackUndo) {
           const account = store.getSnapshot().account?.sub;
+          const changedCustomGames = raw.customGames.filter(({ gameKey }) =>
+            changedKeys.some(
+              key =>
+                key === gameKey ||
+                (key.startsWith(gameKey + "-") &&
+                  /^\d+$/.test(key.slice(gameKey.length + 1)))
+            )
+          );
           let used = false;
           const restore = () => {
             if (used || store.getSnapshot().account?.sub !== account)
@@ -205,7 +213,12 @@ export function useAppState(): [
             used = true;
             let restored = false;
             setState(current => {
-              if (knittingScope(current) !== knittingScope(prev))
+              if (
+                knittingScope(current) !== knittingScope(prev) ||
+                changedCustomGames.some(
+                  g => !current.customGames.some(c => c.gameKey === g.gameKey)
+                )
+              )
                 return current;
               const result = edit.undo(current);
               restored = result !== current;
@@ -264,6 +277,15 @@ export function useAppState(): [
 
   const reconcileOfficialGames = useCallback(
     (matches: OfficialGameMatch[]) => {
+      // An effect from an older render must not stamp stale local progress
+      // newer than an account snapshot that is still arriving.
+      const latest = store.getSnapshot();
+      if (
+        latest.state !== rawState ||
+        latest.status !== cloud.status ||
+        !["guest", "local", "synced"].includes(latest.status)
+      )
+        return [];
       const messages: string[] = [];
       setState(prev => {
         const next = applyOfficialGameMatches(prev, matches);
@@ -288,7 +310,8 @@ export function useAppState(): [
       });
       return messages;
     },
-    [setState]
+    // Retry when status alone changes (e.g. offline → synced).
+    [setState, store, rawState, cloud.status]
   );
 
   const scarfColors: ScarfColors = useMemo(() => {
