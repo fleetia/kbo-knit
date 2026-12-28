@@ -61,14 +61,12 @@ it.each([
     vi.setSystemTime(new Date(date));
     vi.stubGlobal(
       "fetch",
-      vi
-        .fn()
-        .mockResolvedValue(
-          new Response(body, {
-            status,
-            headers: { "content-type": contentType }
-          })
-        )
+      vi.fn().mockResolvedValue(
+        new Response(body, {
+          status,
+          headers: { "content-type": contentType }
+        })
+      )
     );
     const { result } = renderHook(() => useKboData(year));
     await waitFor(() => expect(result.current.isLoading).toBe(false));
