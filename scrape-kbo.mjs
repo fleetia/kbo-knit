@@ -2,7 +2,11 @@ import { chromium } from "playwright";
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
-import { isCancelledGame } from "./scrape-kbo-utils.mjs";
+import {
+  isCancelledGame,
+  isPostseasonPlaceholder,
+  parseOptions
+} from "./scrape-kbo-utils.mjs";
 
 const KBO_URL = "https://www.koreabaseball.com/Schedule/Schedule.aspx";
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), "data");
@@ -54,8 +58,24 @@ const options = (page, sel) =>
   page.$$eval(`${sel} option`, os => os.map(o => o.value));
 
 const select = async (page, sel, val) => {
-  await page.selectOption(sel, val);
-  await page.waitForTimeout(1500);
+  if ((await page.locator(sel).inputValue()) === val) return;
+  if (!(await options(page, sel)).includes(val))
+    throw new Error(`KBO does not offer ${sel}=${val}`);
+  const [response] = await Promise.all([
+    page.waitForResponse(
+      r =>
+        r.url().includes("GetScheduleList") ||
+        (r.request().isNavigationRequest() && r.frame() === page.mainFrame())
+    ),
+    page.selectOption(sel, val)
+  ]);
+  if (!response.ok())
+    throw new Error(`KBO schedule request failed: ${response.status()}`);
+  const failure = await response.finished();
+  if (failure) throw failure;
+  await page.waitForLoadState("networkidle");
+  if ((await page.locator(sel).inputValue()) !== val)
+    throw new Error("Schedule selection not applied");
 };
 
 const parseTeams = async playCell => {
@@ -99,6 +119,19 @@ const parseRow = async (row, season, seriesValue, state) => {
     return null;
   }
 
+  if (
+    SERIES_MAP[seriesValue] === "POSTSEASON" &&
+    (isPostseasonPlaceholder(teams.away) || isPostseasonPlaceholder(teams.home))
+  ) {
+    return null;
+  }
+
+  if (
+    !Object.values(TEAM_CODE_MAP).includes(teams.away) ||
+    !Object.values(TEAM_CODE_MAP).includes(teams.home)
+  )
+    throw new Error("Unrecognized league team");
+
   const scores = await parseScores(playCell);
   const cancellationReason = await row.locator("td").last().innerText();
   const cancelled = isCancelledGame(scores, cancellationReason);
@@ -126,23 +159,24 @@ const scrapeMonth = async (page, season, month, series) => {
   for (const row of await page.locator("#tblScheduleList tbody tr").all()) {
     const game = await parseRow(row, season, series, state);
     if (game) {
+      if (Number(game.date.slice(5, 7)) !== month)
+        throw new Error("Stale month in schedule table");
       games.push(game);
     }
   }
   return games;
 };
 
-const scrapeCurrentMonth = async (page, season) => {
+const scrapeMonths = async (page, season, months) => {
   await select(page, "#ddlYear", String(season));
   const seriesTypes = await options(page, "#ddlSeries");
-  const currentMonth = new Date().getMonth() + 1;
 
   const games = [];
-  for (const series of seriesTypes) {
-    try {
-      games.push(...(await scrapeMonth(page, season, currentMonth, series)));
-    } catch {
-      /* skip */
+  for (const month of months) {
+    for (const series of seriesTypes.filter(s =>
+      Object.hasOwn(SERIES_MAP, s)
+    )) {
+      games.push(...(await scrapeMonth(page, season, month, series)));
     }
   }
   return games;
@@ -152,11 +186,9 @@ const readExisting = path => {
   if (!existsSync(path)) {
     return [];
   }
-  try {
-    return JSON.parse(readFileSync(path, "utf-8")).games ?? [];
-  } catch {
-    return [];
-  }
+  const { games } = JSON.parse(readFileSync(path, "utf-8"));
+  if (!Array.isArray(games)) throw new Error("Invalid existing KBO schedule");
+  return games;
 };
 
 const write = (path, season, games) => {
@@ -167,7 +199,7 @@ const write = (path, season, games) => {
 };
 
 const main = async () => {
-  const season = parseInt(process.argv[2]) || new Date().getFullYear();
+  const { season, months } = parseOptions(process.argv.slice(2));
   const outPath = join(OUT_DIR, `${season}.json`);
 
   const browser = await chromium.launch({ headless: true });
@@ -175,7 +207,7 @@ const main = async () => {
     const page = await (await browser.newContext()).newPage();
     await page.goto(KBO_URL, { waitUntil: "networkidle", timeout: 30000 });
 
-    const scraped = await scrapeCurrentMonth(page, season);
+    const scraped = await scrapeMonths(page, season, months);
     const existing = readExisting(outPath);
     const games = mergeGames(existing, scraped);
     write(outPath, season, games);
@@ -184,4 +216,7 @@ const main = async () => {
   }
 };
 
-main().catch(console.error);
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
