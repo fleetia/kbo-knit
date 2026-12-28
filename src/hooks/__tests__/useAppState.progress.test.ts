@@ -46,9 +46,6 @@ function setup(initial: number, extraChecks: Record<string, boolean> = {}) {
     edit(update) {
       state = typeof update === "function" ? update(state) : update;
     },
-    editAfterRefresh(update) {
-      state = update(state);
-    },
     refresh: vi.fn(),
     logout: vi.fn()
   };
@@ -170,7 +167,7 @@ it("will not restore an unchecked custom row after the official game replaces it
   expect(h.snapshot().state.checked).toEqual({});
 });
 
-it("unchecks and restores a migrated official row while cloud saving is deferred", () => {
+it("unchecks and restores a migrated official row before cloud sync", () => {
   const h = setup(0, { "custom-A": true });
   const custom = {
     gameKey: "custom-A",

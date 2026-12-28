@@ -53,20 +53,13 @@ export function createCloudStore(): CloudStore {
   let queuedIdentityCheck = false;
   let remoteState: StateEnvelope | null = null;
   let remoteEtag: string | null = null;
-  let delayedEdits: ((previous: AppState) => AppState)[] = [];
-  let optimisticState: AppState | undefined;
   let active = false;
   let loggingOut = false;
   let controller: AbortController | null = null;
   const listeners = new Set<() => void>();
 
   function publish(status: SyncStatus = snapshot.status): void {
-    snapshot = {
-      ...snapshot,
-      state: optimisticState ?? local.state,
-      account,
-      status
-    };
+    snapshot = { ...snapshot, state: local.state, account, status };
     listeners.forEach(listener => listener());
   }
 
@@ -93,8 +86,6 @@ export function createCloudStore(): CloudStore {
         ? local
         : { state: DEFAULT_STATE, envelope: null, initialized: false };
     owner = next;
-    delayedEdits = [];
-    optimisticState = undefined;
     remoteState = null;
     remoteEtag = null;
     local =
@@ -163,7 +154,6 @@ export function createCloudStore(): CloudStore {
       if (account) {
         account = { ...account, cloudSyncEnabled: false };
       }
-      flushDelayedEdits();
       publish("local");
       return;
     }
@@ -255,7 +245,6 @@ export function createCloudStore(): CloudStore {
         return;
       }
       if (!identity.cloudSyncEnabled) {
-        flushDelayedEdits();
         publish("local");
         return;
       }
@@ -263,7 +252,6 @@ export function createCloudStore(): CloudStore {
       const initialRevision = revision;
       const headers = { "X-Account-Sub": identity.sub };
       const canUpload =
-        !delayedEdits.length &&
         local.initialized &&
         local.envelope !== null &&
         remoteState !== null &&
@@ -321,7 +309,6 @@ export function createCloudStore(): CloudStore {
           remoteEtag = cloudResponse.headers.get("etag");
         }
       }
-      flushDelayedEdits();
       if (!local.envelope) {
         local = { ...local, envelope: stamp(local.state), initialized: true };
         persist();
@@ -394,41 +381,7 @@ export function createCloudStore(): CloudStore {
     }
   }
 
-  // Migrate and edit together, but don't turn a stale offline envelope into
-  // a newer cloud snapshot. Replay just the explicit edits once a fresh GET
-  // has supplied the account's progress. This queue lives in the open tab.
-  function editAfterRefresh(update: (previous: AppState) => AppState): void {
-    if (
-      !delayedEdits.length &&
-      (owner === null ||
-        (["local", "synced"].includes(snapshot.status) && navigator.onLine))
-    ) {
-      edit(update);
-      return;
-    }
-    const previous = optimisticState ?? local.state;
-    const next = update(previous);
-    if (next === previous || !isAppState(next)) return;
-    delayedEdits.push(update);
-    optimisticState = next;
-    publish();
-  }
-
-  function flushDelayedEdits(): void {
-    if (!delayedEdits.length) return;
-    const edits = delayedEdits;
-    delayedEdits = [];
-    optimisticState = undefined;
-    edit(state => edits.reduce((previous, update) => update(previous), state));
-  }
-
   function edit(update: AppState | ((previous: AppState) => AppState)): void {
-    if (delayedEdits.length) {
-      // Keep subsequent edits (such as navigating tabs while offline) in order
-      // without stamping the same stale envelope underneath this projection.
-      editAfterRefresh(typeof update === "function" ? update : () => update);
-      return;
-    }
     const state = typeof update === "function" ? update(local.state) : update;
     if (
       state === local.state ||
@@ -536,10 +489,6 @@ export function createCloudStore(): CloudStore {
         wake();
       }
     };
-    const warnOnExit = (event: BeforeUnloadEvent) => {
-      if (delayedEdits.length) event.preventDefault();
-    };
-    window.addEventListener("beforeunload", warnOnExit);
     window.addEventListener("online", wake);
     window.addEventListener("offline", offline);
     window.addEventListener("blur", away);
@@ -552,7 +501,6 @@ export function createCloudStore(): CloudStore {
       active = false;
       invalidate();
       clearInterval(interval);
-      window.removeEventListener("beforeunload", warnOnExit);
       window.removeEventListener("online", wake);
       window.removeEventListener("offline", offline);
       window.removeEventListener("blur", away);
@@ -572,7 +520,6 @@ export function createCloudStore(): CloudStore {
     },
     start,
     edit,
-    editAfterRefresh,
     refresh,
     logout
   };

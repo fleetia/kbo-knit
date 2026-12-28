@@ -180,37 +180,27 @@ export function useAppState(): [
       matches: OfficialGameMatch[] = []
     ) => {
       let change: CheckChange | undefined;
-      const editState = matches.length ? store.editAfterRefresh : setState;
-      const initialScope = knittingScope(store.getSnapshot().state);
-      let wanted: { keys: string[]; checked: boolean } | undefined;
-      let undoEdit: ((previous: AppState) => AppState) | undefined;
-      editState(original => {
-        if (knittingScope(original) !== initialScope) return original;
+      setState(original => {
         const raw = applyOfficialGameMatches(original, matches);
         const prev = resolveRowProgress(raw, rows);
         const wasChecked = prev.checked[gameKey];
 
         const idx = allRowKeys?.indexOf(gameKey);
-        if (idx === -1) return raw;
+        if (idx === -1) return original;
         const keys =
           !allRowKeys || idx === undefined
             ? [gameKey]
             : wasChecked
               ? allRowKeys.slice(idx)
               : allRowKeys.slice(0, idx + 1);
-        const changedKeys =
-          wanted?.keys ??
-          keys.filter(
-            key => Boolean(prev.checked[key]) === Boolean(wasChecked)
-          );
+        const changedKeys = keys.filter(
+          key => Boolean(prev.checked[key]) === Boolean(wasChecked)
+        );
         if (!changedKeys.length) return original;
-        const checked = wanted?.checked ?? !wasChecked;
-        const initial = wanted === undefined;
-        wanted = { keys: changedKeys, checked };
+        const checked = !wasChecked;
         const edit = editVisibleRows(raw, rows, changedKeys, checked);
-        undoEdit = edit.undo;
 
-        if (trackUndo && initial) {
+        if (trackUndo) {
           const account = store.getSnapshot().account?.sub;
           const changedCustomGames = raw.customGames.filter(({ gameKey }) =>
             changedKeys.some(
@@ -226,7 +216,7 @@ export function useAppState(): [
               return false;
             used = true;
             let restored = false;
-            editState(current => {
+            setState(current => {
               if (
                 knittingScope(current) !== knittingScope(prev) ||
                 changedCustomGames.some(
@@ -234,7 +224,7 @@ export function useAppState(): [
                 )
               )
                 return current;
-              const result = undoEdit?.(current) ?? current;
+              const result = edit.undo(current);
               restored = result !== current;
               return result;
             });

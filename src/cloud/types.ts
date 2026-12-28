@@ -50,7 +50,6 @@ export type CloudStore = {
   subscribe: (listener: () => void) => () => void;
   start: () => () => void;
   edit: (update: AppState | ((previous: AppState) => AppState)) => void;
-  editAfterRefresh: (update: (previous: AppState) => AppState) => void;
   refresh: () => Promise<void>;
   logout: () => Promise<void>;
 };
