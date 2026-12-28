@@ -37,12 +37,13 @@ export function App() {
   const activeTab = rawState.activeTab ?? DEFAULT_TAB;
   const { games, isLoading, error } = useKboData(rawState.season);
 
-  const { allGames, displayState, messages, dismiss } = useCustomGameSync(
-    games,
-    rawState,
-    actions.reconcileOfficialGames,
-    cloud.account?.sub
-  );
+  const { allGames, displayState, matches, messages, dismiss } =
+    useCustomGameSync(
+      games,
+      rawState,
+      actions.reconcileOfficialGames,
+      cloud.account?.sub
+    );
 
   const { baseScarfRows, scarfRows, rowKeys, wins, draws, losses, cancels } =
     useScarfData(
@@ -62,8 +63,9 @@ export function App() {
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
   const handleToggleCheck = useCallback(
-    (key: string) => actions.toggleChecked(key, rowKeys, true, baseScarfRows),
-    [actions, rowKeys, baseScarfRows]
+    (key: string) =>
+      actions.toggleChecked(key, rowKeys, true, baseScarfRows, matches),
+    [actions, rowKeys, baseScarfRows, matches]
   );
 
   const checkScope = JSON.stringify([cloud.account?.sub, knittingScope(state)]);

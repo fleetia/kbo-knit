@@ -51,6 +51,7 @@ export function useCustomGameSync(
   }, [games, seasonCustom, matches]);
   return {
     allGames,
+    matches,
     displayState,
     messages:
       notice && notice.owner === owner && notice.season === season

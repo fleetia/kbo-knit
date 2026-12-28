@@ -46,6 +46,9 @@ function setup(initial: number, extraChecks: Record<string, boolean> = {}) {
     edit(update) {
       state = typeof update === "function" ? update(state) : update;
     },
+    editAfterRefresh(update) {
+      state = update(state);
+    },
     refresh: vi.fn(),
     logout: vi.fn()
   };
@@ -165,4 +168,32 @@ it("will not restore an unchecked custom row after the official game replaces it
   h.edit(s => ({ ...s, customGames: [] }));
   expect(change?.restore()).toBe(false);
   expect(h.snapshot().state.checked).toEqual({});
+});
+
+it("unchecks and restores a migrated official row while cloud saving is deferred", () => {
+  const h = setup(0, { "custom-A": true });
+  const custom = {
+    gameKey: "custom-A",
+    date: "2026-04-05",
+    homeTeam: "HANWHA",
+    awayTeam: "LG",
+    seriesType: "REGULAR_SEASON",
+    homeScore: 3,
+    awayScore: 2
+  } as const;
+  const official = { ...custom, gameKey: "A" };
+  h.edit(s => ({ ...s, team: "HANWHA", rowCount: 1, customGames: [custom] }));
+  const hook = renderHook(useAppState);
+  const change = hook.result.current[1].toggleChecked(
+    "A",
+    ["A", "B"],
+    true,
+    rows,
+    [{ custom, official }]
+  );
+  expect(h.checks()).toEqual([]);
+  expect(change?.checked).toBe(false);
+  expect(change?.restore()).toBe(true);
+  expect(h.checks()).toEqual(["A"]);
+  expect(h.snapshot().state.customGames).toEqual([]);
 });
