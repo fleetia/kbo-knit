@@ -28,7 +28,13 @@ export function useKboData(season: number) {
             signal: controller.signal
           }
         );
-        if (res.status !== 404 || !expectedMissingSeason(season)) {
+        const htmlFallback =
+          res.status === 200 &&
+          /^text\/html(?:\s*;|$)/i.test(res.headers.get("content-type") ?? "");
+        const unpublished =
+          expectedMissingSeason(season) &&
+          (res.status === 403 || res.status === 404 || htmlFallback);
+        if (!unpublished) {
           if (!res.ok) throw new Error();
           const data: KboData = await res.json();
           if (data.season !== season || !Array.isArray(data.games))
