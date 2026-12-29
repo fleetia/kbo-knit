@@ -1,7 +1,7 @@
 import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
-import { Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
+import { Button, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
 import { useAppState } from "./hooks/useAppState";
 import { useKboData } from "./hooks/useKboData";
@@ -9,6 +9,7 @@ import { useCustomGameSync } from "./hooks/useCustomGameSync";
 import { useScarfData } from "./hooks/useScarfData";
 import { hasStoredValue } from "./hooks/useLocalStorage";
 import type { TabKey } from "./types/game.types";
+import { seasonNotStarted } from "./utils/seasonCalendar";
 import { STORAGE_KEY } from "./constants/defaults";
 import { OWNER_KEY } from "./cloud/storage";
 import { SeasonSelector } from "./components/season-selector/SeasonSelector";
@@ -35,7 +36,9 @@ const TAB_LABELS: Record<TabKey, string> = {
 export function App() {
   const [state, actions, cloud, cloudStore] = useAppState();
   const activeTab = state.activeTab ?? DEFAULT_TAB;
-  const { games, isLoading, error } = useKboData(state.season);
+  const { games, isLoading, error, retry, unpublished } = useKboData(
+    state.season
+  );
 
   const allGames = useCustomGameSync(
     games,
@@ -90,8 +93,13 @@ export function App() {
   );
 
   const hasRows = !isLoading && !error && scarfRows.length > 0;
+  const preseason =
+    !isLoading &&
+    !error &&
+    unpublished &&
+    seasonNotStarted(state.season, allGames);
   const emptyMessage =
-    !isLoading && !error && scarfRows.length === 0
+    !isLoading && !error && !preseason && scarfRows.length === 0
       ? "진행된 경기가 없습니다."
       : null;
 
@@ -122,7 +130,20 @@ export function App() {
       </p>
 
       {isLoading && <p className={s.loading}>데이터 로딩 중...</p>}
-      {error && <p className={s.error}>{error}</p>}
+      {error && (
+        <div className={s.notice}>
+          <p role="alert">{error}</p>
+          <Button onClick={retry}>다시 시도</Button>
+        </div>
+      )}
+      {preseason && (
+        <div className={s.notice}>
+          <p role="status">{state.season} 시즌은 아직 시작 전이에요</p>
+          <Button onClick={() => actions.setSeason(state.season - 1)}>
+            {state.season - 1} 시즌 보기
+          </Button>
+        </div>
+      )}
 
       {hasRows && (
         <>
@@ -170,6 +191,11 @@ export function App() {
                       <RemainingSchedule {...forward} />
                     ) : undefined
                   }
+                  key={JSON.stringify([
+                    state.season,
+                    state.team,
+                    [...state.series].sort()
+                  ])}
                   rows={scarfRows}
                   colors={actions.scarfColors}
                   awaySame={state.awaySame}
@@ -182,7 +208,8 @@ export function App() {
                   onToggleCheck={handleToggleCheck}
                 />
               ) : (
-                !showSchedule && <p className={s.empty}>{emptyMessage}</p>
+                !showSchedule &&
+                emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}
             {activeTab === "pattern" && !hasRows && showSchedule && (
               <RemainingSchedule {...forward} />
@@ -197,7 +224,8 @@ export function App() {
                   onToggleCheck={handleToggleCheck}
                 />
               ) : (
-                !showSchedule && <p className={s.empty}>{emptyMessage}</p>
+                !showSchedule &&
+                emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}
             {activeTab === "guide" && showSchedule && (
               <RemainingSchedule
@@ -222,7 +250,7 @@ export function App() {
                   onStockinetteOddKnitChange={actions.setStockinetteOddKnit}
                 />
               ) : (
-                <p className={s.empty}>{emptyMessage}</p>
+                emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}
           </TabPanel>
           <TabPanel value="options" className={s.tabPanel}>

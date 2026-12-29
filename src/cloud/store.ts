@@ -63,7 +63,21 @@ export function createCloudStore(): CloudStore {
     listeners.forEach(listener => listener());
   }
 
+  // The computed first-visit season is a display default, not a user edit.
+  // Persisted snapshots and legacy data have their own state object.
+  function pristine(): boolean {
+    return (
+      local.state === DEFAULT_STATE && !local.envelope && !local.initialized
+    );
+  }
+
   function persist(): void {
+    if (pristine()) {
+      // Clear a prior owner's routing on account change, but don't create
+      // a local state or owner entry for a first-time, untouched visitor.
+      if (readStored(OWNER_KEY) !== null) writeStored(OWNER_KEY, owner);
+      return;
+    }
     const stateSaved = writeStored(localKey(owner), local);
     const ownerSaved = writeStored(OWNER_KEY, owner);
     snapshot = { ...snapshot, storageAvailable: stateSaved && ownerSaved };
@@ -308,6 +322,10 @@ export function createCloudStore(): CloudStore {
           }
           remoteEtag = cloudResponse.headers.get("etag");
         }
+      }
+      if (!remoteState && pristine()) {
+        publish("synced");
+        return;
       }
       if (!local.envelope) {
         local = { ...local, envelope: stamp(local.state), initialized: true };

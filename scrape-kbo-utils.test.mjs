@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { isCancelledGame } from "./scrape-kbo-utils.mjs";
+import {
+  isCancelledGame,
+  parseOptions,
+  mergeSnapshots,
+  isPostseasonPlaceholder
+} from "./scrape-kbo-utils.mjs";
 
 describe("isCancelledGame", () => {
   it.each(["우천취소", "한파취소", "강설취소", "그라운드사정", "기타"])(
@@ -18,7 +23,6 @@ describe("isCancelledGame", () => {
   });
 });
 
-import { parseOptions, mergeSnapshots } from "./scrape-kbo-utils.mjs";
 describe("schedule snapshots", () => {
   it("handles all months, local dates and rejects invalid options", () => {
     expect(parseOptions(["2027", "--all"])).toEqual({
@@ -90,4 +94,30 @@ describe("KST daily scrape coverage", () => {
       months: [1]
     });
   });
+});
+
+describe("November schedule collection", () => {
+  it("includes November exactly once on a full-season run", () => {
+    expect(parseOptions(["2026", "--all"]).months).toEqual([
+      3, 4, 5, 6, 7, 8, 9, 10, 11
+    ]);
+  });
+  it("uses Korean dates for a daily run at the November boundary", () => {
+    expect(parseOptions([], new Date("2026-10-31T18:00:00Z"))).toEqual({
+      season: 2026,
+      months: [10, 11]
+    });
+  });
+  it.each(["WC\n승리팀", "준PO\n승리팀", "PO 승리팀"])(
+    "skips the undecided slot %s",
+    name => {
+      expect(isPostseasonPlaceholder(name)).toBe(true);
+    }
+  );
+  it.each(["삼성", "KT", "알 수 없는 팀"])(
+    "does not treat %s as an undecided slot",
+    name => {
+      expect(isPostseasonPlaceholder(name)).toBe(false);
+    }
+  );
 });

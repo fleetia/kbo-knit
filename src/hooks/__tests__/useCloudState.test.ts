@@ -588,6 +588,31 @@ describe("useCloudState", () => {
     ).toBe(false);
   });
 
+  it("does not save a computed first-visit season locally or remotely until edited", async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementation(async (input, options) => {
+        if (String(input).endsWith("/me")) return Response.json(identity());
+        if (options?.method === "PUT")
+          return Response.json(JSON.parse(String(options.body)));
+        return Response.json({ state: null });
+      });
+    vi.stubGlobal("fetch", fetchMock);
+    const { result } = renderHook(useCloudState);
+    await settle();
+    await advance();
+    expect(result.current[0].status).toBe("synced");
+    expect(localStorage.length).toBe(0);
+    expect(
+      fetchMock.mock.calls.filter(([, options]) => options?.method === "PUT")
+    ).toHaveLength(0);
+    act(() => result.current[1].edit(s => ({ ...s, season: s.season - 1 })));
+    await advance();
+    expect(
+      fetchMock.mock.calls.filter(([, options]) => options?.method === "PUT")
+    ).toHaveLength(1);
+  });
+
   it("initializes empty cloud from guest state with credentials and account/CSRF binding", async () => {
     localStorage.setItem(
       STORAGE_KEY,
@@ -835,6 +860,8 @@ describe("useCloudState", () => {
     await settle();
     expect(result.current[0].status).toBe("error");
     expect(writes).toHaveLength(0);
+    // Clock-skew rejection applies to an actual edit, not an untouched default.
+    act(() => result.current[1].edit(state => ({ ...state, rowCount: 2 })));
     invalid = false;
     await act(async () => {
       await result.current[1].refresh();

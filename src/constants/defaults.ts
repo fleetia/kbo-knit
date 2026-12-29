@@ -1,9 +1,11 @@
 import type { AppState } from "../types/game.types";
 
-export const CURRENT_YEAR = new Date().getFullYear();
+import { defaultSeason, koreaDate } from "../utils/seasonCalendar";
+
+export const CURRENT_YEAR = Number(koreaDate().slice(0, 4));
 
 export const DEFAULT_STATE: AppState = {
-  season: CURRENT_YEAR,
+  season: defaultSeason(),
   team: "HANWHA",
   awaySame: true,
   series: ["REGULAR_SEASON"],
