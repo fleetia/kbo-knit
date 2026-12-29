@@ -160,6 +160,11 @@ export function App() {
             {activeTab === "pattern" &&
               (hasRows ? (
                 <ScarfPreview
+                  key={JSON.stringify([
+                    state.season,
+                    state.team,
+                    [...state.series].sort()
+                  ])}
                   rows={scarfRows}
                   colors={actions.scarfColors}
                   awaySame={state.awaySame}

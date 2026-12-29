@@ -1,8 +1,10 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo, useRef } from "react";
 import type { ScarfRow, ScarfColors } from "../../types/game.types";
 import { RESULT_LABELS } from "../../constants/teams";
 import { buildLegend } from "../../utils/legendUtils";
 import { Legend } from "../legend/Legend";
+import { SeasonRecap } from "./SeasonRecap";
+import { seasonRecap, type Streak } from "../../utils/seasonRecap";
 import * as s from "./ScarfPreview.css";
 
 type Props = {
@@ -33,6 +35,19 @@ export function ScarfPreview({
   const legend = buildLegend(colors, awaySame, showCancelLegend);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
+  const recap = useMemo(() => seasonRecap(rows), [rows]);
+  const scarf = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<"win" | "loss" | null>(null);
+  const marked = selected ? recap.best[selected] : null;
+  const jump = (result: "win" | "loss", streak: Streak) => {
+    setSelected(result);
+    const first = scarf.current?.children.item(
+      streak.from - 1
+    ) as HTMLButtonElement | null;
+    first?.focus({ preventScroll: true });
+    first?.scrollIntoView({ block: "center" });
+  };
+
   const handleRowClick = useCallback(
     (gameKey: string, pointer: boolean) => {
       const isMobile = window.matchMedia("(hover: none)").matches;
@@ -60,7 +75,8 @@ export function ScarfPreview({
         </span>
       </div>
 
-      <div className={s.scarf}>
+      <SeasonRecap data={recap} onJump={jump} />
+      <div className={s.scarf} ref={scarf}>
         {rows.map((r, i) => {
           const isDone = Boolean(checked[r.rowKey]);
           const result =
@@ -68,12 +84,19 @@ export function ScarfPreview({
               ? "취소"
               : `${r.score} ${RESULT_LABELS[r.result]}`;
           const isExpanded = expandedKey === r.rowKey;
+          const inRange = Boolean(
+            marked && i + 1 >= marked.from && i + 1 <= marked.to
+          );
+
           return (
             <button
               key={r.rowKey}
               type="button"
-              aria-label={`${i + 1}단, ${r.date} ${r.isHome ? "홈" : "원정"} vs ${r.opponent}, ${result}`}
+              aria-label={`${inRange ? "선택한 구간, " : ""}${i + 1}단, ${r.date} ${r.isHome ? "홈" : "원정"} vs ${r.opponent}, ${result}`}
               aria-pressed={isDone}
+              data-recap-marked={inRange || undefined}
+              data-recap-start={marked?.from === i + 1 || undefined}
+              data-recap-end={marked?.to === i + 1 || undefined}
               className={`${s.row} ${isDone ? s.done : ""} ${isExpanded ? s.expanded : ""}`}
               onClick={event => handleRowClick(r.rowKey, event.detail > 0)}
             >
