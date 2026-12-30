@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import type { ScarfRow } from "../types/game.types";
-import { printRuns } from "./printRuns";
+import { printRunLabel, printRuns } from "./printRuns";
 const rows: ScarfRow[] = Array.from({ length: 5 }, (_, i) => ({
   gameKey: String(i),
   rowKey: String(i),
@@ -34,4 +34,21 @@ it("체크를 건너뛰고 원래 번호와 빈 구간을 보존한다", () => {
   expect(
     printRuns(rows, Object.fromEntries(rows.map(r => [r.rowKey, true])), true)
   ).toEqual([]);
+});
+
+it("홈·원정 표기를 구분하고 같은 색·결과가 섞인 연속 단은 함께 표기한다", () => {
+  const mixed = [
+    { ...rows[0], isHome: true, prefix: "H" as const },
+    rows[1],
+    { ...rows[2], color: "#112233" }
+  ];
+  const runs = printRuns(mixed, {}, false);
+  expect(runs.map(r => [r.first, r.last, printRunLabel(r, false)])).toEqual([
+    [1, 2, "홈·원정 승"],
+    [3, 3, "원정 승"]
+  ]);
+  expect(printRunLabel(runs[0], true)).toBe("승");
+  expect(printRunLabel(printRuns(mixed, { "1": true }, true)[0], false)).toBe(
+    "홈 승"
+  );
 });

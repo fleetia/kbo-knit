@@ -17,7 +17,9 @@
   body:has(> .knit-paper) > :not(.knit-paper) {
     display: none !important;
   }
+  html:has(body > .knit-paper),
   body:has(> .knit-paper) {
+    background: transparent !important;
     margin: 0;
     padding: 0;
   }

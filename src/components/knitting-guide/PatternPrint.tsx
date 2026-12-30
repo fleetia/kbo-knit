@@ -1,13 +1,20 @@
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button, Checkbox } from "@fleetia/lagrange";
-import { RESULT_LABELS, TEAM_NAMES } from "../../constants/teams";
+import { TEAM_NAMES } from "../../constants/teams";
 import type { AppState, ScarfRow } from "../../types/game.types";
-import { printRuns } from "../../utils/printRuns";
+import { buildLegend } from "../../utils/legendUtils";
+import { printRunLabel, printRuns } from "../../utils/printRuns";
 import "./pattern-print.css";
 export type PatternSettings = Pick<
   AppState,
-  "team" | "season" | "rowMode" | "rowCount" | "cancelRowCount"
+  | "team"
+  | "season"
+  | "rowMode"
+  | "rowCount"
+  | "cancelRowCount"
+  | "awaySame"
+  | "colors"
 >;
 const modes = {
   perGame: "경기당",
@@ -45,13 +52,28 @@ function Sheet({
     () => printRuns(rows, checked, remaining),
     [rows, checked, remaining]
   );
+  const { colors, awaySame } = settings;
   const legend = useMemo(
-    () => [
-      ...new Map(
-        rows.map(row => [row.result + row.color.toUpperCase(), row])
-      ).values()
-    ],
-    [rows]
+    () =>
+      buildLegend(
+        {
+          home: {
+            win: colors.homeWin,
+            draw: colors.homeDraw,
+            loss: colors.homeLoss,
+            cancel: colors.homeCancel
+          },
+          away: {
+            win: colors.awayWin,
+            draw: colors.awayDraw,
+            loss: colors.awayLoss,
+            cancel: colors.awayCancel
+          }
+        },
+        awaySame,
+        rows.some(r => r.result === "cancel")
+      ),
+    [colors, awaySame, rows]
   );
   const count = runs.reduce((n, r) => n + r.last - r.first + 1, 0);
   const title =
@@ -69,9 +91,8 @@ function Sheet({
       <div className="knit-paper-key">
         <strong>색 범례</strong>
         {legend.map(r => (
-          <span key={r.result + r.color.toUpperCase()}>
-            <Swatch color={r.color} /> {RESULT_LABELS[r.result]}{" "}
-            {r.color.toUpperCase()}
+          <span key={r.label}>
+            <Swatch color={r.color} /> {r.label} {r.color.toUpperCase()}
           </span>
         ))}
       </div>
@@ -98,7 +119,8 @@ function Sheet({
               </td>
               <td>{r.last - r.first + 1}단</td>
               <td>
-                <Swatch color={r.color} /> {RESULT_LABELS[r.result]} {r.color}
+                <Swatch color={r.color} /> {printRunLabel(r, awaySame)}{" "}
+                {r.color}
               </td>
               <td>
                 {r.startDate}

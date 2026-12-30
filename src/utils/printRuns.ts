@@ -1,6 +1,8 @@
+import { RESULT_LABELS } from "../constants/teams";
 import type { ScarfRow } from "../types/game.types";
 
 type PrintRun = Pick<ScarfRow, "result" | "color"> & {
+  location: "home" | "away" | "mixed";
   first: number;
   last: number;
   startDate: string;
@@ -24,10 +26,13 @@ export function printRuns(
       prev.result === row.result &&
       prev.color === color
     ) {
+      const location = row.isHome ? "home" : "away";
+      if (prev.location !== location) prev.location = "mixed";
       prev.last = number;
       prev.endDate = row.date;
     } else {
       runs.push({
+        location: row.isHome ? "home" : "away",
         first: number,
         last: number,
         startDate: row.date,
@@ -38,4 +43,15 @@ export function printRuns(
     }
   });
   return runs;
+}
+
+export function printRunLabel(run: PrintRun, awaySame: boolean): string {
+  const prefix = awaySame
+    ? ""
+    : run.location === "mixed"
+      ? "홈·원정 "
+      : run.location === "home"
+        ? "홈 "
+        : "원정 ";
+  return prefix + RESULT_LABELS[run.result];
 }
