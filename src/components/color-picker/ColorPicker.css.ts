@@ -64,8 +64,8 @@ export const choices = style({
 });
 export const swatch = style({
   display: "inline-block",
-  width: "1em",
-  height: "1em",
+  width: "1.5rem",
+  height: "1.5rem",
   border: `1px solid ${vars.color.border}`,
   marginInlineEnd: ".35em",
   verticalAlign: "middle"

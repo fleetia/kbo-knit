@@ -126,7 +126,19 @@ export function yarnFeedback(
           item.hex.toLowerCase() !== colors[target].toLowerCase()
       )
       .sort((a, b) => b.score - a.score);
-    return choices.slice(0, 3).map(item => item.hex);
+    const preferred = choices.filter(item =>
+      keys.every(
+        k =>
+          k === target || deltaE(lab(item.hex), labs.get(k)!) >= WARNING_DELTA
+      )
+    );
+    // Prefer distinct home/away shades when there are enough options.
+    // Otherwise fill only the missing slots from the previous safe ranking.
+    const selected =
+      preferred.length >= 2
+        ? preferred
+        : [...preferred, ...choices.filter(item => !preferred.includes(item))];
+    return selected.slice(0, 3).map(item => item.hex);
   }
   return { pairs, suggest };
 }

@@ -32,6 +32,7 @@ export function YarnWarnings({
             </span>
             <Button
               type="button"
+              variant="secondary"
               aria-expanded={opened === id}
               onClick={() => setOpened(opened === id ? null : id)}
             >
@@ -43,6 +44,7 @@ export function YarnWarnings({
                   <Button
                     key={hex}
                     type="button"
+                    variant="secondary"
                     onClick={() => {
                       onChange(right, hex);
                       setOpened(null);

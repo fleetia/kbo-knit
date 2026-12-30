@@ -36,3 +36,27 @@ it("warns only about active different meanings, even for identical colors", () =
     ).toBe(false);
   expect(colors.awayLoss).toBe("#FF6600");
 });
+
+it("prioritizes distinct home and away loss shades for KIA", () => {
+  const colors = {
+    ...DEFAULT_STATE.colors,
+    homeWin: "#EA0029",
+    homeLoss: "#000000"
+  };
+  const choices = yarnFeedback(colors, false, 0).suggest("awayLoss");
+  expect(choices.length).toBeGreaterThanOrEqual(2);
+  // Compare each suggestion to black under a different result label so the warning
+  // detector will include it if the distance is below threshold.
+  for (const hex of choices) {
+    const probe = yarnFeedback(
+      { ...colors, homeWin: "#000000", awayLoss: hex },
+      false,
+      0
+    );
+    expect(
+      probe.pairs.some(
+        pair => pair.left === "homeWin" && pair.right === "awayLoss"
+      )
+    ).toBe(false);
+  }
+});
