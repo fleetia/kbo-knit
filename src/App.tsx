@@ -184,6 +184,7 @@ export function App() {
             {activeTab === "guide" &&
               (hasRows ? (
                 <KnittingGuide
+                  printSettings={state}
                   rows={scarfRows}
                   checked={state.checked}
                   onToggleCheck={handleToggleCheck}

@@ -4,13 +4,21 @@ import type { ScarfRow } from "../../types/game.types";
 import { useProgress } from "../../hooks/useProgress";
 import * as s from "./KnittingGuide.css";
 
+import { PatternPrint, type PatternSettings } from "./PatternPrint";
+
 type Props = {
+  printSettings?: PatternSettings;
   rows: ScarfRow[];
   checked: Record<string, boolean>;
   onToggleCheck: (gameKey: string) => void;
 };
 
-export function KnittingGuide({ rows, checked, onToggleCheck }: Props) {
+export function KnittingGuide({
+  rows,
+  checked,
+  onToggleCheck,
+  printSettings
+}: Props) {
   const { doneCount, total, percentage } = useProgress(rows, checked);
 
   const { currentRow } = useCurrentRow(rows, checked);
@@ -54,6 +62,9 @@ export function KnittingGuide({ rows, checked, onToggleCheck }: Props) {
         ) : null}
       </div>
 
+      {printSettings && (
+        <PatternPrint settings={printSettings} rows={rows} checked={checked} />
+      )}
       <div ref={listRef} className={s.list}>
         {rows.map((r, i) => {
           const isChecked = Boolean(checked[r.rowKey]);
