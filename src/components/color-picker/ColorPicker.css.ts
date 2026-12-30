@@ -43,3 +43,30 @@ export const colorRow = style({
   gap: "0.5rem",
   padding: "0.3em 0"
 });
+
+export const warnings = style({
+  borderTop: `1px solid ${vars.color.border}`,
+  marginTop: "1rem",
+  paddingTop: ".75rem"
+});
+export const notice = style({
+  display: "flex",
+  alignItems: "center",
+  flexWrap: "wrap",
+  gap: ".5rem",
+  marginBlock: ".5rem"
+});
+export const choices = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: ".4rem",
+  width: "100%"
+});
+export const swatch = style({
+  display: "inline-block",
+  width: "1em",
+  height: "1em",
+  border: `1px solid ${vars.color.border}`,
+  marginInlineEnd: ".35em",
+  verticalAlign: "middle"
+});
