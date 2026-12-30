@@ -122,6 +122,7 @@ export function App() {
       {hasRows && (
         <>
           <ScarfHorizontal
+            checked={state.checked}
             team={state.team}
             season={state.season}
             record={{ wins, draws, losses, cancels }}
