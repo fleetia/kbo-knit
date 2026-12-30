@@ -1,3 +1,4 @@
+import { scarfColorsOf } from "./scarfColors";
 import type {
   AppState,
   Game,
@@ -182,34 +183,13 @@ export function applyOfficialGameMatches(
   };
 }
 
-export function getScarfColors(state: Pick<AppState, "colors" | "awaySame">) {
-  const { colors, awaySame } = state;
-  const home = {
-    win: colors.homeWin,
-    draw: colors.homeDraw,
-    loss: colors.homeLoss,
-    cancel: colors.homeCancel
-  };
-  return {
-    home,
-    away: awaySame
-      ? home
-      : {
-          win: colors.awayWin,
-          draw: colors.awayDraw,
-          loss: colors.awayLoss,
-          cancel: colors.awayCancel
-        }
-  };
-}
-
 export function scoreCorrection(
   { custom, official }: OfficialGameMatch,
   team: TeamCode,
   state: AppState
 ) {
   if (sameScore(custom, official)) return;
-  const colors = getScarfColors(state);
+  const colors = scarfColorsOf(state);
   const yarn = (g: Game) => {
     const { isHome, result } = getGameResult(g, team);
     return (isHome ? colors.home : colors.away)[result].toLowerCase();
