@@ -2,7 +2,7 @@ import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
 import { resolveRowProgress } from "./utils/rowProgress";
-import { Button, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
+import { Button, Text, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CheckUndo } from "./components/check-undo/CheckUndo";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
 import { knittingScope, useAppState } from "./hooks/useAppState";
@@ -42,12 +42,13 @@ export function App() {
     rawState.season
   );
 
-  const allGames = useCustomGameSync(
-    games,
-    rawState.customGames ?? [],
-    rawState.season,
-    actions.removeCustomGame
-  );
+  const { allGames, displayState, matches, messages, dismiss } =
+    useCustomGameSync(
+      games,
+      rawState,
+      actions.reconcileOfficialGames,
+      cloud.account?.sub
+    );
 
   const { baseScarfRows, scarfRows, rowKeys, wins, draws, losses, cancels } =
     useScarfData(
@@ -61,14 +62,15 @@ export function App() {
     );
 
   const state = useMemo(
-    () => resolveRowProgress(rawState, baseScarfRows),
-    [rawState, baseScarfRows]
+    () => resolveRowProgress(displayState, baseScarfRows),
+    [displayState, baseScarfRows]
   );
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
   const handleToggleCheck = useCallback(
-    (key: string) => actions.toggleChecked(key, rowKeys, true, baseScarfRows),
-    [actions, rowKeys, baseScarfRows]
+    (key: string) =>
+      actions.toggleChecked(key, rowKeys, true, baseScarfRows, matches),
+    [actions, rowKeys, baseScarfRows, matches]
   );
 
   const checkScope = JSON.stringify([cloud.account?.sub, knittingScope(state)]);
@@ -151,6 +153,21 @@ export function App() {
           <p role="status">{state.season} 시즌은 아직 시작 전이에요</p>
           <Button onClick={() => actions.setSeason(state.season - 1)}>
             {state.season - 1} 시즌 보기
+          </Button>
+        </div>
+      )}
+
+      {messages.length > 0 && (
+        <div>
+          <div role="status">
+            {messages.map((message, index) => (
+              <Text as="p" key={index}>
+                {message}
+              </Text>
+            ))}
+          </div>
+          <Button variant="quiet" size="compact" onClick={dismiss}>
+            안내 닫기
           </Button>
         </div>
       )}

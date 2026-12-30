@@ -108,6 +108,11 @@ export function isAppState(value: unknown): value is AppState {
     ) &&
     isCount(value.rowCount) &&
     isCount(value.cancelRowCount) &&
+    (value.claimedOfficialGames === undefined ||
+      (Array.isArray(value.claimedOfficialGames) &&
+        value.claimedOfficialGames.every(
+          id => typeof id === "string" && id.length > 0
+        ))) &&
     Array.isArray(value.customGames) &&
     value.customGames.every(isGame) &&
     (value.activeTab === undefined ||

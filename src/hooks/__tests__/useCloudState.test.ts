@@ -10,6 +10,10 @@ import {
 } from "../../cloud/storage";
 import { useCloudState } from "../useCloudState";
 
+import { useAppState } from "../useAppState";
+import { useCustomGameSync } from "../useCustomGameSync";
+import type { Game } from "../../types/game.types";
+
 const NOW = "2026-09-05T10:00:00.000Z";
 
 function identity(sub = "user-a"): Account {
@@ -873,4 +877,179 @@ describe("useCloudState", () => {
     });
     expect(writes[1]).toEqual(writes[0]);
   });
+});
+
+describe("official result reconciliation during cloud startup", () => {
+  const manual: Game = {
+    gameKey: "custom-home",
+    date: "2026-04-07",
+    homeTeam: "HANWHA",
+    awayTeam: "LG",
+    seriesType: "REGULAR_SEASON",
+    homeScore: 3,
+    awayScore: 2
+  };
+  const official: Game = { ...manual, gameKey: "official-home", homeScore: 5 };
+  const games = [official];
+
+  it.each([false, true])(
+    "uses the phone's newer checks before any migration write (offline first: %s)",
+    async offlineFirst => {
+      const pc = envelope(1, "2026-09-03T12:00:00.000Z", "pc");
+      pc.state = {
+        ...DEFAULT_STATE,
+        season: 2026,
+        customGames: [manual],
+        checked: {}
+      };
+      writeStored(OWNER_KEY, "user-a");
+      writeStored(localKey("user-a"), {
+        state: pc.state,
+        envelope: pc,
+        initialized: true
+      });
+      let server: StateEnvelope = {
+        ...pc,
+        modifiedAt: "2026-09-04T12:00:00.000Z",
+        mutationId: "phone",
+        state: {
+          ...pc.state,
+          checked: { "custom-home": true, "untouched-phone": true }
+        }
+      };
+      const waiting = deferredResponse();
+      const puts: StateEnvelope[] = [];
+      let fail = offlineFirst;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn<typeof fetch>(async (input, opts) => {
+          if (String(input).endsWith("/me")) return Response.json(identity());
+          if (opts?.method === "PUT") {
+            server = JSON.parse(String(opts.body)) as StateEnvelope;
+            puts.push(server);
+            return Response.json(server);
+          }
+          if (fail) return Response.error();
+          return waiting.promise.then(() => Response.json(server));
+        })
+      );
+      const { result } = renderHook(() => {
+        const [state, actions, cloud, store] = useAppState();
+        return {
+          view: useCustomGameSync(
+            games,
+            state,
+            actions.reconcileOfficialGames,
+            cloud.account?.sub
+          ),
+          cloud,
+          store
+        };
+      });
+      await settle();
+      expect(puts).toHaveLength(0);
+      expect(readLocal("user-a")?.envelope?.mutationId).toBe("pc");
+      expect(result.current.view.allGames).toEqual(games);
+      expect(result.current.view.displayState.customGames).toEqual([]);
+      expect(result.current.cloud.state.customGames).toEqual([manual]);
+      if (offlineFirst) {
+        expect(result.current.cloud.status).toBe("error");
+        act(() => window.dispatchEvent(new Event("offline")));
+        expect(result.current.cloud.status).toBe("offline");
+        expect(readLocal("user-a")?.envelope?.mutationId).toBe("pc");
+        fail = false;
+        act(() => window.dispatchEvent(new Event("online")));
+        await settle();
+      }
+      waiting.resolve(Response.json(null));
+      await settle();
+      await advance();
+      expect(result.current.cloud.status).toBe("synced");
+      expect(puts).toHaveLength(1);
+      expect(server.state.checked).toEqual({
+        "official-home": true,
+        "untouched-phone": true
+      });
+      expect(server.state.customGames).toEqual([]);
+      expect(result.current.view.displayState.checked).toEqual(
+        server.state.checked
+      );
+    }
+  );
+  it.each(["expired", "offline", "error"] as const)(
+    "persists explicit official checkbox edits and later changes in %s",
+    async status => {
+      const pc = envelope(1, "2026-09-03T12:00:00.000Z", "pc");
+      pc.state = {
+        ...DEFAULT_STATE,
+        season: 2026,
+        team: "HANWHA",
+        customGames: [manual],
+        checked: { [manual.gameKey]: true }
+      };
+      writeStored(OWNER_KEY, "user-a");
+      writeStored(localKey("user-a"), {
+        state: pc.state,
+        envelope: pc,
+        initialized: true
+      });
+      vi.spyOn(navigator, "onLine", "get").mockReturnValue(
+        status !== "offline"
+      );
+      const network = vi.fn<typeof fetch>(async () =>
+        Response.json({}, { status: status === "expired" ? 401 : 503 })
+      );
+      vi.stubGlobal("fetch", network);
+      const useScenario = () => {
+        const [state, actions, cloud] = useAppState();
+        const view = useCustomGameSync(
+          games,
+          state,
+          actions.reconcileOfficialGames,
+          cloud.account?.sub
+        );
+        return { view, actions, cloud };
+      };
+      const first = renderHook(useScenario);
+      await settle();
+      expect(first.result.current.cloud.status).toBe(status);
+      expect(readLocal("user-a")?.envelope?.mutationId).toBe("pc");
+      const { view, actions } = first.result.current;
+      const later = Array.from({ length: 30 }, (_, i) => `later-${i}`);
+      const keys = [official.gameKey, ...later];
+      let change: ReturnType<typeof actions.toggleChecked>;
+      act(() => {
+        change = actions.toggleChecked(
+          official.gameKey,
+          keys,
+          true,
+          [],
+          view.matches
+        );
+      });
+      expect(change?.checked).toBe(false);
+      expect(readLocal("user-a")?.state.checked).toEqual({});
+      expect(readLocal("user-a")?.state.customGames).toEqual([]);
+      act(() => expect(change?.restore()).toBe(true));
+      expect(readLocal("user-a")?.state.checked).toEqual({
+        [official.gameKey]: true
+      });
+      act(() => {
+        for (const key of later) actions.toggleChecked(key, keys);
+        actions.setAwaySame(false);
+      });
+      first.unmount();
+      const reopened = renderHook(useScenario);
+      await settle();
+      expect(reopened.result.current.cloud.status).toBe(status);
+      expect(reopened.result.current.view.displayState.awaySame).toBe(false);
+      expect(reopened.result.current.view.displayState.checked).toEqual(
+        Object.fromEntries(keys.map(key => [key, true]))
+      );
+      expect(reopened.result.current.view.displayState.customGames).toEqual([]);
+      expect(
+        network.mock.calls.some(([, opts]) => opts?.method === "PUT")
+      ).toBe(false);
+    }
+  );
 });

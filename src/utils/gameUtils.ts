@@ -38,6 +38,15 @@ function getUnplayedDates(games: Game[]): Set<string> {
   return new Set([...zeroDates].filter(d => !scoredDates.has(d)));
 }
 
+// Ignore schedule placeholders (all scores on that date are zero), but a
+// cancellation is itself a result even when the displayed row count is zero.
+export function getOfficialResults(games: Game[]): Game[] {
+  const unplayed = getUnplayedDates(games);
+  return games.filter(
+    g => isCancelled(g) || (hasValidScore(g) && !unplayed.has(g.date))
+  );
+}
+
 export function getTeamGames(
   games: Game[],
   teamCode: TeamCode,
@@ -104,7 +113,7 @@ export function buildScarfRows(
 }
 
 export function getRowRepeat(
-  row: ScarfRow,
+  row: Pick<ScarfRow, "result" | "score">,
   mode: RowMode,
   count: number,
   cancelRowCount: number
