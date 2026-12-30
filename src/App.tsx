@@ -74,6 +74,7 @@ export function App() {
           <SeriesFilter active={state.series} onToggle={actions.toggleSeries} />
         </div>
         <ColorPicker
+          cancelRows={state.cancelRowCount}
           colors={state.colors}
           awaySame={state.awaySame}
           onAwaySameChange={actions.setAwaySame}
