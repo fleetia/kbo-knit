@@ -18,6 +18,7 @@ type Props = {
   cancels: number;
   showCancelLegend?: boolean;
   checked: Record<string, boolean>;
+  attended?: ReadonlySet<string>;
   onToggleCheck: (gameKey: string, source: HTMLElement) => void;
 };
 
@@ -32,6 +33,7 @@ export function ScarfPreview({
   cancels,
   showCancelLegend,
   checked,
+  attended,
   onToggleCheck
 }: Props) {
   const legend = buildLegend(colors, awaySame, showCancelLegend);
@@ -85,6 +87,7 @@ export function ScarfPreview({
             r.result === "cancel"
               ? "취소"
               : `${r.score} ${RESULT_LABELS[r.result]}`;
+          const attendance = attended?.has(r.gameKey) ? " · 직관" : "";
           const isExpanded = expandedKey === r.rowKey;
           const inRange = Boolean(
             marked && i + 1 >= marked.from && i + 1 <= marked.to
@@ -94,7 +97,7 @@ export function ScarfPreview({
             <button
               key={r.rowKey}
               type="button"
-              aria-label={`${inRange ? "선택한 구간, " : ""}${i + 1}단, ${r.date} ${r.isHome ? "홈" : "원정"} vs ${r.opponent}, ${result}`}
+              aria-label={`${inRange ? "선택한 구간, " : ""}${i + 1}단, ${r.date} ${r.isHome ? "홈" : "원정"} vs ${r.opponent}, ${result}${attendance}`}
               aria-pressed={isDone}
               data-recap-marked={inRange || undefined}
               data-recap-start={marked?.from === i + 1 || undefined}
@@ -107,6 +110,7 @@ export function ScarfPreview({
               <span className={s.bar} style={{ background: r.color }}>
                 <span className={s.tooltip}>
                   {r.date} {r.prefix} vs {r.opponent} {result}
+                  {attendance}
                 </span>
               </span>
             </button>

@@ -1,4 +1,10 @@
-import { Radio, RadioGroup, Switch, VisuallyHidden } from "@fleetia/lagrange";
+import {
+  StatusMarker,
+  Radio,
+  RadioGroup,
+  Switch,
+  VisuallyHidden
+} from "@fleetia/lagrange";
 import { useCurrentRow } from "../../hooks/useCurrentRow";
 import type { CheckTiming, ScarfRow } from "../../types/game.types";
 import * as s from "./RowCounter.css";
@@ -6,6 +12,7 @@ import * as s from "./RowCounter.css";
 type Props = {
   rows: ScarfRow[];
   checked: Record<string, boolean>;
+  attended?: ReadonlySet<string>;
   onToggleCheck: (rowKey: string, source: HTMLElement) => void;
   checkTiming: CheckTiming;
   onCheckTimingChange: (timing: CheckTiming) => void;
@@ -18,6 +25,7 @@ type Props = {
 export function RowCounter({
   rows,
   checked,
+  attended,
   onToggleCheck,
   checkTiming,
   onCheckTimingChange,
@@ -30,6 +38,8 @@ export function RowCounter({
 
   const displayRow = currentRow + 1;
   const currentRowData = rows[currentRow] ?? rows[rows.length - 1];
+
+  const showAttendance = !isAllDone && attended?.has(currentRowData?.gameKey);
 
   const handlePlus = (source: HTMLElement) => {
     if (currentRow < rows.length) {
@@ -128,6 +138,14 @@ export function RowCounter({
             </button>
           </div>
         </div>
+        {Boolean(attended?.size) && (
+          <div
+            className={showAttendance ? undefined : s.hiddenAttendance}
+            aria-hidden={!showAttendance}
+          >
+            <StatusMarker>직관한 경기예요</StatusMarker>
+          </div>
+        )}
       </div>
 
       <div className={s.stitchSection}>

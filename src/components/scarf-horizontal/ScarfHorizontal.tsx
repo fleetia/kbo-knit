@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Section, SectionHeader } from "@fleetia/lagrange";
+import { Button, Section, SectionHeader, Text } from "@fleetia/lagrange";
 
 import { saveScarf, type ScarfDetails } from "./scarfImage";
 import type { ScarfColors } from "../../types/game.types";
@@ -13,6 +13,7 @@ type Props = ScarfDetails & {
   colors: ScarfColors;
   awaySame: boolean;
   showCancelLegend?: boolean;
+  attendance?: ScarfDetails["record"];
 };
 
 export function ScarfHorizontal({
@@ -23,11 +24,18 @@ export function ScarfHorizontal({
   showCancelLegend,
   team,
   season,
-  record
+  record,
+  attendance
 }: Props) {
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const legend = buildLegend(colors, awaySame, showCancelLegend);
+  const attendedCount = attendance
+    ? attendance.wins +
+      attendance.draws +
+      attendance.losses +
+      attendance.cancels
+    : 0;
   const hasRegular = series.includes("REGULAR_SEASON");
   const emptyCount = hasRegular
     ? Math.max(0, REGULAR_SEASON_GAMES - rows.length)
@@ -37,7 +45,10 @@ export function ScarfHorizontal({
     setSaving(true);
     setFailed(false);
     try {
-      await saveScarf({ rows, season, team, series, record }, legend);
+      await saveScarf(
+        { rows, season, team, series, record, attendedCount },
+        legend
+      );
     } catch {
       setFailed(true);
     } finally {
@@ -63,6 +74,14 @@ export function ScarfHorizontal({
           </Button>
         }
       />
+      {attendance && attendedCount > 0 && (
+        <Text as="p" variant="caption">
+          직관 {attendedCount}경기 · {attendance.wins}승{" "}
+          {attendance.draws > 0 && `${attendance.draws}무 `}
+          {attendance.losses}패
+          {attendance.cancels > 0 && ` · 취소 ${attendance.cancels}`}
+        </Text>
+      )}
       {failed && (
         <p role="alert">이미지를 저장하지 못했어요. 다시 시도해 주세요.</p>
       )}
