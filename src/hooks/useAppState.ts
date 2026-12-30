@@ -9,7 +9,7 @@ import type {
   TabKey,
   TeamCode
 } from "../types/game.types";
-import { TEAM_COLORS } from "../constants/teams";
+import { defaultTeamPalette, switchTeam } from "../utils/teamPalette";
 import { DEFAULT_STATE } from "../constants/defaults";
 import { useCloudState } from "./useCloudState";
 import type { CloudSnapshot, CloudStore } from "../cloud/types";
@@ -20,6 +20,7 @@ type AppActions = {
   setAwaySame: (awaySame: boolean) => void;
   toggleSeries: (series: SeriesType) => void;
   setColor: (key: keyof AppState["colors"], value: string) => void;
+  resetTeamColors: () => void;
   toggleChecked: (gameKey: string, allRowKeys?: string[]) => void;
   setRowMode: (mode: RowMode) => void;
   setRowCount: (count: number) => void;
@@ -69,26 +70,7 @@ export function useAppState(): [
   );
 
   const setTeam = useCallback(
-    (team: TeamCode) => {
-      const tc = TEAM_COLORS[team];
-      setState(prev => {
-        const prevKey = `${prev.season}-${prev.team}`;
-        const nextKey = `${prev.season}-${team}`;
-        const checkedMap = { ...prev.checkedMap, [prevKey]: prev.checked };
-        return {
-          ...prev,
-          team,
-          colors: {
-            ...prev.colors,
-            homeWin: tc.win,
-            homeDraw: tc.draw,
-            homeLoss: tc.loss
-          },
-          checked: checkedMap[nextKey] ?? {},
-          checkedMap
-        };
-      });
-    },
+    (team: TeamCode) => setState(prev => switchTeam(prev, team)),
     [setState]
   );
 
@@ -115,6 +97,19 @@ export function useAppState(): [
   const setColor = useCallback(
     (key: keyof AppState["colors"], value: string) =>
       setState(prev => ({ ...prev, colors: { ...prev.colors, [key]: value } })),
+    [setState]
+  );
+
+  const resetTeamColors = useCallback(
+    () =>
+      setState(prev => ({
+        ...prev,
+        colors: {
+          ...defaultTeamPalette(prev.team),
+          homeCancel: prev.colors.homeCancel,
+          awayCancel: prev.colors.awayCancel
+        }
+      })),
     [setState]
   );
 
@@ -236,6 +231,7 @@ export function useAppState(): [
       setAwaySame,
       toggleSeries,
       setColor,
+      resetTeamColors,
       toggleChecked,
       setRowMode,
       setRowCount,

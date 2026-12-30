@@ -45,11 +45,8 @@ function isGame(value: unknown): value is Game {
   );
 }
 
-export function isAppState(value: unknown): value is AppState {
-  if (!isRecord(value) || !isRecord(value.colors)) {
-    return false;
-  }
-  const colors = value.colors;
+function isPalette(value: unknown): boolean {
+  if (!isRecord(value)) return false;
   const colorKeys = [
     "homeWin",
     "homeDraw",
@@ -60,6 +57,13 @@ export function isAppState(value: unknown): value is AppState {
     "awayLoss",
     "awayCancel"
   ];
+  return colorKeys.every(
+    key => typeof value[key] === "string" && /^#[\da-f]{6}$/i.test(value[key])
+  );
+}
+
+export function isAppState(value: unknown): value is AppState {
+  if (!isRecord(value)) return false;
   return (
     isCount(value.season) &&
     value.season >= 1982 &&
@@ -69,10 +73,12 @@ export function isAppState(value: unknown): value is AppState {
     Array.isArray(value.series) &&
     value.series.length > 0 &&
     value.series.every(isSeries) &&
-    colorKeys.every(
-      key =>
-        typeof colors[key] === "string" && /^#[\da-f]{6}$/i.test(colors[key])
-    ) &&
+    isPalette(value.colors) &&
+    (value.teamPalettes === undefined ||
+      (isRecord(value.teamPalettes) &&
+        Object.entries(value.teamPalettes).every(
+          ([team, palette]) => isTeam(team) && isPalette(palette)
+        ))) &&
     isChecks(value.checked) &&
     (value.checkedMap === undefined ||
       (isRecord(value.checkedMap) &&
