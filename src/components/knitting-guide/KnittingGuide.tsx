@@ -10,7 +10,7 @@ type Props = {
   printSettings?: PatternSettings;
   rows: ScarfRow[];
   checked: Record<string, boolean>;
-  onToggleCheck: (gameKey: string) => void;
+  onToggleCheck: (gameKey: string, source: HTMLElement) => void;
 };
 
 export function KnittingGuide({
@@ -25,7 +25,6 @@ export function KnittingGuide({
   const next = rows[currentRow];
   const listRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLLabelElement>(null);
-
   function scrollToNext() {
     const list = listRef.current;
     const row = nextRef.current;
@@ -81,7 +80,7 @@ export function KnittingGuide({
                 className={s.checkbox}
                 aria-current={i === currentRow ? "step" : undefined}
                 checked={isChecked}
-                onChange={() => onToggleCheck(r.rowKey)}
+                onChange={event => onToggleCheck(r.rowKey, event.currentTarget)}
               />
               <span className={s.rowNum}>{i + 1}</span>
               <span className={s.swatch} style={{ background: r.color }} />

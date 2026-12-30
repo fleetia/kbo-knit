@@ -2,8 +2,9 @@ import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
 import { Button, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
+import { CheckUndo } from "./components/check-undo/CheckUndo";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
-import { useAppState } from "./hooks/useAppState";
+import { knittingScope, useAppState } from "./hooks/useAppState";
 import { useKboData } from "./hooks/useKboData";
 import { useCustomGameSync } from "./hooks/useCustomGameSync";
 import { useScarfData } from "./hooks/useScarfData";
@@ -60,9 +61,11 @@ export function App() {
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
   const handleToggleCheck = useCallback(
-    (key: string) => actions.toggleChecked(key, rowKeys),
+    (key: string) => actions.toggleChecked(key, rowKeys, true),
     [actions, rowKeys]
   );
+
+  const checkScope = JSON.stringify([cloud.account?.sub, knittingScope(state)]);
 
   const optionsContent = useMemo(
     () => (
@@ -186,28 +189,32 @@ export function App() {
           <TabPanel value="pattern" className={s.tabPanel}>
             {activeTab === "pattern" &&
               (hasRows ? (
-                <ScarfPreview
-                  futurePattern={
-                    showSchedule ? (
-                      <RemainingSchedule {...forward} />
-                    ) : undefined
-                  }
-                  key={JSON.stringify([
-                    state.season,
-                    state.team,
-                    [...state.series].sort()
-                  ])}
-                  rows={scarfRows}
-                  colors={actions.scarfColors}
-                  awaySame={state.awaySame}
-                  wins={wins}
-                  draws={draws}
-                  losses={losses}
-                  cancels={cancels}
-                  showCancelLegend={showCancelLegend}
-                  checked={state.checked}
-                  onToggleCheck={handleToggleCheck}
-                />
+                <CheckUndo key={checkScope} toggle={handleToggleCheck}>
+                  {toggle => (
+                    <ScarfPreview
+                      futurePattern={
+                        showSchedule ? (
+                          <RemainingSchedule {...forward} />
+                        ) : undefined
+                      }
+                      key={JSON.stringify([
+                        state.season,
+                        state.team,
+                        [...state.series].sort()
+                      ])}
+                      rows={scarfRows}
+                      colors={actions.scarfColors}
+                      awaySame={state.awaySame}
+                      wins={wins}
+                      draws={draws}
+                      losses={losses}
+                      cancels={cancels}
+                      showCancelLegend={showCancelLegend}
+                      checked={state.checked}
+                      onToggleCheck={toggle}
+                    />
+                  )}
+                </CheckUndo>
               ) : (
                 !showSchedule &&
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
@@ -219,12 +226,16 @@ export function App() {
           <TabPanel value="guide" className={s.tabPanel}>
             {activeTab === "guide" &&
               (hasRows ? (
-                <KnittingGuide
-                  printSettings={state}
-                  rows={scarfRows}
-                  checked={state.checked}
-                  onToggleCheck={handleToggleCheck}
-                />
+                <CheckUndo key={checkScope} toggle={handleToggleCheck}>
+                  {toggle => (
+                    <KnittingGuide
+                      printSettings={state}
+                      rows={scarfRows}
+                      checked={state.checked}
+                      onToggleCheck={toggle}
+                    />
+                  )}
+                </CheckUndo>
               ) : (
                 !showSchedule &&
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
@@ -240,17 +251,21 @@ export function App() {
           <TabPanel value="counter" className={s.tabPanel}>
             {activeTab === "counter" &&
               (hasRows ? (
-                <RowCounter
-                  rows={scarfRows}
-                  checked={state.checked}
-                  onToggleCheck={handleToggleCheck}
-                  checkTiming={state.checkTiming ?? "start"}
-                  onCheckTimingChange={actions.setCheckTiming}
-                  stockinetteEnabled={state.stockinetteEnabled ?? false}
-                  onStockinetteEnabledChange={actions.setStockinetteEnabled}
-                  stockinetteOddKnit={state.stockinetteOddKnit ?? true}
-                  onStockinetteOddKnitChange={actions.setStockinetteOddKnit}
-                />
+                <CheckUndo key={checkScope} toggle={handleToggleCheck}>
+                  {toggle => (
+                    <RowCounter
+                      rows={scarfRows}
+                      checked={state.checked}
+                      onToggleCheck={toggle}
+                      checkTiming={state.checkTiming ?? "start"}
+                      onCheckTimingChange={actions.setCheckTiming}
+                      stockinetteEnabled={state.stockinetteEnabled ?? false}
+                      onStockinetteEnabledChange={actions.setStockinetteEnabled}
+                      stockinetteOddKnit={state.stockinetteOddKnit ?? true}
+                      onStockinetteOddKnitChange={actions.setStockinetteOddKnit}
+                    />
+                  )}
+                </CheckUndo>
               ) : (
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}
