@@ -1,3 +1,5 @@
+import { regularSchedule } from "./utils/regularSchedule";
+import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
 import { Button, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
@@ -34,7 +36,9 @@ const TAB_LABELS: Record<TabKey, string> = {
 export function App() {
   const [state, actions, cloud, cloudStore] = useAppState();
   const activeTab = state.activeTab ?? DEFAULT_TAB;
-  const { games, isLoading, error, retry } = useKboData(state.season);
+  const { games, isLoading, error, retry, unpublished } = useKboData(
+    state.season
+  );
 
   const allGames = useCustomGameSync(
     games,
@@ -91,11 +95,33 @@ export function App() {
 
   const hasRows = !isLoading && !error && scarfRows.length > 0;
   const preseason =
-    !isLoading && !error && seasonNotStarted(state.season, allGames);
+    !isLoading &&
+    !error &&
+    unpublished &&
+    seasonNotStarted(state.season, allGames);
   const emptyMessage =
     !isLoading && !error && !preseason && scarfRows.length === 0
       ? "진행된 경기가 없습니다."
       : null;
+
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Seoul"
+  }).format(new Date());
+  const schedule = useMemo(
+    () => regularSchedule(games, state.team, today, allGames),
+    [games, state.team, today, allGames]
+  );
+  const showSchedule =
+    !isLoading &&
+    !error &&
+    state.series.includes("REGULAR_SEASON") &&
+    games.some(g => g.seriesType === "REGULAR_SEASON") &&
+    schedule.remaining > 0;
+  const forward = {
+    schedule,
+    team: state.team,
+    fixedRows: state.rowMode === "perGame" ? state.rowCount : null
+  };
 
   return (
     <div className={s.app}>
@@ -161,6 +187,11 @@ export function App() {
             {activeTab === "pattern" &&
               (hasRows ? (
                 <ScarfPreview
+                  futurePattern={
+                    showSchedule ? (
+                      <RemainingSchedule {...forward} />
+                    ) : undefined
+                  }
                   key={JSON.stringify([
                     state.season,
                     state.team,
@@ -178,8 +209,12 @@ export function App() {
                   onToggleCheck={handleToggleCheck}
                 />
               ) : (
+                !showSchedule &&
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}
+            {activeTab === "pattern" && !hasRows && showSchedule && (
+              <RemainingSchedule {...forward} />
+            )}
           </TabPanel>
           <TabPanel value="guide" className={s.tabPanel}>
             {activeTab === "guide" &&
@@ -190,8 +225,16 @@ export function App() {
                   onToggleCheck={handleToggleCheck}
                 />
               ) : (
+                !showSchedule &&
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}
+            {activeTab === "guide" && showSchedule && (
+              <RemainingSchedule
+                key={`${state.season}-${state.team}`}
+                {...forward}
+                guide
+              />
+            )}
           </TabPanel>
           <TabPanel value="counter" className={s.tabPanel}>
             {activeTab === "counter" &&
