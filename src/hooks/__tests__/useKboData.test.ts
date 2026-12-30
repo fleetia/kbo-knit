@@ -20,11 +20,13 @@ it("keeps an upcoming missing file separate from a failed request and retries th
   });
   await waitFor(() => expect(result.current.isLoading).toBe(false));
   expect(result.current.error).toBeNull();
+  expect(result.current.unpublished).toBe(true);
   rerender({ year: 2026 });
   await waitFor(() => expect(result.current.error).toBeTruthy());
   act(() => result.current.retry());
   await waitFor(() => expect(result.current.isLoading).toBe(false));
   expect(result.current.error).toBeNull();
+  expect(result.current.unpublished).toBe(false);
   expect(fetcher.mock.calls[2][0]).toContain("2026.json");
 });
 it.each([404, 500])(

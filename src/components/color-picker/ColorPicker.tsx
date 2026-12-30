@@ -1,3 +1,4 @@
+import { YarnWarnings } from "./YarnWarnings";
 import {
   ColorPicker as ColorControl,
   FieldGroup,
@@ -12,6 +13,7 @@ type ColorKey = keyof AppState["colors"];
 type Props = {
   colors: AppState["colors"];
   awaySame: boolean;
+  cancelRows: number;
   onAwaySameChange: (awaySame: boolean) => void;
   onColorChange: (key: ColorKey, value: string) => void;
 };
@@ -19,6 +21,7 @@ type Props = {
 export function ColorPicker({
   colors,
   awaySame,
+  cancelRows,
   onAwaySameChange,
   onColorChange
 }: Props) {
@@ -142,6 +145,12 @@ export function ColorPicker({
           </div>
         </div>
       )}
+      <YarnWarnings
+        colors={colors}
+        awaySame={awaySame}
+        cancelRows={cancelRows}
+        onChange={onColorChange}
+      />
     </FieldGroup>
   );
 }

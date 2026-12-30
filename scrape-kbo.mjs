@@ -1,11 +1,19 @@
 import { chromium } from "playwright";
-import { writeFileSync, readFileSync, mkdirSync, existsSync } from "fs";
+import {
+  writeFileSync,
+  readFileSync,
+  mkdirSync,
+  existsSync,
+  renameSync,
+  readdirSync
+} from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import {
   isCancelledGame,
   isPostseasonPlaceholder,
-  parseOptions
+  parseOptions,
+  mergeSnapshots
 } from "./scrape-kbo-utils.mjs";
 
 const KBO_URL = "https://www.koreabaseball.com/Schedule/Schedule.aspx";
@@ -27,6 +35,7 @@ const TEAM_CODE_MAP = {
 const SERIES_MAP = {
   1: "PRESEASON",
   "0,9,6": "REGULAR_SEASON",
+  6: "REGULAR_SEASON",
   "3,4,5,7": "POSTSEASON"
 };
 
@@ -47,12 +56,6 @@ const parseDate = (text, season) => {
 
 const makeGameKey = (date, away, home, n) =>
   `${date.replace(/-/g, "")}-${away}-${home}-${n}`;
-
-const mergeGames = (existing, scraped) => {
-  const scrapedKeys = new Set(scraped.map(g => g.gameKey));
-  const kept = existing.filter(g => !scrapedKeys.has(g.gameKey));
-  return [...kept, ...scraped].sort((a, b) => a.date.localeCompare(b.date));
-};
 
 const options = (page, sel) =>
   page.$$eval(`${sel} option`, os => os.map(o => o.value));
@@ -106,26 +109,22 @@ const parseRow = async (row, season, seriesValue, state) => {
   }
 
   if ((await row.locator("td.day").count()) > 0) {
-    state.date =
-      parseDate(await row.locator("td.day").innerText(), season) ?? state.date;
+    state.date = parseDate(await row.locator("td.day").innerText(), season);
   }
   if (!state.date) {
-    return null;
+    throw new Error("Missing date in fixture row");
   }
 
   const playCell = row.locator("td.play");
   const teams = await parseTeams(playCell);
   if (!teams) {
-    return null;
+    throw new Error("Could not parse KBO teams");
   }
-
   if (
     SERIES_MAP[seriesValue] === "POSTSEASON" &&
     (isPostseasonPlaceholder(teams.away) || isPostseasonPlaceholder(teams.home))
-  ) {
+  )
     return null;
-  }
-
   if (
     !Object.values(TEAM_CODE_MAP).includes(teams.away) ||
     !Object.values(TEAM_CODE_MAP).includes(teams.home)
@@ -133,6 +132,8 @@ const parseRow = async (row, season, seriesValue, state) => {
     throw new Error("Unrecognized league team");
 
   const scores = await parseScores(playCell);
+  if (scores.length !== 0 && scores.length !== 2)
+    throw new Error("Incomplete KBO score pair");
   const cancellationReason = await row.locator("td").last().innerText();
   const cancelled = isCancelledGame(scores, cancellationReason);
   const key = `${state.date.replace(/-/g, "")}-${teams.away}-${teams.home}`;
@@ -164,53 +165,93 @@ const scrapeMonth = async (page, season, month, series) => {
       games.push(game);
     }
   }
-  return games;
-};
-
-const scrapeMonths = async (page, season, months) => {
-  await select(page, "#ddlYear", String(season));
-  const seriesTypes = await options(page, "#ddlSeries");
-
-  const games = [];
-  for (const month of months) {
-    for (const series of seriesTypes.filter(s =>
-      Object.hasOwn(SERIES_MAP, s)
-    )) {
-      games.push(...(await scrapeMonth(page, season, month, series)));
+  if (!games.length) {
+    const message = await page.locator("#tblScheduleList tbody").innerText();
+    const knownEmpty =
+      /경기.{0,12}(없|미편성)|일정.{0,12}없|데이터.{0,8}없/.test(message);
+    if (series !== "0,9,6") {
+      console.log(
+        `KBO non-regular empty table ${season}-${month} (${series}): ${JSON.stringify(message.trim())}`
+      );
+      return []; // Recognized table, no playable rows; nothing to overwrite.
     }
+    if (!knownEmpty)
+      throw new Error(
+        `Unrecognized empty schedule for ${season}-${month} (${series})`
+      );
   }
   return games;
 };
 
 const readExisting = path => {
-  if (!existsSync(path)) {
-    return [];
-  }
+  if (!existsSync(path)) return [];
   const { games } = JSON.parse(readFileSync(path, "utf-8"));
-  if (!Array.isArray(games)) throw new Error("Invalid existing KBO schedule");
+  if (!Array.isArray(games)) throw new Error("Invalid existing schedule");
   return games;
 };
 
-const write = (path, season, games) => {
-  if (!existsSync(OUT_DIR)) {
-    mkdirSync(OUT_DIR, { recursive: true });
-  }
-  writeFileSync(path, JSON.stringify({ season, games }, null, 2), "utf-8");
+const writeJson = (path, value) => {
+  writeFileSync(path + ".tmp", JSON.stringify(value, null, 2) + "\n");
+  renameSync(path + ".tmp", path);
 };
 
 const main = async () => {
-  const { season, months } = parseOptions(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  const checkEmpty = args.length === 1 && args[0] === "--check-empty";
+  const { season, months } = checkEmpty
+    ? { season: 2026, months: [5] }
+    : parseOptions(args);
   const outPath = join(OUT_DIR, `${season}.json`);
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined
+  });
   try {
     const page = await (await browser.newContext()).newPage();
     await page.goto(KBO_URL, { waitUntil: "networkidle", timeout: 30000 });
 
-    const scraped = await scrapeMonths(page, season, months);
+    await select(page, "#ddlYear", String(season));
+    if (checkEmpty) {
+      const games = await scrapeMonth(page, season, 5, "1");
+      if (games.length)
+        throw new Error("Expected no KBO exhibition games in May 2026");
+      return;
+    }
+    // Archived combined regular-season tables omit rank-deciding games even
+    // though their series selector is "0,9,6". Use the same KBO schedule
+    // request and row parser, also requesting KBO series 6 separately.
+    if (args.includes("--all") && season >= 2021 && season <= 2024)
+      await page.locator("#ddlSeries").evaluate(select => {
+        if (!Array.from(select.options).some(option => option.value === "6"))
+          select.add(new Option("순위결정전", "6"));
+      });
+    const seriesTypes = (await options(page, "#ddlSeries")).filter(s =>
+      Object.hasOwn(SERIES_MAP, s)
+    );
+    if (!seriesTypes.includes("0,9,6"))
+      throw new Error("Regular season not found");
+    const snapshots = [];
+    for (const month of months)
+      for (const series of seriesTypes) {
+        const games = await scrapeMonth(page, season, month, series);
+        if (games.length || series === "0,9,6") {
+          snapshots.push({ month, series: SERIES_MAP[series], games });
+        }
+      }
     const existing = readExisting(outPath);
-    const games = mergeGames(existing, scraped);
-    write(outPath, season, games);
+    const games = mergeSnapshots(existing, snapshots);
+    if (!games.length)
+      throw new Error("No verified fixtures; season file not written");
+    mkdirSync(OUT_DIR, { recursive: true });
+    writeJson(outPath, { season, games });
+    const seasons = readdirSync(OUT_DIR)
+      .filter(
+        f => /^20\d{2}\.json$/.test(f) && readExisting(join(OUT_DIR, f)).length
+      )
+      .map(f => Number(f.slice(0, 4)))
+      .sort((a, b) => b - a);
+    writeJson(join(OUT_DIR, "seasons.json"), seasons);
   } finally {
     await browser.close();
   }
