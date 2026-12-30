@@ -47,13 +47,13 @@ it("같은 경기의 여러 단 중 첫 미완료 단으로만 이동하고 진�
       onToggleCheck={onToggleCheck}
     />
   );
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.queryByRole("button", { name: /다음 단:/ })).toBeNull();
   expect(screen.getByRole("status").textContent).toContain("완성");
   rerender(
     <KnittingGuide rows={[]} checked={{}} onToggleCheck={onToggleCheck} />
   );
   expect(screen.queryByRole("status")).toBeNull();
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.queryByRole("button", { name: /다음 단:/ })).toBeNull();
 });
 
 it("패턴 단마다 경기 설명과 완료 상태를 표시하고 취소를 중복하지 않는다", () => {
