@@ -9,7 +9,7 @@ type Props = {
   onChange: (season: number) => void;
 };
 
-const START_YEAR = 2025;
+const START_YEAR = 2021;
 // Bundled files cover offline/manual builds; the runtime index also picks up data-only publishes.
 const bundledYears = Object.keys(
   import.meta.glob("../../../data/[0-9][0-9][0-9][0-9].json")
