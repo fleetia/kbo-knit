@@ -3,16 +3,25 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { RowModeSelector } from "../components/row-mode-selector/RowModeSelector";
+import { estimateScarfLength } from "../utils/scarfLength";
 import type { RowMode } from "../types/game.types";
 
 function KnittingControls(): ReactElement {
   const [mode, setMode] = useState<RowMode>("perGame");
   const [count, setCount] = useState(2);
+  const [rowsPer10cm, setRowsPer10cm] = useState<number>();
   const [cancelCount, setCancelCount] = useState(0);
 
   return (
     <div style={{ maxWidth: 420 }}>
       <RowModeSelector
+        rowsPer10cm={rowsPer10cm}
+        onGaugeChange={setRowsPer10cm}
+        estimatedLength={estimateScarfLength(
+          ["a", "b"],
+          { a: true },
+          rowsPer10cm
+        )}
         mode={mode}
         count={count}
         cancelCount={cancelCount}

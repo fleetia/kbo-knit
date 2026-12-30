@@ -1,4 +1,5 @@
-import { style } from "@vanilla-extract/css";
+import { primitiveTokens } from "@fleetia/lagrange/theme";
+import { globalStyle, style } from "@vanilla-extract/css";
 import { vars } from "../../styles/theme.css";
 import { fieldFrame } from "../../styles/frame.css";
 
@@ -25,3 +26,18 @@ export const countInput = style({
   width: "3.5rem",
   textAlign: "center"
 });
+
+export const gauge = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(3, max-content)",
+  alignItems: "center",
+  gap: primitiveTokens.space.sm,
+  marginTop: primitiveTokens.space.sm
+});
+
+export const gaugeDetail = style({
+  gridColumn: "1 / -1",
+  margin: 0
+});
+
+globalStyle(`${gaugeDetail} p`, { margin: 0 });

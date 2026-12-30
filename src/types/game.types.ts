@@ -83,6 +83,8 @@ export type AppState = {
   };
   checked: Record<string, boolean>;
   checkedMap?: Record<string, Record<string, boolean>>;
+  /** Vertical swatch gauge: knitted rows per 10 centimeters. */
+  rowsPer10cm?: number;
   rowMode: RowMode;
   rowCount: number;
   cancelRowCount: number;

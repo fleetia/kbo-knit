@@ -1,3 +1,4 @@
+import { isRowGauge } from "../utils/scarfLength";
 import { TEAM_COLORS } from "../constants/teams";
 import type { AppState, Game } from "../types/game.types";
 import type { Account, StateEnvelope } from "./types";
@@ -80,6 +81,7 @@ export function isAppState(value: unknown): value is AppState {
     ["perGame", "perScore", "perOpScore", "perDiff"].includes(
       String(value.rowMode)
     ) &&
+    (value.rowsPer10cm === undefined || isRowGauge(value.rowsPer10cm)) &&
     isCount(value.rowCount) &&
     isCount(value.cancelRowCount) &&
     Array.isArray(value.customGames) &&

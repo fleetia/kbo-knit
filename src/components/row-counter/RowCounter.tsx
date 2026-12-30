@@ -1,9 +1,11 @@
 import { Radio, RadioGroup, Switch, VisuallyHidden } from "@fleetia/lagrange";
+import { ScarfLength, type LengthEstimate } from "../scarf-length/ScarfLength";
 import { useCurrentRow } from "../../hooks/useCurrentRow";
 import type { CheckTiming, ScarfRow } from "../../types/game.types";
 import * as s from "./RowCounter.css";
 
 type Props = {
+  estimatedLength?: LengthEstimate;
   rows: ScarfRow[];
   checked: Record<string, boolean>;
   onToggleCheck: (rowKey: string) => void;
@@ -16,6 +18,7 @@ type Props = {
 };
 
 export function RowCounter({
+  estimatedLength,
   rows,
   checked,
   onToggleCheck,
@@ -128,6 +131,7 @@ export function RowCounter({
             </button>
           </div>
         </div>
+        <ScarfLength estimate={estimatedLength} />
       </div>
 
       <div className={s.stitchSection}>
