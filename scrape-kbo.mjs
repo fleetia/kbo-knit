@@ -35,6 +35,7 @@ const TEAM_CODE_MAP = {
 const SERIES_MAP = {
   1: "PRESEASON",
   "0,9,6": "REGULAR_SEASON",
+  6: "REGULAR_SEASON",
   "3,4,5,7": "POSTSEASON"
 };
 
@@ -217,6 +218,14 @@ const main = async () => {
         throw new Error("Expected no KBO exhibition games in May 2026");
       return;
     }
+    // Archived combined regular-season tables omit rank-deciding games even
+    // though their series selector is "0,9,6". Use the same KBO schedule
+    // request and row parser, also requesting KBO series 6 separately.
+    if (args.includes("--all") && season >= 2021 && season <= 2024)
+      await page.locator("#ddlSeries").evaluate(select => {
+        if (!Array.from(select.options).some(option => option.value === "6"))
+          select.add(new Option("순위결정전", "6"));
+      });
     const seriesTypes = (await options(page, "#ddlSeries")).filter(s =>
       Object.hasOwn(SERIES_MAP, s)
     );
