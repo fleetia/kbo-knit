@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useRef } from "react";
+import { useState, useCallback, useMemo, useRef, type ReactNode } from "react";
 import type { ScarfRow, ScarfColors } from "../../types/game.types";
 import { RESULT_LABELS } from "../../constants/teams";
 import { buildLegend } from "../../utils/legendUtils";
@@ -9,6 +9,7 @@ import * as s from "./ScarfPreview.css";
 
 type Props = {
   rows: ScarfRow[];
+  futurePattern?: ReactNode;
   colors: ScarfColors;
   awaySame: boolean;
   wins: number;
@@ -22,6 +23,7 @@ type Props = {
 
 export function ScarfPreview({
   rows,
+  futurePattern,
   colors,
   awaySame,
   wins,
@@ -110,6 +112,7 @@ export function ScarfPreview({
         })}
       </div>
 
+      {futurePattern}
       <Legend items={legend} />
     </div>
   );

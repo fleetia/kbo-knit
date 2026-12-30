@@ -6,6 +6,7 @@ type Result = {
   season: number;
   attempt: number;
   games: Game[];
+  unpublished: boolean;
   error: string | null;
 };
 const emptyGames: Game[] = [];
@@ -19,6 +20,7 @@ export function useKboData(season: number) {
     const controller = new AbortController();
     async function load() {
       let games: Game[] = [];
+      let unpublished = false;
       let error: string | null = null;
       try {
         const res = await fetch(
@@ -31,7 +33,7 @@ export function useKboData(season: number) {
         const htmlFallback =
           res.status === 200 &&
           /^text\/html(?:\s*;|$)/i.test(res.headers.get("content-type") ?? "");
-        const unpublished =
+        unpublished =
           expectedMissingSeason(season) &&
           (res.status === 403 || res.status === 404 || htmlFallback);
         if (!unpublished) {
@@ -45,7 +47,7 @@ export function useKboData(season: number) {
         error = `${season}년 경기 데이터를 불러오지 못했어요.`;
       }
       if (!controller.signal.aborted)
-        setResult({ season, attempt, games, error });
+        setResult({ season, attempt, games, error, unpublished });
     }
     void load();
     return () => controller.abort();
@@ -58,6 +60,7 @@ export function useKboData(season: number) {
   return {
     games: current?.games ?? emptyGames,
     error: current?.error ?? null,
+    unpublished: current?.unpublished ?? false,
     isLoading: !current,
     retry
   };
