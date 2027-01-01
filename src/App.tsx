@@ -2,6 +2,7 @@ import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
 import { countResults } from "./utils/gameUtils";
+import { PaletteEntry } from "./components/palette-link/PaletteEntry";
 import { resolveRowProgress } from "./utils/rowProgress";
 import { Button, Text, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CheckUndo } from "./components/check-undo/CheckUndo";
@@ -37,7 +38,11 @@ const TAB_LABELS: Record<TabKey, string> = {
 };
 
 export function App() {
-  const [rawState, actions, cloud, cloudStore] = useAppState();
+  return <PaletteEntry>{model => <KnittingApp model={model} />}</PaletteEntry>;
+}
+
+function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
+  const [rawState, actions, cloud, cloudStore] = model;
   const activeTab = rawState.activeTab ?? DEFAULT_TAB;
   const { games, isLoading, error, retry, unpublished } = useKboData(
     rawState.season
@@ -185,6 +190,7 @@ export function App() {
       {hasRows && (
         <>
           <ScarfHorizontal
+            palette={state}
             team={state.team}
             season={state.season}
             record={{ wins, draws, losses, cancels }}

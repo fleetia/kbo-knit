@@ -16,13 +16,13 @@ import {
   resolveRowProgress
 } from "../utils/rowProgress";
 import { TEAM_COLORS, TEAM_NAMES } from "../constants/teams";
+import { scarfColorsOf } from "../utils/scarfColors";
 import { DEFAULT_STATE } from "../constants/defaults";
 import { useCloudState } from "./useCloudState";
 import type { CloudSnapshot, CloudStore } from "../cloud/types";
 
 import {
   applyOfficialGameMatches,
-  getScarfColors,
   scoreCorrection,
   type OfficialGameMatch
 } from "../utils/officialGameProgress";
@@ -336,7 +336,7 @@ export function useAppState(): [
   );
 
   const scarfColors: ScarfColors = useMemo(() => {
-    return getScarfColors(state);
+    return scarfColorsOf(state);
   }, [state]);
 
   return [
