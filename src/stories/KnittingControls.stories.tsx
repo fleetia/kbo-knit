@@ -14,7 +14,7 @@ function KnittingControls(): ReactElement {
     <div style={{ maxWidth: 420 }}>
       <RowModeSelector
         rows={[]}
-        seasonInProgress={false}
+        previewPeriod="beforeOpening"
         mode={mode}
         count={count}
         cancelCount={cancelCount}

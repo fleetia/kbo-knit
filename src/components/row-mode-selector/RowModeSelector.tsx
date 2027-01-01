@@ -2,12 +2,16 @@ import { useMemo, useState } from "react";
 import { FieldGroup, Radio, RadioGroup, TextField } from "@fleetia/lagrange";
 
 import type { RowMode, ScarfRow } from "../../types/game.types";
-import { previewRowModes } from "../../utils/rowModePreview";
+import {
+  formatPreviewTotal,
+  previewRowModes,
+  type rowModePreviewPeriod
+} from "../../utils/rowModePreview";
 import * as s from "./RowModeSelector.css";
 
 type Props = {
   rows: ScarfRow[];
-  seasonInProgress: boolean;
+  previewPeriod: ReturnType<typeof rowModePreviewPeriod>;
   loadFailed?: boolean;
   mode: RowMode;
   count: number;
@@ -30,7 +34,6 @@ const MODE_DESCRIPTIONS: Record<RowMode, string> = {
   perOpScore: "이기면 득점, 지면 실점, 비기면 동점 점수만큼 떠요.",
   perDiff: "두 팀의 점수 차이만큼 떠요."
 };
-const numberFormat = new Intl.NumberFormat("ko-KR");
 
 function clampCount(v: string): number {
   const n = parseInt(v, 10);
@@ -46,7 +49,7 @@ function clampCancelCount(v: string): number {
 
 export function RowModeSelector({
   rows,
-  seasonInProgress,
+  previewPeriod,
   loadFailed = false,
   mode,
   count,
@@ -118,13 +121,7 @@ export function RowModeSelector({
             <span className={s.choiceTitle}>
               {MODE_LABELS[key]}
               <span className={s.total}>
-                {loadFailed
-                  ? "경기 데이터 확인 필요"
-                  : total === null
-                    ? "개막 후 보여요"
-                    : (seasonInProgress ? "지금까지 " : "") +
-                      numberFormat.format(total) +
-                      "단"}
+                {formatPreviewTotal(total, previewPeriod, loadFailed)}
               </span>
             </span>
           </Radio>

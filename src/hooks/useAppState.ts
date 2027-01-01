@@ -4,23 +4,53 @@ import type {
   CheckTiming,
   Game,
   RowMode,
+  ScarfRow,
   ScarfColors,
   SeriesType,
+  Venue,
   TabKey,
   TeamCode
 } from "../types/game.types";
-import { TEAM_COLORS } from "../constants/teams";
+import {
+  changeRowLayout,
+  editVisibleRows,
+  resolveRowProgress
+} from "../utils/rowProgress";
+import { TEAM_COLORS, TEAM_NAMES } from "../constants/teams";
+import { scarfColorsOf } from "../utils/scarfColors";
 import { DEFAULT_STATE } from "../constants/defaults";
 import { useCloudState } from "./useCloudState";
 import type { CloudSnapshot, CloudStore } from "../cloud/types";
 
+import {
+  applyOfficialGameMatches,
+  scoreCorrection,
+  type OfficialGameMatch
+} from "../utils/officialGameProgress";
+
+export type CheckChange = {
+  count: number;
+  checked: boolean;
+  restore: () => boolean;
+};
+
+import { switchProject } from "../utils/venue";
+
 type AppActions = {
+  setVenue: (venue: Venue) => void;
+  toggleAttendance: (gameKey: string, matches?: OfficialGameMatch[]) => void;
   setSeason: (season: number) => void;
   setTeam: (team: TeamCode) => void;
   setAwaySame: (awaySame: boolean) => void;
   toggleSeries: (series: SeriesType) => void;
   setColor: (key: keyof AppState["colors"], value: string) => void;
-  toggleChecked: (gameKey: string, allRowKeys?: string[]) => void;
+  toggleChecked: (
+    gameKey: string,
+    allRowKeys?: string[],
+    trackUndo?: boolean,
+    rows?: ScarfRow[],
+    matches?: OfficialGameMatch[]
+  ) => CheckChange | undefined;
   setRowMode: (mode: RowMode) => void;
   setRowCount: (count: number) => void;
   setCancelRowCount: (count: number) => void;
@@ -30,8 +60,21 @@ type AppActions = {
   setStockinetteOddKnit: (oddKnit: boolean) => void;
   addCustomGame: (game: Game) => void;
   removeCustomGame: (gameKey: string) => void;
+  reconcileOfficialGames: (matches: OfficialGameMatch[]) => string[];
   scarfColors: ScarfColors;
 };
+
+export function knittingScope(state: AppState): string {
+  return JSON.stringify([
+    state.season,
+    state.team,
+    state.venue ?? "all",
+    [...state.series].sort(),
+    state.rowMode,
+    state.rowCount,
+    state.cancelRowCount
+  ]);
+}
 
 export function useAppState(): [
   AppState,
@@ -52,42 +95,40 @@ export function useAppState(): [
     [rawState]
   );
 
-  const setSeason = useCallback(
-    (season: number) =>
-      setState(prev => {
-        const prevKey = `${prev.season}-${prev.team}`;
-        const nextKey = `${season}-${prev.team}`;
-        const checkedMap = { ...prev.checkedMap, [prevKey]: prev.checked };
-        return {
-          ...prev,
-          season,
-          checked: checkedMap[nextKey] ?? {},
-          checkedMap
-        };
-      }),
+  const toggleAttendance = useCallback(
+    (gameKey: string, matches: OfficialGameMatch[] = []) => {
+      setState(raw => {
+        const prev = applyOfficialGameMatches(raw, matches);
+        const keys = new Set(prev.attendedGameKeys);
+        if (keys.has(gameKey)) keys.delete(gameKey);
+        else keys.add(gameKey);
+        return { ...prev, attendedGameKeys: [...keys] };
+      });
+    },
     [setState]
   );
 
+  const setSeason = useCallback(
+    (season: number) =>
+      setState(prev => switchProject(prev, { ...prev, season })),
+    [setState]
+  );
+  const setVenue = useCallback(
+    (venue: Venue) => setState(prev => switchProject(prev, { ...prev, venue })),
+    [setState]
+  );
   const setTeam = useCallback(
     (team: TeamCode) => {
       const tc = TEAM_COLORS[team];
-      setState(prev => {
-        const prevKey = `${prev.season}-${prev.team}`;
-        const nextKey = `${prev.season}-${team}`;
-        const checkedMap = { ...prev.checkedMap, [prevKey]: prev.checked };
-        return {
-          ...prev,
-          team,
-          colors: {
-            ...prev.colors,
-            homeWin: tc.win,
-            homeDraw: tc.draw,
-            homeLoss: tc.loss
-          },
-          checked: checkedMap[nextKey] ?? {},
-          checkedMap
-        };
-      });
+      setState(prev => ({
+        ...switchProject(prev, { ...prev, team }),
+        colors: {
+          ...prev.colors,
+          homeWin: tc.win,
+          homeDraw: tc.draw,
+          homeLoss: tc.loss
+        }
+      }));
     },
     [setState]
   );
@@ -119,52 +160,87 @@ export function useAppState(): [
   );
 
   const setRowMode = useCallback(
-    (rowMode: RowMode) => setState(prev => ({ ...prev, rowMode })),
+    (rowMode: RowMode) => setState(prev => changeRowLayout(prev, { rowMode })),
     [setState]
   );
 
   const setRowCount = useCallback(
-    (rowCount: number) => setState(prev => ({ ...prev, rowCount })),
+    (rowCount: number) => setState(prev => changeRowLayout(prev, { rowCount })),
     [setState]
   );
 
   const setCancelRowCount = useCallback(
-    (cancelRowCount: number) => setState(prev => ({ ...prev, cancelRowCount })),
+    (cancelRowCount: number) =>
+      setState(prev => changeRowLayout(prev, { cancelRowCount })),
     [setState]
   );
 
   const toggleChecked = useCallback(
-    (gameKey: string, allRowKeys?: string[]) =>
-      setState(prev => {
+    (
+      gameKey: string,
+      allRowKeys?: string[],
+      trackUndo = false,
+      rows: ScarfRow[] = [],
+      matches: OfficialGameMatch[] = []
+    ) => {
+      let change: CheckChange | undefined;
+      setState(original => {
+        const raw = applyOfficialGameMatches(original, matches);
+        const prev = resolveRowProgress(raw, rows);
         const wasChecked = prev.checked[gameKey];
 
-        if (!allRowKeys) {
-          const checked = wasChecked
-            ? Object.fromEntries(
-                Object.entries(prev.checked).filter(([k]) => k !== gameKey)
-              )
-            : { ...prev.checked, [gameKey]: true };
-          return { ...prev, checked };
-        }
-
-        const idx = allRowKeys.indexOf(gameKey);
-        if (idx === -1) return prev;
-
-        const keysToToggle = new Set(
-          wasChecked ? allRowKeys.slice(idx) : allRowKeys.slice(0, idx + 1)
+        const idx = allRowKeys?.indexOf(gameKey);
+        if (idx === -1) return original;
+        const keys =
+          !allRowKeys || idx === undefined
+            ? [gameKey]
+            : wasChecked
+              ? allRowKeys.slice(idx)
+              : allRowKeys.slice(0, idx + 1);
+        const changedKeys = keys.filter(
+          key => Boolean(prev.checked[key]) === Boolean(wasChecked)
         );
-        const checked = wasChecked
-          ? Object.fromEntries(
-              Object.entries(prev.checked).filter(([k]) => !keysToToggle.has(k))
-            )
-          : {
-              ...prev.checked,
-              ...Object.fromEntries([...keysToToggle].map(k => [k, true]))
-            };
+        if (!changedKeys.length) return original;
+        const checked = !wasChecked;
+        const edit = editVisibleRows(raw, rows, changedKeys, checked);
 
-        return { ...prev, checked };
-      }),
-    [setState]
+        if (trackUndo) {
+          const account = store.getSnapshot().account?.sub;
+          const changedCustomGames = raw.customGames.filter(({ gameKey }) =>
+            changedKeys.some(
+              key =>
+                key === gameKey ||
+                (key.startsWith(gameKey + "-") &&
+                  /^\d+$/.test(key.slice(gameKey.length + 1)))
+            )
+          );
+          let used = false;
+          const restore = () => {
+            if (used || store.getSnapshot().account?.sub !== account)
+              return false;
+            used = true;
+            let restored = false;
+            setState(current => {
+              if (
+                knittingScope(current) !== knittingScope(prev) ||
+                changedCustomGames.some(
+                  g => !current.customGames.some(c => c.gameKey === g.gameKey)
+                )
+              )
+                return current;
+              const result = edit.undo(current);
+              restored = result !== current;
+              return result;
+            });
+            return restored;
+          };
+          change = { count: changedKeys.length, checked, restore };
+        }
+        return edit.next;
+      });
+      return change;
+    },
+    [setState, store]
   );
 
   const setActiveTab = useCallback(
@@ -202,36 +278,63 @@ export function useAppState(): [
     (gameKey: string) =>
       setState(prev => ({
         ...prev,
+        ...(prev.attendedGameKeys?.includes(gameKey) && {
+          attendedGameKeys: prev.attendedGameKeys.filter(key => key !== gameKey)
+        }),
         customGames: (prev.customGames ?? []).filter(g => g.gameKey !== gameKey)
       })),
     [setState]
   );
 
+  const reconcileOfficialGames = useCallback(
+    (matches: OfficialGameMatch[]) => {
+      // An effect from an older render must not stamp stale local progress
+      // newer than an account snapshot that is still arriving.
+      const latest = store.getSnapshot();
+      if (
+        latest.state !== rawState ||
+        latest.status !== cloud.status ||
+        !["guest", "local", "synced"].includes(latest.status)
+      )
+        return [];
+      const messages: string[] = [];
+      setState(prev => {
+        const next = applyOfficialGameMatches(prev, matches);
+        if (next === prev) return prev;
+        for (const pair of matches) {
+          if (
+            !prev.customGames.some(g => g.gameKey === pair.custom.gameKey) ||
+            next.customGames.some(g => g.gameKey === pair.custom.gameKey)
+          )
+            continue;
+          const team =
+            prev.team === pair.custom.awayTeam
+              ? prev.team
+              : pair.custom.homeTeam;
+          const message = scoreCorrection(pair, team, prev);
+          if (message)
+            messages.push(
+              pair.custom.date + " · " + TEAM_NAMES[team] + " " + message
+            );
+        }
+        return next;
+      });
+      return messages;
+    },
+    // Retry when status alone changes (e.g. offline → synced).
+    [setState, store, rawState, cloud.status]
+  );
+
   const scarfColors: ScarfColors = useMemo(() => {
-    const { colors, awaySame } = state;
-    const home = {
-      win: colors.homeWin,
-      draw: colors.homeDraw,
-      loss: colors.homeLoss,
-      cancel: colors.homeCancel
-    };
-    return {
-      home,
-      away: awaySame
-        ? home
-        : {
-            win: colors.awayWin,
-            draw: colors.awayDraw,
-            loss: colors.awayLoss,
-            cancel: colors.awayCancel
-          }
-    };
+    return scarfColorsOf(state);
   }, [state]);
 
   return [
     state,
     {
+      toggleAttendance,
       setSeason,
+      setVenue,
       setTeam,
       setAwaySame,
       toggleSeries,
@@ -246,6 +349,7 @@ export function useAppState(): [
       setStockinetteOddKnit,
       addCustomGame,
       removeCustomGame,
+      reconcileOfficialGames,
       scarfColors
     },
     cloud,

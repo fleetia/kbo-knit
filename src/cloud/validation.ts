@@ -29,6 +29,17 @@ function isChecks(value: unknown): boolean {
   );
 }
 
+function isLayout(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    ["perGame", "perScore", "perOpScore", "perDiff"].includes(
+      String(value.rowMode)
+    ) &&
+    isCount(value.rowCount) &&
+    isCount(value.cancelRowCount)
+  );
+}
+
 function isGame(value: unknown): value is Game {
   return (
     isRecord(value) &&
@@ -45,22 +56,40 @@ function isGame(value: unknown): value is Game {
   );
 }
 
-export function isAppState(value: unknown): value is AppState {
-  if (!isRecord(value) || !isRecord(value.colors)) {
-    return false;
-  }
+export const paletteColorKeys = [
+  "homeWin",
+  "homeDraw",
+  "homeLoss",
+  "homeCancel",
+  "awayWin",
+  "awayDraw",
+  "awayLoss",
+  "awayCancel"
+] as const;
+
+export type PaletteSettings = Pick<
+  AppState,
+  | "venue"
+  | "season"
+  | "team"
+  | "series"
+  | "colors"
+  | "awaySame"
+  | "rowMode"
+  | "rowCount"
+  | "cancelRowCount"
+>;
+
+export function isPaletteSettings(
+  value: unknown
+): value is PaletteSettings & Record<string, unknown> {
+  if (!isRecord(value) || !isRecord(value.colors)) return false;
   const colors = value.colors;
-  const colorKeys = [
-    "homeWin",
-    "homeDraw",
-    "homeLoss",
-    "homeCancel",
-    "awayWin",
-    "awayDraw",
-    "awayLoss",
-    "awayCancel"
-  ];
   return (
+    (value.venue === undefined ||
+      value.venue === "all" ||
+      value.venue === "home" ||
+      value.venue === "away") &&
     isCount(value.season) &&
     value.season >= 1982 &&
     value.season <= 9999 &&
@@ -69,19 +98,47 @@ export function isAppState(value: unknown): value is AppState {
     Array.isArray(value.series) &&
     value.series.length > 0 &&
     value.series.every(isSeries) &&
-    colorKeys.every(
+    paletteColorKeys.every(
       key =>
         typeof colors[key] === "string" && /^#[\da-f]{6}$/i.test(colors[key])
     ) &&
+    isLayout(value)
+  );
+}
+
+export function isAppState(value: unknown): value is AppState {
+  return (
+    isPaletteSettings(value) &&
+    isRecord(value) &&
     isChecks(value.checked) &&
+    (value.attendedGameKeys === undefined ||
+      (Array.isArray(value.attendedGameKeys) &&
+        value.attendedGameKeys.every(
+          key => typeof key === "string" && key.length > 0
+        ))) &&
+    (value.pendingRows === undefined ||
+      (isRecord(value.pendingRows) &&
+        Object.values(value.pendingRows).every(
+          batches =>
+            Array.isArray(batches) &&
+            batches.every(
+              b =>
+                isRecord(b) &&
+                Array.isArray(b.keys) &&
+                b.keys.every(k => typeof k === "string") &&
+                Array.isArray(b.layouts) &&
+                b.layouts.length > 0 &&
+                b.layouts.every(isLayout)
+            )
+        ))) &&
     (value.checkedMap === undefined ||
       (isRecord(value.checkedMap) &&
         Object.values(value.checkedMap).every(isChecks))) &&
-    ["perGame", "perScore", "perOpScore", "perDiff"].includes(
-      String(value.rowMode)
-    ) &&
-    isCount(value.rowCount) &&
-    isCount(value.cancelRowCount) &&
+    (value.claimedOfficialGames === undefined ||
+      (Array.isArray(value.claimedOfficialGames) &&
+        value.claimedOfficialGames.every(
+          id => typeof id === "string" && id.length > 0
+        ))) &&
     Array.isArray(value.customGames) &&
     value.customGames.every(isGame) &&
     (value.activeTab === undefined ||

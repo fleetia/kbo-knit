@@ -1,5 +1,6 @@
 import type {
   Game,
+  Venue,
   GameResult,
   RowMode,
   ScarfColors,
@@ -8,6 +9,8 @@ import type {
   TeamCode
 } from "../types/game.types";
 import { TEAM_NAMES } from "../constants/teams";
+
+import { matchesVenue } from "./venue";
 
 const isCancelled = (g: Game) => g.status === "cancelled";
 
@@ -38,17 +41,27 @@ function getUnplayedDates(games: Game[]): Set<string> {
   return new Set([...zeroDates].filter(d => !scoredDates.has(d)));
 }
 
+// Ignore schedule placeholders (all scores on that date are zero), but a
+// cancellation is itself a result even when the displayed row count is zero.
+export function getOfficialResults(games: Game[]): Game[] {
+  const unplayed = getUnplayedDates(games);
+  return games.filter(
+    g => isCancelled(g) || (hasValidScore(g) && !unplayed.has(g.date))
+  );
+}
+
 export function getTeamGames(
   games: Game[],
   teamCode: TeamCode,
-  seriesFilter: SeriesType[]
+  seriesFilter: SeriesType[],
+  venue: Venue = "all"
 ): Game[] {
   const unplayed = getUnplayedDates(games);
 
   return games
     .filter(
       g =>
-        (g.homeTeam === teamCode || g.awayTeam === teamCode) &&
+        matchesVenue(g, teamCode, venue) &&
         seriesFilter.includes(g.seriesType) &&
         isDecided(g) &&
         !unplayed.has(g.date)
@@ -103,8 +116,8 @@ export function buildScarfRows(
   });
 }
 
-function getRowRepeat(
-  row: ScarfRow,
+export function getRowRepeat(
+  row: Pick<ScarfRow, "result" | "score">,
   mode: RowMode,
   count: number,
   cancelRowCount: number

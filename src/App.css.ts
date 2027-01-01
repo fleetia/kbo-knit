@@ -76,7 +76,7 @@ export const settings = style({
   gap: "0.8rem",
   "@media": {
     "(min-width: 768px)": {
-      gridTemplateColumns: "repeat(auto-fit, minmax(0, 1fr))",
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
       gap: "1rem"
     }
   }

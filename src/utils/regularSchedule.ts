@@ -1,5 +1,7 @@
-import type { Game, TeamCode } from "../types/game.types";
+import type { Game, TeamCode, Venue } from "../types/game.types";
 import { getMatchupKey, getTeamGames } from "./gameUtils";
+
+import { matchesVenue } from "./venue";
 
 const uniqueRegular = (games: Game[]) => [
   ...new Map(
@@ -13,7 +15,8 @@ export function regularSchedule(
   official: Game[],
   team: TeamCode,
   today: string,
-  allGames: Game[] = official
+  allGames: Game[] = official,
+  venue: Venue = "all"
 ) {
   const allRegular = uniqueRegular(official);
   const unique = allRegular.filter(
@@ -45,16 +48,22 @@ export function regularSchedule(
       manualCounts.set(key, count - 1);
       return false;
     });
-  const played = playedGames.length;
-  const remaining = Math.max(0, 144 - played);
-  const awaitingResults = scheduled.filter(g => g.date < today);
-  const upcoming = scheduled.filter(g => g.date >= today);
+  const played = playedGames.filter(g => matchesVenue(g, team, venue)).length;
+  const unassigned = Math.max(0, 144 - playedGames.length - scheduled.length);
+  const selected = scheduled.filter(g => matchesVenue(g, team, venue));
+  const remaining =
+    venue === "all" ? Math.max(0, 144 - played) : selected.length;
+  const awaitingResults = selected.filter(g => g.date < today);
+  const upcoming = selected.filter(g => g.date >= today);
   return {
+    venue,
     played,
     remaining,
     upcoming,
     awaitingResults,
-    unassigned: Math.max(0, remaining - scheduled.length),
+    unassigned: venue === "all" ? unassigned : 0,
+    ...(venue !== "all" &&
+      unassigned > 0 && { excludedUnassigned: unassigned }),
     opening:
       played === 0 && !awaitingResults.length && upcoming.length
         ? upcoming[0].date

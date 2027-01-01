@@ -156,3 +156,5 @@ export const counterButtonWrap = style({
   alignItems: "center",
   gap: "0.2rem"
 });
+
+export const hiddenAttendance = style({ visibility: "hidden" });
