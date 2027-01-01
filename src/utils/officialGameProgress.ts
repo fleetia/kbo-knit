@@ -13,6 +13,8 @@ import {
   getOfficialResults
 } from "./gameUtils";
 
+import { progressKey } from "./venue";
+
 export type OfficialGameMatch = { custom: Game; official: Game };
 const sameScore = (a: Game, b: Game) =>
   a.status === b.status &&
@@ -115,7 +117,7 @@ export function applyOfficialGameMatches(
   if (!applied.length) return state;
   const checkedMap = { ...state.checkedMap },
     pendingRows = { ...state.pendingRows };
-  const selected = state.season + "-" + state.team;
+  const selected = progressKey(state);
   let checked = state.checked;
   const layout = {
     rowMode: state.rowMode,
@@ -124,40 +126,47 @@ export function applyOfficialGameMatches(
   };
   for (const pair of applied) {
     for (const team of [pair.custom.homeTeam, pair.custom.awayTeam]) {
-      const scope = pair.custom.date.slice(0, 4) + "-" + team;
-      const original = scope === selected ? checked : checkedMap[scope];
-      const deferred = pendingRows[scope] ?? [];
-      if (!original && !deferred.length) continue;
-      const next = { ...original };
-      const pending: PendingRows[] = [];
-      const key = pair.custom.gameKey;
-      for (const batch of deferred) {
-        const ours = batch.keys.filter(k => belongs(k, key));
-        if (!ours.length) {
-          pending.push(batch);
-          continue;
+      const side = team === pair.custom.homeTeam ? "home" : "away";
+      for (const venue of ["all", side] as const) {
+        const scope = progressKey({
+          season: Number(pair.custom.date.slice(0, 4)),
+          team,
+          venue
+        });
+        const original = scope === selected ? checked : checkedMap[scope];
+        const deferred = pendingRows[scope] ?? [];
+        if (!original && !deferred.length) continue;
+        const next = { ...original };
+        const pending: PendingRows[] = [];
+        const key = pair.custom.gameKey;
+        for (const batch of deferred) {
+          const ours = batch.keys.filter(k => belongs(k, key));
+          if (!ours.length) {
+            pending.push(batch);
+            continue;
+          }
+          const rest = batch.keys.filter(k => !belongs(k, key));
+          if (rest.length) pending.push({ ...batch, keys: rest });
+          const transformed = reencode(ours, pair, team, batch.layouts[0]);
+          if (transformed) pending.push(transformed);
         }
-        const rest = batch.keys.filter(k => !belongs(k, key));
-        if (rest.length) pending.push({ ...batch, keys: rest });
-        const transformed = reencode(ours, pair, team, batch.layouts[0]);
-        if (transformed) pending.push(transformed);
+        const own = Object.keys(next).filter(k => belongs(k, key));
+        const direct = reencode(
+          own.filter(k => next[k]),
+          pair,
+          team,
+          layout
+        );
+        for (const k of own) delete next[k];
+        if (direct) {
+          if (size(pair.official, team, layout) === 0) pending.push(direct);
+          else for (const k of direct.keys) next[k] = true;
+        }
+        if (scope === selected) checked = next;
+        if (original) checkedMap[scope] = next;
+        if (pending.length) pendingRows[scope] = pending;
+        else delete pendingRows[scope];
       }
-      const own = Object.keys(next).filter(k => belongs(k, key));
-      const direct = reencode(
-        own.filter(k => next[k]),
-        pair,
-        team,
-        layout
-      );
-      for (const k of own) delete next[k];
-      if (direct) {
-        if (size(pair.official, team, layout) === 0) pending.push(direct);
-        else for (const k of direct.keys) next[k] = true;
-      }
-      if (scope === selected) checked = next;
-      if (original) checkedMap[scope] = next;
-      if (pending.length) pendingRows[scope] = pending;
-      else delete pendingRows[scope];
     }
   }
   const replacement = new Map(

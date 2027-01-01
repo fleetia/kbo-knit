@@ -1,9 +1,17 @@
 import { TEAM_NAMES } from "../../constants/teams";
-import type { ScarfRow, SeriesType, TeamCode } from "../../types/game.types";
+import type {
+  ScarfRow,
+  SeriesType,
+  TeamCode,
+  Venue
+} from "../../types/game.types";
 import type { countResults } from "../../utils/gameUtils";
 import type { LegendItem } from "../../utils/legendUtils";
 
+import { venueSuffix } from "../../utils/venue";
+
 export type ScarfDetails = {
+  venue?: Venue;
   season: number;
   team: TeamCode;
   series: SeriesType[];
@@ -19,7 +27,15 @@ const seriesNames: Record<SeriesType, string> = {
 };
 
 function drawScarf(
-  { season, team, series, rows, record, attendedCount = 0 }: ScarfDetails,
+  {
+    season,
+    team,
+    venue,
+    series,
+    rows,
+    record,
+    attendedCount = 0
+  }: ScarfDetails,
   legend: LegendItem[]
 ) {
   const canvas = document.createElement("canvas");
@@ -39,7 +55,7 @@ function drawScarf(
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#202124";
   ctx.font = "bold 54px sans-serif";
-  ctx.fillText(`${season}  ${TEAM_NAMES[team]}`, 60, 83);
+  ctx.fillText(`${season}  ${TEAM_NAMES[team]}${venueSuffix(venue)}`, 60, 83);
   ctx.textAlign = "right";
   ctx.font = "34px sans-serif";
   ctx.fillText(series.map(s => seriesNames[s]).join(" · "), width + 60, 82);
@@ -79,7 +95,7 @@ function drawScarf(
 }
 
 export async function saveScarf(details: ScarfDetails, legend: LegendItem[]) {
-  const name = `kbo-knit-${details.season}-${details.team}.png`;
+  const name = `kbo-knit-${details.season}-${details.team}${details.venue && details.venue !== "all" ? "-" + details.venue : ""}.png`;
   const canvas = drawScarf(details, legend);
   // Keep file sharing within the original tap's transient user activation.
   const url = canvas.toDataURL("image/png");

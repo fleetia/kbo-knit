@@ -22,6 +22,9 @@ import { ScarfHorizontal } from "../scarf-horizontal/ScarfHorizontal";
 import * as app from "../../App.css";
 import * as s from "./PaletteLink.css";
 
+import { venueSuffix } from "../../utils/venue";
+import { regularSchedule } from "../../utils/regularSchedule";
+
 type Model = ReturnType<typeof useAppState>;
 type Route = PaletteLink | { kind: "accept"; palette: PaletteSettings };
 const currentLink = () => readPaletteLink(window.location.hash);
@@ -168,7 +171,8 @@ function SharedPreview({
     colors,
     p.rowMode,
     p.rowCount,
-    p.cancelRowCount
+    p.cancelRowCount,
+    p.venue
   );
   const modes = {
     perGame: "경기",
@@ -186,7 +190,7 @@ function SharedPreview({
       <h1 className={app.title}>공유받은 배색</h1>
       <Section className={s.panel} aria-label="공유 배색 설정">
         <SectionHeader
-          title={p.season + " · " + TEAM_NAMES[p.team]}
+          title={p.season + " · " + TEAM_NAMES[p.team] + venueSuffix(p.venue)}
           headingVariant="subsection"
           rule="none"
         />
@@ -202,6 +206,13 @@ function SharedPreview({
           <p role="status">{p.season} 시즌은 아직 시작 전이에요.</p>
         ) : null}
         <ScarfHorizontal
+          venue={p.venue}
+          scopedEmptyRows={
+            p.venue && p.venue !== "all" && p.rowMode === "perGame"
+              ? regularSchedule(games, p.team, "", games, p.venue).remaining *
+                p.rowCount
+              : 0
+          }
           previewOnly
           season={p.season}
           team={p.team}

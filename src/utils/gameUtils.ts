@@ -1,5 +1,6 @@
 import type {
   Game,
+  Venue,
   GameResult,
   RowMode,
   ScarfColors,
@@ -8,6 +9,8 @@ import type {
   TeamCode
 } from "../types/game.types";
 import { TEAM_NAMES } from "../constants/teams";
+
+import { matchesVenue } from "./venue";
 
 const isCancelled = (g: Game) => g.status === "cancelled";
 
@@ -50,14 +53,15 @@ export function getOfficialResults(games: Game[]): Game[] {
 export function getTeamGames(
   games: Game[],
   teamCode: TeamCode,
-  seriesFilter: SeriesType[]
+  seriesFilter: SeriesType[],
+  venue: Venue = "all"
 ): Game[] {
   const unplayed = getUnplayedDates(games);
 
   return games
     .filter(
       g =>
-        (g.homeTeam === teamCode || g.awayTeam === teamCode) &&
+        matchesVenue(g, teamCode, venue) &&
         seriesFilter.includes(g.seriesType) &&
         isDecided(g) &&
         !unplayed.has(g.date)

@@ -6,8 +6,11 @@ import type { AppState, ScarfRow } from "../../types/game.types";
 import { buildLegend } from "../../utils/legendUtils";
 import { printRunLabel, printRuns } from "../../utils/printRuns";
 import "./pattern-print.css";
+import { venueSuffix } from "../../utils/venue";
+
 export type PatternSettings = Pick<
   AppState,
+  | "venue"
   | "team"
   | "season"
   | "rowMode"
@@ -77,7 +80,11 @@ function Sheet({
   );
   const count = runs.reduce((n, r) => n + r.last - r.first + 1, 0);
   const title =
-    TEAM_NAMES[settings.team] + " · " + settings.season + " 시즌 뜨개 도안";
+    TEAM_NAMES[settings.team] +
+    " · " +
+    settings.season +
+    " 시즌 뜨개 도안" +
+    venueSuffix(settings.venue);
   return (
     <article className="knit-paper" aria-label="인쇄용 도안">
       <h1>{title}</h1>

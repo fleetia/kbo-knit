@@ -1,10 +1,20 @@
+import { venueSuffix, progressKey } from "./utils/venue";
+import { VenueFilter } from "./components/series-filter/VenueFilter";
 import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
 import { countResults } from "./utils/gameUtils";
 import { PaletteEntry } from "./components/palette-link/PaletteEntry";
 import { resolveRowProgress } from "./utils/rowProgress";
-import { Button, Text, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
+import {
+  Button,
+  SectionHeader,
+  Text,
+  Tabs,
+  TabList,
+  Tab,
+  TabPanel
+} from "@fleetia/lagrange";
 import { CheckUndo } from "./components/check-undo/CheckUndo";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
 import { knittingScope, useAppState } from "./hooks/useAppState";
@@ -64,7 +74,8 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
       actions.scarfColors,
       rawState.rowMode,
       rawState.rowCount,
-      rawState.cancelRowCount
+      rawState.cancelRowCount,
+      rawState.venue
     );
 
   const state = useMemo(
@@ -97,6 +108,7 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
         <div className={s.settings}>
           <SeasonSelector value={state.season} onChange={actions.setSeason} />
           <TeamSelector value={state.team} onChange={actions.setTeam} />
+          <VenueFilter value={state.venue} onChange={actions.setVenue} />
           <SeriesFilter active={state.series} onToggle={actions.toggleSeries} />
         </div>
         <ColorPicker
@@ -134,15 +146,15 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
     timeZone: "Asia/Seoul"
   }).format(new Date());
   const schedule = useMemo(
-    () => regularSchedule(games, state.team, today, allGames),
-    [games, state.team, today, allGames]
+    () => regularSchedule(games, state.team, today, allGames, state.venue),
+    [games, state.team, today, allGames, state.venue]
   );
   const showSchedule =
     !isLoading &&
     !error &&
     state.series.includes("REGULAR_SEASON") &&
     games.some(g => g.seriesType === "REGULAR_SEASON") &&
-    schedule.remaining > 0;
+    (schedule.remaining > 0 || Boolean(schedule.excludedUnassigned));
   const forward = {
     schedule,
     team: state.team,
@@ -190,6 +202,12 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
       {hasRows && (
         <>
           <ScarfHorizontal
+            venue={state.venue}
+            scopedEmptyRows={
+              state.rowMode === "perGame"
+                ? schedule.remaining * state.rowCount
+                : 0
+            }
             palette={state}
             team={state.team}
             season={state.season}
@@ -227,6 +245,13 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
             ))}
           </TabList>
           <TabPanel value="pattern" className={s.tabPanel}>
+            {state.venue && state.venue !== "all" && (
+              <SectionHeader
+                title={TAB_LABELS.pattern + venueSuffix(state.venue)}
+                headingVariant="subsection"
+                rule="none"
+              />
+            )}
             {activeTab === "pattern" &&
               (hasRows ? (
                 <CheckUndo key={checkScope} toggle={handleToggleCheck}>
@@ -240,6 +265,7 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
                       key={JSON.stringify([
                         state.season,
                         state.team,
+                        state.venue,
                         [...state.series].sort()
                       ])}
                       attended={attended}
@@ -265,6 +291,13 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
             )}
           </TabPanel>
           <TabPanel value="guide" className={s.tabPanel}>
+            {state.venue && state.venue !== "all" && (
+              <SectionHeader
+                title={TAB_LABELS.guide + venueSuffix(state.venue)}
+                headingVariant="subsection"
+                rule="none"
+              />
+            )}
             {activeTab === "guide" &&
               (hasRows ? (
                 <CheckUndo key={checkScope} toggle={handleToggleCheck}>
@@ -286,14 +319,17 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}
             {activeTab === "guide" && showSchedule && (
-              <RemainingSchedule
-                key={`${state.season}-${state.team}`}
-                {...forward}
-                guide
-              />
+              <RemainingSchedule key={progressKey(state)} {...forward} guide />
             )}
           </TabPanel>
           <TabPanel value="counter" className={s.tabPanel}>
+            {state.venue && state.venue !== "all" && (
+              <SectionHeader
+                title={TAB_LABELS.counter + venueSuffix(state.venue)}
+                headingVariant="subsection"
+                rule="none"
+              />
+            )}
             {activeTab === "counter" &&
               (hasRows ? (
                 <CheckUndo key={checkScope} toggle={handleToggleCheck}>

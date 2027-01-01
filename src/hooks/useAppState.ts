@@ -7,6 +7,7 @@ import type {
   ScarfRow,
   ScarfColors,
   SeriesType,
+  Venue,
   TabKey,
   TeamCode
 } from "../types/game.types";
@@ -33,7 +34,10 @@ export type CheckChange = {
   restore: () => boolean;
 };
 
+import { switchProject } from "../utils/venue";
+
 type AppActions = {
+  setVenue: (venue: Venue) => void;
   toggleAttendance: (gameKey: string, matches?: OfficialGameMatch[]) => void;
   setSeason: (season: number) => void;
   setTeam: (team: TeamCode) => void;
@@ -64,6 +68,7 @@ export function knittingScope(state: AppState): string {
   return JSON.stringify([
     state.season,
     state.team,
+    state.venue ?? "all",
     [...state.series].sort(),
     state.rowMode,
     state.rowCount,
@@ -105,40 +110,25 @@ export function useAppState(): [
 
   const setSeason = useCallback(
     (season: number) =>
-      setState(prev => {
-        const prevKey = `${prev.season}-${prev.team}`;
-        const nextKey = `${season}-${prev.team}`;
-        const checkedMap = { ...prev.checkedMap, [prevKey]: prev.checked };
-        return {
-          ...prev,
-          season,
-          checked: checkedMap[nextKey] ?? {},
-          checkedMap
-        };
-      }),
+      setState(prev => switchProject(prev, { ...prev, season })),
     [setState]
   );
-
+  const setVenue = useCallback(
+    (venue: Venue) => setState(prev => switchProject(prev, { ...prev, venue })),
+    [setState]
+  );
   const setTeam = useCallback(
     (team: TeamCode) => {
       const tc = TEAM_COLORS[team];
-      setState(prev => {
-        const prevKey = `${prev.season}-${prev.team}`;
-        const nextKey = `${prev.season}-${team}`;
-        const checkedMap = { ...prev.checkedMap, [prevKey]: prev.checked };
-        return {
-          ...prev,
-          team,
-          colors: {
-            ...prev.colors,
-            homeWin: tc.win,
-            homeDraw: tc.draw,
-            homeLoss: tc.loss
-          },
-          checked: checkedMap[nextKey] ?? {},
-          checkedMap
-        };
-      });
+      setState(prev => ({
+        ...switchProject(prev, { ...prev, team }),
+        colors: {
+          ...prev.colors,
+          homeWin: tc.win,
+          homeDraw: tc.draw,
+          homeLoss: tc.loss
+        }
+      }));
     },
     [setState]
   );
@@ -344,6 +334,7 @@ export function useAppState(): [
     {
       toggleAttendance,
       setSeason,
+      setVenue,
       setTeam,
       setAwaySame,
       toggleSeries,
