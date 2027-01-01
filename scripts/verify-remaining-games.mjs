@@ -166,7 +166,7 @@ try {
         await page
           .getByRole("option", { name: "2027", exact: true })
           .waitFor({ state: "attached" });
-        await page.getByLabel("줄 수 계산 방식").selectOption("perScore");
+        await page.getByRole("radio", { name: /^득점당/ }).press("Space");
         await page
           .getByRole("tab", { name: "뜨개 가이드", exact: true })
           .click();
@@ -179,7 +179,7 @@ try {
           0
         );
         await page.getByRole("tab", { name: "옵션", exact: true }).click();
-        await page.getByLabel("줄 수 계산 방식").selectOption("perGame");
+        await page.getByRole("radio", { name: /^경기당/ }).press("Space");
         midseason = true;
         await page.reload();
         const pattern = page.getByRole("tab", {

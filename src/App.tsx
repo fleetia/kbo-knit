@@ -47,15 +47,16 @@ export function App() {
     actions.removeCustomGame
   );
 
-  const { scarfRows, rowKeys, wins, draws, losses, cancels } = useScarfData(
-    allGames,
-    state.team,
-    state.series,
-    actions.scarfColors,
-    state.rowMode,
-    state.rowCount,
-    state.cancelRowCount
-  );
+  const { baseScarfRows, scarfRows, rowKeys, wins, draws, losses, cancels } =
+    useScarfData(
+      allGames,
+      state.team,
+      state.series,
+      actions.scarfColors,
+      state.rowMode,
+      state.rowCount,
+      state.cancelRowCount
+    );
 
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
@@ -63,6 +64,24 @@ export function App() {
     (key: string) => actions.toggleChecked(key, rowKeys),
     [actions, rowKeys]
   );
+
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Seoul"
+  }).format(new Date());
+  const schedule = useMemo(
+    () => regularSchedule(games, state.team, today, allGames),
+    [games, state.team, today, allGames]
+  );
+  const seasonInProgress =
+    state.season === Number(today.slice(0, 4)) &&
+    (schedule.remaining > 0 ||
+      allGames.some(
+        g =>
+          state.series.includes(g.seriesType) &&
+          (g.homeTeam === state.team || g.awayTeam === state.team) &&
+          g.status !== "cancelled" &&
+          (g.homeScore === null || g.awayScore === null)
+      ));
 
   const optionsContent = useMemo(
     () => (
@@ -81,6 +100,9 @@ export function App() {
           onColorChange={actions.setColor}
         />
         <RowModeSelector
+          rows={baseScarfRows}
+          seasonInProgress={seasonInProgress}
+          loadFailed={Boolean(error)}
           mode={state.rowMode}
           count={state.rowCount}
           cancelCount={state.cancelRowCount}
@@ -90,7 +112,7 @@ export function App() {
         />
       </div>
     ),
-    [state, actions, cloud, cloudStore]
+    [state, actions, cloud, cloudStore, baseScarfRows, seasonInProgress, error]
   );
 
   const hasRows = !isLoading && !error && scarfRows.length > 0;
@@ -104,13 +126,6 @@ export function App() {
       ? "진행된 경기가 없습니다."
       : null;
 
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Seoul"
-  }).format(new Date());
-  const schedule = useMemo(
-    () => regularSchedule(games, state.team, today, allGames),
-    [games, state.team, today, allGames]
-  );
   const showSchedule =
     !isLoading &&
     !error &&
