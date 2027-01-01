@@ -1,5 +1,6 @@
 import { venueSuffix, progressKey } from "./utils/venue";
 import { VenueFilter } from "./components/series-filter/VenueFilter";
+import { rowModePreviewPeriod } from "./utils/rowModePreview";
 import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
@@ -101,6 +102,24 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
 
   const checkScope = JSON.stringify([cloud.account?.sub, knittingScope(state)]);
 
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Seoul"
+  }).format(new Date());
+  const schedule = useMemo(
+    () => regularSchedule(games, state.team, today, allGames, state.venue),
+    [games, state.team, today, allGames, state.venue]
+  );
+  const previewPeriod = rowModePreviewPeriod({
+    season: state.season,
+    today,
+    games: allGames,
+    team: state.team,
+    venue: state.venue ?? "all",
+    series: state.series,
+    remainingRegular: schedule.remaining,
+    unpublished
+  });
+
   const optionsContent = useMemo(
     () => (
       <div className={s.optionsTab}>
@@ -119,6 +138,9 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
           onColorChange={actions.setColor}
         />
         <RowModeSelector
+          rows={baseScarfRows}
+          previewPeriod={previewPeriod}
+          loadFailed={Boolean(error)}
           mode={state.rowMode}
           count={state.rowCount}
           cancelCount={state.cancelRowCount}
@@ -128,7 +150,7 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
         />
       </div>
     ),
-    [state, actions, cloud, cloudStore]
+    [state, actions, cloud, cloudStore, baseScarfRows, previewPeriod, error]
   );
 
   const hasRows = !isLoading && !error && scarfRows.length > 0;
@@ -142,13 +164,6 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
       ? "진행된 경기가 없습니다."
       : null;
 
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Seoul"
-  }).format(new Date());
-  const schedule = useMemo(
-    () => regularSchedule(games, state.team, today, allGames, state.venue),
-    [games, state.team, today, allGames, state.venue]
-  );
   const showSchedule =
     !isLoading &&
     !error &&
