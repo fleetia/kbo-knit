@@ -1,6 +1,7 @@
 import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
+import { resolveRowProgress } from "./utils/rowProgress";
 import { Button, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
 import { CheckUndo } from "./components/check-undo/CheckUndo";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
@@ -35,34 +36,39 @@ const TAB_LABELS: Record<TabKey, string> = {
 };
 
 export function App() {
-  const [state, actions, cloud, cloudStore] = useAppState();
-  const activeTab = state.activeTab ?? DEFAULT_TAB;
+  const [rawState, actions, cloud, cloudStore] = useAppState();
+  const activeTab = rawState.activeTab ?? DEFAULT_TAB;
   const { games, isLoading, error, retry, unpublished } = useKboData(
-    state.season
+    rawState.season
   );
 
   const allGames = useCustomGameSync(
     games,
-    state.customGames ?? [],
-    state.season,
+    rawState.customGames ?? [],
+    rawState.season,
     actions.removeCustomGame
   );
 
-  const { scarfRows, rowKeys, wins, draws, losses, cancels } = useScarfData(
-    allGames,
-    state.team,
-    state.series,
-    actions.scarfColors,
-    state.rowMode,
-    state.rowCount,
-    state.cancelRowCount
-  );
+  const { baseScarfRows, scarfRows, rowKeys, wins, draws, losses, cancels } =
+    useScarfData(
+      allGames,
+      rawState.team,
+      rawState.series,
+      actions.scarfColors,
+      rawState.rowMode,
+      rawState.rowCount,
+      rawState.cancelRowCount
+    );
 
+  const state = useMemo(
+    () => resolveRowProgress(rawState, baseScarfRows),
+    [rawState, baseScarfRows]
+  );
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
   const handleToggleCheck = useCallback(
-    (key: string) => actions.toggleChecked(key, rowKeys, true),
-    [actions, rowKeys]
+    (key: string) => actions.toggleChecked(key, rowKeys, true, baseScarfRows),
+    [actions, rowKeys, baseScarfRows]
   );
 
   const checkScope = JSON.stringify([cloud.account?.sub, knittingScope(state)]);
