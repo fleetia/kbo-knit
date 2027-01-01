@@ -31,6 +31,27 @@ describe("cloud validation", () => {
     ).toBe(false);
   });
 
+  it("reads legacy saves and optional game-level attendance in synced envelopes", () => {
+    for (const keys of [
+      undefined,
+      [],
+      ["custom-a", "20260407-KIWOOM-DOOSAN-1"]
+    ]) {
+      expect(
+        isEnvelope({
+          schemaVersion: 2,
+          mutationId: "test",
+          modifiedAt: "2026-04-07T01:00:00.000Z",
+          state: { ...DEFAULT_STATE, attendedGameKeys: keys }
+        })
+      ).toBe(true);
+    }
+    for (const invalid of [null, {}, [8], [""], false])
+      expect(isAppState({ ...DEFAULT_STATE, attendedGameKeys: invalid })).toBe(
+        false
+      );
+  });
+
   it("requires a full account and valid envelope before trusting API data", () => {
     const envelope: StateEnvelope = {
       schemaVersion: 2,

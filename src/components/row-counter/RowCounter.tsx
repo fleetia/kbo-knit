@@ -1,4 +1,10 @@
-import { Radio, RadioGroup, Switch, VisuallyHidden } from "@fleetia/lagrange";
+import {
+  StatusMarker,
+  Radio,
+  RadioGroup,
+  Switch,
+  VisuallyHidden
+} from "@fleetia/lagrange";
 import { useCurrentRow } from "../../hooks/useCurrentRow";
 import type { CheckTiming, ScarfRow } from "../../types/game.types";
 import * as s from "./RowCounter.css";
@@ -6,7 +12,8 @@ import * as s from "./RowCounter.css";
 type Props = {
   rows: ScarfRow[];
   checked: Record<string, boolean>;
-  onToggleCheck: (rowKey: string) => void;
+  attended?: ReadonlySet<string>;
+  onToggleCheck: (rowKey: string, source: HTMLElement) => void;
   checkTiming: CheckTiming;
   onCheckTimingChange: (timing: CheckTiming) => void;
   stockinetteEnabled: boolean;
@@ -18,6 +25,7 @@ type Props = {
 export function RowCounter({
   rows,
   checked,
+  attended,
   onToggleCheck,
   checkTiming,
   onCheckTimingChange,
@@ -31,15 +39,17 @@ export function RowCounter({
   const displayRow = currentRow + 1;
   const currentRowData = rows[currentRow] ?? rows[rows.length - 1];
 
-  const handlePlus = () => {
+  const showAttendance = !isAllDone && attended?.has(currentRowData?.gameKey);
+
+  const handlePlus = (source: HTMLElement) => {
     if (currentRow < rows.length) {
-      onToggleCheck(rows[currentRow].rowKey);
+      onToggleCheck(rows[currentRow].rowKey, source);
     }
   };
 
-  const handleMinus = () => {
+  const handleMinus = (source: HTMLElement) => {
     if (currentRow > 0) {
-      onToggleCheck(rows[currentRow - 1].rowKey);
+      onToggleCheck(rows[currentRow - 1].rowKey, source);
     }
   };
 
@@ -91,7 +101,7 @@ export function RowCounter({
         <div className={s.counterRow}>
           <button
             className={s.counterButton}
-            onClick={handleMinus}
+            onClick={event => handleMinus(event.currentTarget)}
             disabled={currentRow === 0}
             aria-label="이전 단"
           >
@@ -99,10 +109,10 @@ export function RowCounter({
           </button>
           <div
             className={s.counterValue}
-            onClick={handlePlus}
+            onClick={event => handlePlus(event.currentTarget)}
             role="button"
             tabIndex={0}
-            onKeyDown={e => e.key === "Enter" && handlePlus()}
+            onKeyDown={e => e.key === "Enter" && handlePlus(e.currentTarget)}
             aria-label="다음 단"
           >
             <span className={s.counterUnit}>현재</span>
@@ -120,7 +130,7 @@ export function RowCounter({
           <div className={s.counterButtonWrap}>
             <button
               className={s.counterButton}
-              onClick={handlePlus}
+              onClick={event => handlePlus(event.currentTarget)}
               disabled={isAllDone}
               aria-label="다음 단"
             >
@@ -128,6 +138,14 @@ export function RowCounter({
             </button>
           </div>
         </div>
+        {Boolean(attended?.size) && (
+          <div
+            className={showAttendance ? undefined : s.hiddenAttendance}
+            aria-hidden={!showAttendance}
+          >
+            <StatusMarker>직관한 경기예요</StatusMarker>
+          </div>
+        )}
       </div>
 
       <div className={s.stitchSection}>

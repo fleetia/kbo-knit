@@ -1,10 +1,18 @@
-import { useState } from "react";
-import { FieldGroup, Select, TextField } from "@fleetia/lagrange";
+import { useMemo, useState } from "react";
+import { FieldGroup, Radio, RadioGroup, TextField } from "@fleetia/lagrange";
 
-import type { RowMode } from "../../types/game.types";
+import type { RowMode, ScarfRow } from "../../types/game.types";
+import {
+  formatPreviewTotal,
+  previewRowModes,
+  type rowModePreviewPeriod
+} from "../../utils/rowModePreview";
 import * as s from "./RowModeSelector.css";
 
 type Props = {
+  rows: ScarfRow[];
+  previewPeriod: ReturnType<typeof rowModePreviewPeriod>;
+  loadFailed?: boolean;
   mode: RowMode;
   count: number;
   cancelCount: number;
@@ -20,6 +28,13 @@ const MODE_LABELS: Record<RowMode, string> = {
   perDiff: "점수차이당"
 };
 
+const MODE_DESCRIPTIONS: Record<RowMode, string> = {
+  perGame: "경기마다 같은 줄 수로 떠요.",
+  perScore: "우리 팀이 낸 점수만큼 떠요.",
+  perOpScore: "이기면 득점, 지면 실점, 비기면 동점 점수만큼 떠요.",
+  perDiff: "두 팀의 점수 차이만큼 떠요."
+};
+
 function clampCount(v: string): number {
   const n = parseInt(v, 10);
   if (isNaN(n) || n < 1) return 1;
@@ -33,6 +48,9 @@ function clampCancelCount(v: string): number {
 }
 
 export function RowModeSelector({
+  rows,
+  previewPeriod,
+  loadFailed = false,
   mode,
   count,
   cancelCount,
@@ -43,20 +61,18 @@ export function RowModeSelector({
   const [draft, setDraft] = useState<string | null>(null);
   const [cancelDraft, setCancelDraft] = useState<string | null>(null);
 
+  const previewCount = draft === null ? count : clampCount(draft);
+  const previewCancelCount =
+    cancelDraft === null ? cancelCount : clampCancelCount(cancelDraft);
+  const previews = useMemo(
+    () => previewRowModes(rows, previewCount, previewCancelCount),
+    [rows, previewCount, previewCancelCount]
+  );
+
   return (
     <FieldGroup legend="줄 수 설정" className={s.group}>
       <div className={s.row}>
-        <Select
-          aria-label="줄 수 계산 방식"
-          value={mode}
-          onChange={event => onModeChange(event.currentTarget.value as RowMode)}
-        >
-          {Object.entries(MODE_LABELS).map(([key, label]) => (
-            <option key={key} value={key}>
-              {label}
-            </option>
-          ))}
-        </Select>
+        <span>경기 기준</span>
         <TextField
           type="number"
           aria-label="경기 기준 줄 수"
@@ -66,7 +82,7 @@ export function RowModeSelector({
           onChange={event => setDraft(event.currentTarget.value)}
           onBlur={() => {
             const clamped = clampCount(draft ?? String(count));
-            onCountChange(clamped);
+            if (clamped !== count) onCountChange(clamped);
             setDraft(null);
           }}
           className={s.countInput}
@@ -86,13 +102,31 @@ export function RowModeSelector({
             const clamped = clampCancelCount(
               cancelDraft ?? String(cancelCount)
             );
-            onCancelCountChange(clamped);
+            if (clamped !== cancelCount) onCancelCountChange(clamped);
             setCancelDraft(null);
           }}
           className={s.countInput}
         />
         <span>줄 (0=숨김)</span>
       </div>
+      <RadioGroup
+        label="줄 수 계산 방식"
+        value={mode}
+        onValueChange={value => onModeChange(value as RowMode)}
+        className={s.modes}
+        description="점수에 줄 수를 곱해요. 0점이나 무승부로 계산값이 0이어도 최소 1단을 떠요."
+      >
+        {previews.map(({ mode: key, total }) => (
+          <Radio key={key} value={key} description={MODE_DESCRIPTIONS[key]}>
+            <span className={s.choiceTitle}>
+              {MODE_LABELS[key]}
+              <span className={s.total}>
+                {formatPreviewTotal(total, previewPeriod, loadFailed)}
+              </span>
+            </span>
+          </Radio>
+        ))}
+      </RadioGroup>
     </FieldGroup>
   );
 }

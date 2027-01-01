@@ -1,10 +1,25 @@
+import { venueSuffix, progressKey } from "./utils/venue";
+import { VenueFilter } from "./components/series-filter/VenueFilter";
 import { horizontalRemainder } from "./utils/horizontalRemainder";
+import { rowModePreviewPeriod } from "./utils/rowModePreview";
 import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
-import { Button, Tabs, TabList, Tab, TabPanel } from "@fleetia/lagrange";
+import { countResults } from "./utils/gameUtils";
+import { PaletteEntry } from "./components/palette-link/PaletteEntry";
+import { resolveRowProgress } from "./utils/rowProgress";
+import {
+  Button,
+  SectionHeader,
+  Text,
+  Tabs,
+  TabList,
+  Tab,
+  TabPanel
+} from "@fleetia/lagrange";
+import { CheckUndo } from "./components/check-undo/CheckUndo";
 import { CloudAccount } from "./components/cloud-account/CloudAccount";
-import { useAppState } from "./hooks/useAppState";
+import { knittingScope, useAppState } from "./hooks/useAppState";
 import { useKboData } from "./hooks/useKboData";
 import { useCustomGameSync } from "./hooks/useCustomGameSync";
 import { useScarfData } from "./hooks/useScarfData";
@@ -35,20 +50,26 @@ const TAB_LABELS: Record<TabKey, string> = {
 };
 
 export function App() {
-  const [state, actions, cloud, cloudStore] = useAppState();
-  const activeTab = state.activeTab ?? DEFAULT_TAB;
+  return <PaletteEntry>{model => <KnittingApp model={model} />}</PaletteEntry>;
+}
+
+function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
+  const [rawState, actions, cloud, cloudStore] = model;
+  const activeTab = rawState.activeTab ?? DEFAULT_TAB;
   const { games, isLoading, error, retry, unpublished } = useKboData(
-    state.season
+    rawState.season
   );
 
-  const allGames = useCustomGameSync(
-    games,
-    state.customGames ?? [],
-    state.season,
-    actions.removeCustomGame
-  );
+  const { allGames, displayState, matches, messages, dismiss } =
+    useCustomGameSync(
+      games,
+      rawState,
+      actions.reconcileOfficialGames,
+      cloud.account?.sub
+    );
 
   const {
+    baseScarfRows,
     scarfRows,
     regularPlayedRows,
     rowKeys,
@@ -58,20 +79,55 @@ export function App() {
     cancels
   } = useScarfData(
     allGames,
-    state.team,
-    state.series,
+    rawState.team,
+    rawState.series,
     actions.scarfColors,
-    state.rowMode,
-    state.rowCount,
-    state.cancelRowCount
+    rawState.rowMode,
+    rawState.rowCount,
+    rawState.cancelRowCount,
+    rawState.venue
   );
 
+  const state = useMemo(
+    () => resolveRowProgress(displayState, baseScarfRows),
+    [displayState, baseScarfRows]
+  );
+  const attended = useMemo(
+    () => new Set(state.attendedGameKeys),
+    [state.attendedGameKeys]
+  );
+  // Base rows have one game each, in the selected team's perspective, before row expansion.
+  const attendance = useMemo(
+    () => countResults(baseScarfRows.filter(row => attended.has(row.gameKey))),
+    [baseScarfRows, attended]
+  );
   const showCancelLegend = state.cancelRowCount > 0 && cancels > 0;
 
   const handleToggleCheck = useCallback(
-    (key: string) => actions.toggleChecked(key, rowKeys),
-    [actions, rowKeys]
+    (key: string) =>
+      actions.toggleChecked(key, rowKeys, true, baseScarfRows, matches),
+    [actions, rowKeys, baseScarfRows, matches]
   );
+
+  const checkScope = JSON.stringify([cloud.account?.sub, knittingScope(state)]);
+
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Seoul"
+  }).format(new Date());
+  const schedule = useMemo(
+    () => regularSchedule(games, state.team, today, allGames, state.venue),
+    [games, state.team, today, allGames, state.venue]
+  );
+  const previewPeriod = rowModePreviewPeriod({
+    season: state.season,
+    today,
+    games: allGames,
+    team: state.team,
+    venue: state.venue ?? "all",
+    series: state.series,
+    remainingRegular: schedule.remaining,
+    unpublished
+  });
 
   const optionsContent = useMemo(
     () => (
@@ -80,6 +136,7 @@ export function App() {
         <div className={s.settings}>
           <SeasonSelector value={state.season} onChange={actions.setSeason} />
           <TeamSelector value={state.team} onChange={actions.setTeam} />
+          <VenueFilter value={state.venue} onChange={actions.setVenue} />
           <SeriesFilter active={state.series} onToggle={actions.toggleSeries} />
         </div>
         <ColorPicker
@@ -90,6 +147,9 @@ export function App() {
           onColorChange={actions.setColor}
         />
         <RowModeSelector
+          rows={baseScarfRows}
+          previewPeriod={previewPeriod}
+          loadFailed={Boolean(error)}
           mode={state.rowMode}
           count={state.rowCount}
           cancelCount={state.cancelRowCount}
@@ -99,7 +159,7 @@ export function App() {
         />
       </div>
     ),
-    [state, actions, cloud, cloudStore]
+    [state, actions, cloud, cloudStore, baseScarfRows, previewPeriod, error]
   );
 
   const hasRows = !isLoading && !error && scarfRows.length > 0;
@@ -113,19 +173,12 @@ export function App() {
       ? "진행된 경기가 없습니다."
       : null;
 
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Seoul"
-  }).format(new Date());
-  const schedule = useMemo(
-    () => regularSchedule(games, state.team, today, allGames),
-    [games, state.team, today, allGames]
-  );
   const showSchedule =
     !isLoading &&
     !error &&
     state.series.includes("REGULAR_SEASON") &&
     games.some(g => g.seriesType === "REGULAR_SEASON") &&
-    schedule.remaining > 0;
+    (schedule.remaining > 0 || Boolean(schedule.excludedUnassigned));
   const forward = {
     schedule,
     team: state.team,
@@ -155,13 +208,25 @@ export function App() {
         </div>
       )}
 
+      {messages.length > 0 && (
+        <div>
+          <div role="status">
+            {messages.map((message, index) => (
+              <Text as="p" key={index}>
+                {message}
+              </Text>
+            ))}
+          </div>
+          <Button variant="quiet" size="compact" onClick={dismiss}>
+            안내 닫기
+          </Button>
+        </div>
+      )}
+
       {hasRows && (
         <>
           <ScarfHorizontal
-            team={state.team}
-            season={state.season}
-            record={{ wins, draws, losses, cancels }}
-            rows={scarfRows}
+            venue={state.venue}
             checked={state.checked}
             remainder={horizontalRemainder(
               showSchedule && state.season >= Number(today.slice(0, 4))
@@ -172,6 +237,12 @@ export function App() {
               state.rowMode,
               state.rowCount
             )}
+            palette={state}
+            team={state.team}
+            season={state.season}
+            record={{ wins, draws, losses, cancels }}
+            attendance={attendance}
+            rows={scarfRows}
             colors={actions.scarfColors}
             awaySame={state.awaySame}
             series={state.series}
@@ -203,30 +274,43 @@ export function App() {
             ))}
           </TabList>
           <TabPanel value="pattern" className={s.tabPanel}>
+            {state.venue && state.venue !== "all" && (
+              <SectionHeader
+                title={TAB_LABELS.pattern + venueSuffix(state.venue)}
+                headingVariant="subsection"
+                rule="none"
+              />
+            )}
             {activeTab === "pattern" &&
               (hasRows ? (
-                <ScarfPreview
-                  futurePattern={
-                    showSchedule ? (
-                      <RemainingSchedule {...forward} />
-                    ) : undefined
-                  }
-                  key={JSON.stringify([
-                    state.season,
-                    state.team,
-                    [...state.series].sort()
-                  ])}
-                  rows={scarfRows}
-                  colors={actions.scarfColors}
-                  awaySame={state.awaySame}
-                  wins={wins}
-                  draws={draws}
-                  losses={losses}
-                  cancels={cancels}
-                  showCancelLegend={showCancelLegend}
-                  checked={state.checked}
-                  onToggleCheck={handleToggleCheck}
-                />
+                <CheckUndo key={checkScope} toggle={handleToggleCheck}>
+                  {toggle => (
+                    <ScarfPreview
+                      futurePattern={
+                        showSchedule ? (
+                          <RemainingSchedule {...forward} />
+                        ) : undefined
+                      }
+                      key={JSON.stringify([
+                        state.season,
+                        state.team,
+                        state.venue,
+                        [...state.series].sort()
+                      ])}
+                      attended={attended}
+                      rows={scarfRows}
+                      colors={actions.scarfColors}
+                      awaySame={state.awaySame}
+                      wins={wins}
+                      draws={draws}
+                      losses={losses}
+                      cancels={cancels}
+                      showCancelLegend={showCancelLegend}
+                      checked={state.checked}
+                      onToggleCheck={toggle}
+                    />
+                  )}
+                </CheckUndo>
               ) : (
                 !showSchedule &&
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
@@ -236,40 +320,63 @@ export function App() {
             )}
           </TabPanel>
           <TabPanel value="guide" className={s.tabPanel}>
+            {state.venue && state.venue !== "all" && (
+              <SectionHeader
+                title={TAB_LABELS.guide + venueSuffix(state.venue)}
+                headingVariant="subsection"
+                rule="none"
+              />
+            )}
             {activeTab === "guide" &&
               (hasRows ? (
-                <KnittingGuide
-                  printSettings={state}
-                  rows={scarfRows}
-                  checked={state.checked}
-                  onToggleCheck={handleToggleCheck}
-                />
+                <CheckUndo key={checkScope} toggle={handleToggleCheck}>
+                  {toggle => (
+                    <KnittingGuide
+                      printSettings={state}
+                      attended={attended}
+                      onToggleAttendance={gameKey =>
+                        actions.toggleAttendance(gameKey, matches)
+                      }
+                      rows={scarfRows}
+                      checked={state.checked}
+                      onToggleCheck={toggle}
+                    />
+                  )}
+                </CheckUndo>
               ) : (
                 !showSchedule &&
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}
             {activeTab === "guide" && showSchedule && (
-              <RemainingSchedule
-                key={`${state.season}-${state.team}`}
-                {...forward}
-                guide
-              />
+              <RemainingSchedule key={progressKey(state)} {...forward} guide />
             )}
           </TabPanel>
           <TabPanel value="counter" className={s.tabPanel}>
+            {state.venue && state.venue !== "all" && (
+              <SectionHeader
+                title={TAB_LABELS.counter + venueSuffix(state.venue)}
+                headingVariant="subsection"
+                rule="none"
+              />
+            )}
             {activeTab === "counter" &&
               (hasRows ? (
-                <RowCounter
-                  rows={scarfRows}
-                  checked={state.checked}
-                  onToggleCheck={handleToggleCheck}
-                  checkTiming={state.checkTiming ?? "start"}
-                  onCheckTimingChange={actions.setCheckTiming}
-                  stockinetteEnabled={state.stockinetteEnabled ?? false}
-                  onStockinetteEnabledChange={actions.setStockinetteEnabled}
-                  stockinetteOddKnit={state.stockinetteOddKnit ?? true}
-                  onStockinetteOddKnitChange={actions.setStockinetteOddKnit}
-                />
+                <CheckUndo key={checkScope} toggle={handleToggleCheck}>
+                  {toggle => (
+                    <RowCounter
+                      attended={attended}
+                      rows={scarfRows}
+                      checked={state.checked}
+                      onToggleCheck={toggle}
+                      checkTiming={state.checkTiming ?? "start"}
+                      onCheckTimingChange={actions.setCheckTiming}
+                      stockinetteEnabled={state.stockinetteEnabled ?? false}
+                      onStockinetteEnabledChange={actions.setStockinetteEnabled}
+                      stockinetteOddKnit={state.stockinetteOddKnit ?? true}
+                      onStockinetteOddKnitChange={actions.setStockinetteOddKnit}
+                    />
+                  )}
+                </CheckUndo>
               ) : (
                 emptyMessage && <p className={s.empty}>{emptyMessage}</p>
               ))}

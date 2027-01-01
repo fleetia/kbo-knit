@@ -1,4 +1,5 @@
 import { style } from "@vanilla-extract/css";
+import { themeVars } from "@fleetia/lagrange/theme";
 import { vars } from "../../styles/theme.css";
 
 export const container = style({});
@@ -48,7 +49,26 @@ export const list = style({
   }
 });
 
+// The season is already selected above the guide. Keep the full date in
+// the semantic time element and use the shorter visible date on narrow screens.
+export const wideOnly = style({
+  "@media": { "(max-width: 479px)": { display: "none" } }
+});
+
+export const gameRow = style({
+  display: "flex",
+  alignItems: "center",
+  gap: themeVars.semantic.space.xs
+});
+
+export const attendance = style({
+  flexShrink: 0,
+  whiteSpace: "nowrap"
+});
+
 export const row = style({
+  flex: 1,
+  minWidth: 0,
   display: "flex",
   alignItems: "center",
   gap: "0.4rem",

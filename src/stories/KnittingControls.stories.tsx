@@ -13,6 +13,8 @@ function KnittingControls(): ReactElement {
   return (
     <div style={{ maxWidth: 420 }}>
       <RowModeSelector
+        rows={[]}
+        previewPeriod="beforeOpening"
         mode={mode}
         count={count}
         cancelCount={cancelCount}
@@ -39,10 +41,7 @@ type Story = StoryObj<typeof meta>;
 
 export const RowSettings: Story = {
   play: async ({ canvas, userEvent }): Promise<void> => {
-    await userEvent.selectOptions(
-      canvas.getByRole("combobox", { name: "줄 수 계산 방식" }),
-      "perScore"
-    );
+    await userEvent.click(canvas.getByRole("radio", { name: /^득점당/ }));
     const countInput = canvas.getByRole("spinbutton", {
       name: "경기 기준 줄 수"
     });

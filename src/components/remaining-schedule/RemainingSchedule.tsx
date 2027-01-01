@@ -29,12 +29,19 @@ export function RemainingSchedule({
   fixedRows: number | null;
   guide?: boolean;
 }) {
-  const { remaining, upcoming, awaitingResults, unassigned, opening } =
+  const { remaining, upcoming, awaitingResults, unassigned, opening, venue } =
     schedule;
   const [limit, setLimit] = useState(PAGE_SIZE);
-  if (!remaining) return null;
+  if (!remaining && !schedule.excludedUnassigned) return null;
   const openingLabel = opening
-    ? TEAM_NAMES[team] + " · " + dateLabel(opening) + " 개막 · "
+    ? TEAM_NAMES[team] +
+      " · " +
+      (venue === "home"
+        ? "첫 홈 경기 " + dateLabel(opening)
+        : venue === "away"
+          ? "첫 원정 경기 " + dateLabel(opening)
+          : dateLabel(opening) + " 개막") +
+      " · "
     : "";
   const countLabel =
     "남은 경기 " +
@@ -48,6 +55,12 @@ export function RemainingSchedule({
       <h3 className={s.label}>
         {guide ? "다가오는 경기" : (openingLabel || "여기부터 ") + countLabel}
       </h3>
+      {schedule.excludedUnassigned && (
+        <p>
+          홈·원정이 정해지지 않은 {schedule.excludedUnassigned}경기는 예상
+          단수에서 뺐어요.
+        </p>
+      )}
       {guide && (
         <p>
           {openingLabel}

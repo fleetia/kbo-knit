@@ -62,7 +62,17 @@ export type TabKey = "pattern" | "guide" | "counter" | "options";
 
 export type CheckTiming = "start" | "end";
 
+export type RowLayout = {
+  rowMode: RowMode;
+  rowCount: number;
+  cancelRowCount: number;
+};
+export type PendingRows = { keys: string[]; layouts: RowLayout[] };
+
+export type Venue = "all" | "home" | "away";
+
 export type AppState = {
+  venue?: Venue;
   activeTab?: TabKey;
   checkTiming?: CheckTiming;
   stockinetteEnabled?: boolean;
@@ -82,9 +92,12 @@ export type AppState = {
     awayCancel: string;
   };
   checked: Record<string, boolean>;
+  pendingRows?: Record<string, PendingRows[]>;
   checkedMap?: Record<string, Record<string, boolean>>;
   rowMode: RowMode;
   rowCount: number;
   cancelRowCount: number;
+  claimedOfficialGames?: string[];
   customGames: Game[];
+  attendedGameKeys?: string[];
 };

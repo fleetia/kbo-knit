@@ -1,39 +1,58 @@
 import { useMemo, useState } from "react";
-import { Button, Section, SectionHeader } from "@fleetia/lagrange";
+import { Button, Section, SectionHeader, Text } from "@fleetia/lagrange";
 
+import type { PaletteSettings } from "../../cloud/validation";
+import { PaletteCopyButton } from "../palette-link/PaletteCopyButton";
+import * as paletteStyles from "../palette-link/PaletteLink.css";
 import { saveScarf, type ScarfDetails } from "./scarfImage";
 import type { ScarfColors } from "../../types/game.types";
 import { buildLegend } from "../../utils/legendUtils";
 import { Legend } from "../legend/Legend";
 import * as s from "./ScarfHorizontal.css";
 
+import { venueSuffix } from "../../utils/venue";
+
 import { useCurrentRow } from "../../hooks/useCurrentRow";
 import { useProgress } from "../../hooks/useProgress";
 import type { HorizontalRemainder } from "../../utils/horizontalRemainder";
+const NO_CHECKS: Record<string, boolean> = {};
 
 type Props = ScarfDetails & {
-  colors: ScarfColors;
-  checked: Record<string, boolean>;
+  palette?: PaletteSettings;
+  previewOnly?: boolean;
+  checked?: Record<string, boolean>;
   remainder: HorizontalRemainder;
+  colors: ScarfColors;
   awaySame: boolean;
   showCancelLegend?: boolean;
+  attendance?: ScarfDetails["record"];
 };
 
 export function ScarfHorizontal({
-  rows,
-  checked,
+  palette,
+  previewOnly,
+  venue,
+  checked = NO_CHECKS,
   remainder,
+  rows,
   colors,
   awaySame,
   series,
   showCancelLegend,
   team,
   season,
-  record
+  record,
+  attendance
 }: Props) {
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const legend = buildLegend(colors, awaySame, showCancelLegend);
+  const attendedCount = attendance
+    ? attendance.wins +
+      attendance.draws +
+      attendance.losses +
+      attendance.cancels
+    : 0;
   const { currentRow } = useCurrentRow(rows, checked);
   const { doneCount, percentage } = useProgress(rows, checked);
   const totalSlots = rows.length + remainder.rows;
@@ -53,7 +72,10 @@ export function ScarfHorizontal({
     setSaving(true);
     setFailed(false);
     try {
-      await saveScarf({ rows, season, team, series, record }, legend);
+      await saveScarf(
+        { rows, season, team, venue, series, record, attendedCount },
+        legend
+      );
     } catch {
       setFailed(true);
     } finally {
@@ -64,21 +86,34 @@ export function ScarfHorizontal({
   return (
     <Section aria-label="가로 미리보기" className={s.container}>
       <SectionHeader
-        title="가로 미리보기"
+        title={"가로 미리보기" + venueSuffix(venue)}
         headingVariant="subsection"
         rule="none"
         aside={
-          <Button
-            type="button"
-            variant="secondary"
-            size="compact"
-            disabled={saving}
-            onClick={handleSave}
-          >
-            이미지로 저장
-          </Button>
+          !previewOnly && (
+            <div className={paletteStyles.actions}>
+              <Button
+                type="button"
+                variant="secondary"
+                size="compact"
+                disabled={saving}
+                onClick={handleSave}
+              >
+                이미지로 저장
+              </Button>
+              {palette && <PaletteCopyButton palette={palette} />}
+            </div>
+          )
         }
       />
+      {attendance && attendedCount > 0 && (
+        <Text as="p" variant="caption">
+          직관 {attendedCount}경기 · {attendance.wins}승{" "}
+          {attendance.draws > 0 && `${attendance.draws}무 `}
+          {attendance.losses}패
+          {attendance.cancels > 0 && ` · 취소 ${attendance.cancels}`}
+        </Text>
+      )}
       {failed && (
         <p role="alert">이미지를 저장하지 못했어요. 다시 시도해 주세요.</p>
       )}
@@ -97,7 +132,7 @@ export function ScarfHorizontal({
           />
         )}
       </div>
-      {doneCount > 0 && (
+      {!previewOnly && doneCount > 0 && (
         <>
           <div className={s.track} aria-hidden="true">
             <div
@@ -109,7 +144,8 @@ export function ScarfHorizontal({
             {currentRow > 0
               ? `${currentRow.toLocaleString("ko-KR")}단까지 떴어요`
               : "첫 단은 아직 뜨지 않았어요"}{" "}
-            · {percentage}%
+            · {remainder.rows > 0 ? "지금까지 나온 단의 " : ""}
+            {percentage}%
           </p>
         </>
       )}
