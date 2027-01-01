@@ -109,9 +109,7 @@ it("가이드에 다시 들어올 때만 목록을 미완료 단으로 스크롤
   const guide = (checked: Record<string, boolean>) => (
     <KnittingGuide rows={rows} checked={checked} onToggleCheck={vi.fn()} />
   );
-  const list = () =>
-    screen.getByRole("checkbox", { current: "step" }).closest("label")!
-      .parentElement!;
+  const list = () => screen.getByRole("group", { name: "경기별 뜨개 단" });
   const { rerender, unmount } = render(guide({ a: true }));
   expect(list().scrollTop).toBe(1865);
   list().scrollTop = 15;

@@ -125,3 +125,17 @@ it("respects cancellation and only falls back on an actual sharing failure", asy
   await saveScarf(details, legend);
   expect(download).toHaveBeenCalledOnce();
 });
+
+it("adds a game attendance count beside the record only when nonzero", async () => {
+  const { ctx } = mockBrowser(false);
+  await saveScarf({ ...details, attendedCount: 0 }, legend);
+  expect(
+    ctx.fillText.mock.calls.some(([label]) => label.includes("직관"))
+  ).toBe(false);
+  await saveScarf({ ...details, attendedCount: 1 }, legend);
+  expect(ctx.fillText).toHaveBeenCalledWith(
+    "2경기  ·  1승 0무 1패  ·  직관 1경기  ·  4단",
+    60,
+    145
+  );
+});

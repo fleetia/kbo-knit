@@ -85,6 +85,11 @@ export function isAppState(value: unknown): value is AppState {
         typeof colors[key] === "string" && /^#[\da-f]{6}$/i.test(colors[key])
     ) &&
     isChecks(value.checked) &&
+    (value.attendedGameKeys === undefined ||
+      (Array.isArray(value.attendedGameKeys) &&
+        value.attendedGameKeys.every(
+          key => typeof key === "string" && key.length > 0
+        ))) &&
     (value.pendingRows === undefined ||
       (isRecord(value.pendingRows) &&
         Object.values(value.pendingRows).every(

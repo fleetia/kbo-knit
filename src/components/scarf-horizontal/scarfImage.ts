@@ -9,6 +9,7 @@ export type ScarfDetails = {
   series: SeriesType[];
   rows: ScarfRow[];
   record: ReturnType<typeof countResults>;
+  attendedCount?: number;
 };
 
 const seriesNames: Record<SeriesType, string> = {
@@ -18,7 +19,7 @@ const seriesNames: Record<SeriesType, string> = {
 };
 
 function drawScarf(
-  { season, team, series, rows, record }: ScarfDetails,
+  { season, team, series, rows, record, attendedCount = 0 }: ScarfDetails,
   legend: LegendItem[]
 ) {
   const canvas = document.createElement("canvas");
@@ -46,7 +47,7 @@ function drawScarf(
   const { wins, draws, losses, cancels } = record;
   const cancelled = cancels ? `  ·  취소 ${cancels}` : "";
   ctx.fillText(
-    `${wins + draws + losses}경기  ·  ${wins}승 ${draws}무 ${losses}패${cancelled}  ·  ${rows.length}단`,
+    `${wins + draws + losses}경기  ·  ${wins}승 ${draws}무 ${losses}패${cancelled}${attendedCount > 0 ? `  ·  직관 ${attendedCount}경기` : ""}  ·  ${rows.length}단`,
     60,
     145
   );

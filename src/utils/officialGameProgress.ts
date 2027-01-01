@@ -159,13 +159,22 @@ export function applyOfficialGameMatches(
       else delete pendingRows[scope];
     }
   }
-  const removed = new Set(applied.map(p => p.custom.gameKey));
+  const replacement = new Map(
+    applied.map(p => [p.custom.gameKey, p.official.gameKey])
+  );
   return {
     ...state,
     checked,
     checkedMap,
     pendingRows,
-    customGames: state.customGames.filter(g => !removed.has(g.gameKey)),
+    ...(state.attendedGameKeys?.some(key => replacement.has(key)) && {
+      attendedGameKeys: [
+        ...new Set(
+          state.attendedGameKeys.map(key => replacement.get(key) ?? key)
+        )
+      ]
+    }),
+    customGames: state.customGames.filter(g => !replacement.has(g.gameKey)),
     claimedOfficialGames: [
       ...(state.claimedOfficialGames ?? []),
       ...applied.map(p => p.official.gameKey)
