@@ -16,6 +16,7 @@ import {
 
 type ScarfData = {
   scarfRows: ScarfRow[];
+  regularPlayedRows: number;
   rowKeys: string[];
   wins: number;
   draws: number;
@@ -47,6 +48,20 @@ export function useScarfData(
     [baseScarfRows, rowMode, rowCount, cancelRowCount]
   );
 
+  const regularPlayedRows = useMemo(() => {
+    const regularKeys = new Set(
+      filteredGames
+        .filter(
+          g => g.seriesType === "REGULAR_SEASON" && g.status !== "cancelled"
+        )
+        .map(g => g.gameKey)
+    );
+    return scarfRows.reduce(
+      (count, row) => count + Number(regularKeys.has(row.gameKey)),
+      0
+    );
+  }, [filteredGames, scarfRows]);
+
   const { wins, draws, losses, cancels } = useMemo(
     () => countResults(baseScarfRows),
     [baseScarfRows]
@@ -54,5 +69,13 @@ export function useScarfData(
 
   const rowKeys = useMemo(() => scarfRows.map(r => r.rowKey), [scarfRows]);
 
-  return { scarfRows, rowKeys, wins, draws, losses, cancels };
+  return {
+    scarfRows,
+    regularPlayedRows,
+    rowKeys,
+    wins,
+    draws,
+    losses,
+    cancels
+  };
 }

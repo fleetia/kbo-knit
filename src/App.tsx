@@ -1,3 +1,4 @@
+import { horizontalRemainder } from "./utils/horizontalRemainder";
 import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
 import { useCallback, useMemo } from "react";
@@ -47,7 +48,15 @@ export function App() {
     actions.removeCustomGame
   );
 
-  const { scarfRows, rowKeys, wins, draws, losses, cancels } = useScarfData(
+  const {
+    scarfRows,
+    regularPlayedRows,
+    rowKeys,
+    wins,
+    draws,
+    losses,
+    cancels
+  } = useScarfData(
     allGames,
     state.team,
     state.series,
@@ -153,6 +162,16 @@ export function App() {
             season={state.season}
             record={{ wins, draws, losses, cancels }}
             rows={scarfRows}
+            checked={state.checked}
+            remainder={horizontalRemainder(
+              showSchedule && state.season >= Number(today.slice(0, 4))
+                ? schedule.remaining
+                : 0,
+              schedule.played,
+              regularPlayedRows,
+              state.rowMode,
+              state.rowCount
+            )}
             colors={actions.scarfColors}
             awaySame={state.awaySame}
             series={state.series}
