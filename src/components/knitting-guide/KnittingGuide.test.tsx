@@ -39,7 +39,7 @@ it("같은 경기의 여러 단 중 첫 미완료 단으로만 이동하고 진�
   expect(document.activeElement).toBe(checkbox);
   expect(onToggleCheck).not.toHaveBeenCalled();
   fireEvent.click(checkbox);
-  expect(onToggleCheck).toHaveBeenCalledWith("b");
+  expect(onToggleCheck).toHaveBeenCalledWith("b", checkbox);
   rerender(
     <KnittingGuide
       rows={rows}
@@ -48,11 +48,13 @@ it("같은 경기의 여러 단 중 첫 미완료 단으로만 이동하고 진�
     />
   );
   expect(screen.queryByRole("button")).toBeNull();
-  expect(screen.getByRole("status").textContent).toContain("완성");
+  expect(screen.getByText("모든 단을 완성했어요!").getAttribute("role")).toBe(
+    "status"
+  );
   rerender(
     <KnittingGuide rows={[]} checked={{}} onToggleCheck={onToggleCheck} />
   );
-  expect(screen.queryByRole("status")).toBeNull();
+  expect(screen.queryByText("모든 단을 완성했어요!")).toBeNull();
   expect(screen.queryByRole("button")).toBeNull();
 });
 
@@ -96,7 +98,7 @@ it("패턴 단마다 경기 설명과 완료 상태를 표시하고 취소를 �
     })
   ).toBeTruthy();
   fireEvent.click(second);
-  expect(onToggleCheck).toHaveBeenCalledExactlyOnceWith("b");
+  expect(onToggleCheck).toHaveBeenCalledExactlyOnceWith("b", second);
 });
 
 it("가이드에 다시 들어올 때만 목록을 미완료 단으로 스크롤한다", () => {

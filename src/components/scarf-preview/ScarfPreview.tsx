@@ -18,7 +18,7 @@ type Props = {
   cancels: number;
   showCancelLegend?: boolean;
   checked: Record<string, boolean>;
-  onToggleCheck: (gameKey: string) => void;
+  onToggleCheck: (gameKey: string, source: HTMLElement) => void;
 };
 
 export function ScarfPreview({
@@ -51,18 +51,18 @@ export function ScarfPreview({
   };
 
   const handleRowClick = useCallback(
-    (gameKey: string, pointer: boolean) => {
+    (gameKey: string, pointer: boolean, source: HTMLElement) => {
       const isMobile = window.matchMedia("(hover: none)").matches;
       if (pointer && isMobile) {
         if (expandedKey === gameKey) {
-          onToggleCheck(gameKey);
+          onToggleCheck(gameKey, source);
           setExpandedKey(null);
         } else {
           setExpandedKey(gameKey);
         }
       } else {
         setExpandedKey(null);
-        onToggleCheck(gameKey);
+        onToggleCheck(gameKey, source);
       }
     },
     [expandedKey, onToggleCheck]
@@ -100,7 +100,9 @@ export function ScarfPreview({
               data-recap-start={marked?.from === i + 1 || undefined}
               data-recap-end={marked?.to === i + 1 || undefined}
               className={`${s.row} ${isDone ? s.done : ""} ${isExpanded ? s.expanded : ""}`}
-              onClick={event => handleRowClick(r.rowKey, event.detail > 0)}
+              onClick={event =>
+                handleRowClick(r.rowKey, event.detail > 0, event.currentTarget)
+              }
             >
               <span className={s.bar} style={{ background: r.color }}>
                 <span className={s.tooltip}>
