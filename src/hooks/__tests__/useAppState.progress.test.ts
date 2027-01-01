@@ -144,3 +144,53 @@ it("refuses undo over newer synchronized progress for an affected game", () => {
   h.count(4);
   expect(h.checks()).toEqual(["A-0"]);
 });
+
+it("will not restore an unchecked custom row after the official game replaces it", () => {
+  const h = setup(0, { "A-0": true });
+  h.edit(s => ({
+    ...s,
+    customGames: [
+      {
+        gameKey: "A",
+        date: "2026-04-05",
+        homeTeam: "HANWHA",
+        awayTeam: "LG",
+        seriesType: "REGULAR_SEASON",
+        homeScore: 3,
+        awayScore: 2
+      }
+    ]
+  }));
+  const change = h.toggle("A-0");
+  h.edit(s => ({ ...s, customGames: [] }));
+  expect(change?.restore()).toBe(false);
+  expect(h.snapshot().state.checked).toEqual({});
+});
+
+it("unchecks and restores a migrated official row before cloud sync", () => {
+  const h = setup(0, { "custom-A": true });
+  const custom = {
+    gameKey: "custom-A",
+    date: "2026-04-05",
+    homeTeam: "HANWHA",
+    awayTeam: "LG",
+    seriesType: "REGULAR_SEASON",
+    homeScore: 3,
+    awayScore: 2
+  } as const;
+  const official = { ...custom, gameKey: "A" };
+  h.edit(s => ({ ...s, team: "HANWHA", rowCount: 1, customGames: [custom] }));
+  const hook = renderHook(useAppState);
+  const change = hook.result.current[1].toggleChecked(
+    "A",
+    ["A", "B"],
+    true,
+    rows,
+    [{ custom, official }]
+  );
+  expect(h.checks()).toEqual([]);
+  expect(change?.checked).toBe(false);
+  expect(change?.restore()).toBe(true);
+  expect(h.checks()).toEqual(["A"]);
+  expect(h.snapshot().state.customGames).toEqual([]);
+});

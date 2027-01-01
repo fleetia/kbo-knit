@@ -15,10 +15,17 @@ import {
   editVisibleRows,
   resolveRowProgress
 } from "../utils/rowProgress";
-import { TEAM_COLORS } from "../constants/teams";
+import { TEAM_COLORS, TEAM_NAMES } from "../constants/teams";
 import { DEFAULT_STATE } from "../constants/defaults";
 import { useCloudState } from "./useCloudState";
 import type { CloudSnapshot, CloudStore } from "../cloud/types";
+
+import {
+  applyOfficialGameMatches,
+  getScarfColors,
+  scoreCorrection,
+  type OfficialGameMatch
+} from "../utils/officialGameProgress";
 
 export type CheckChange = {
   count: number;
@@ -36,7 +43,8 @@ type AppActions = {
     gameKey: string,
     allRowKeys?: string[],
     trackUndo?: boolean,
-    rows?: ScarfRow[]
+    rows?: ScarfRow[],
+    matches?: OfficialGameMatch[]
   ) => CheckChange | undefined;
   setRowMode: (mode: RowMode) => void;
   setRowCount: (count: number) => void;
@@ -47,6 +55,7 @@ type AppActions = {
   setStockinetteOddKnit: (oddKnit: boolean) => void;
   addCustomGame: (game: Game) => void;
   removeCustomGame: (gameKey: string) => void;
+  reconcileOfficialGames: (matches: OfficialGameMatch[]) => string[];
   scarfColors: ScarfColors;
 };
 
@@ -167,15 +176,17 @@ export function useAppState(): [
       gameKey: string,
       allRowKeys?: string[],
       trackUndo = false,
-      rows: ScarfRow[] = []
+      rows: ScarfRow[] = [],
+      matches: OfficialGameMatch[] = []
     ) => {
       let change: CheckChange | undefined;
-      setState(raw => {
+      setState(original => {
+        const raw = applyOfficialGameMatches(original, matches);
         const prev = resolveRowProgress(raw, rows);
         const wasChecked = prev.checked[gameKey];
 
         const idx = allRowKeys?.indexOf(gameKey);
-        if (idx === -1) return raw;
+        if (idx === -1) return original;
         const keys =
           !allRowKeys || idx === undefined
             ? [gameKey]
@@ -185,11 +196,20 @@ export function useAppState(): [
         const changedKeys = keys.filter(
           key => Boolean(prev.checked[key]) === Boolean(wasChecked)
         );
-        if (!changedKeys.length) return raw;
-        const edit = editVisibleRows(raw, rows, changedKeys, !wasChecked);
+        if (!changedKeys.length) return original;
+        const checked = !wasChecked;
+        const edit = editVisibleRows(raw, rows, changedKeys, checked);
 
         if (trackUndo) {
           const account = store.getSnapshot().account?.sub;
+          const changedCustomGames = raw.customGames.filter(({ gameKey }) =>
+            changedKeys.some(
+              key =>
+                key === gameKey ||
+                (key.startsWith(gameKey + "-") &&
+                  /^\d+$/.test(key.slice(gameKey.length + 1)))
+            )
+          );
           let used = false;
           const restore = () => {
             if (used || store.getSnapshot().account?.sub !== account)
@@ -197,7 +217,12 @@ export function useAppState(): [
             used = true;
             let restored = false;
             setState(current => {
-              if (knittingScope(current) !== knittingScope(prev))
+              if (
+                knittingScope(current) !== knittingScope(prev) ||
+                changedCustomGames.some(
+                  g => !current.customGames.some(c => c.gameKey === g.gameKey)
+                )
+              )
                 return current;
               const result = edit.undo(current);
               restored = result !== current;
@@ -205,7 +230,7 @@ export function useAppState(): [
             });
             return restored;
           };
-          change = { count: changedKeys.length, checked: !wasChecked, restore };
+          change = { count: changedKeys.length, checked, restore };
         }
         return edit.next;
       });
@@ -254,25 +279,47 @@ export function useAppState(): [
     [setState]
   );
 
+  const reconcileOfficialGames = useCallback(
+    (matches: OfficialGameMatch[]) => {
+      // An effect from an older render must not stamp stale local progress
+      // newer than an account snapshot that is still arriving.
+      const latest = store.getSnapshot();
+      if (
+        latest.state !== rawState ||
+        latest.status !== cloud.status ||
+        !["guest", "local", "synced"].includes(latest.status)
+      )
+        return [];
+      const messages: string[] = [];
+      setState(prev => {
+        const next = applyOfficialGameMatches(prev, matches);
+        if (next === prev) return prev;
+        for (const pair of matches) {
+          if (
+            !prev.customGames.some(g => g.gameKey === pair.custom.gameKey) ||
+            next.customGames.some(g => g.gameKey === pair.custom.gameKey)
+          )
+            continue;
+          const team =
+            prev.team === pair.custom.awayTeam
+              ? prev.team
+              : pair.custom.homeTeam;
+          const message = scoreCorrection(pair, team, prev);
+          if (message)
+            messages.push(
+              pair.custom.date + " · " + TEAM_NAMES[team] + " " + message
+            );
+        }
+        return next;
+      });
+      return messages;
+    },
+    // Retry when status alone changes (e.g. offline → synced).
+    [setState, store, rawState, cloud.status]
+  );
+
   const scarfColors: ScarfColors = useMemo(() => {
-    const { colors, awaySame } = state;
-    const home = {
-      win: colors.homeWin,
-      draw: colors.homeDraw,
-      loss: colors.homeLoss,
-      cancel: colors.homeCancel
-    };
-    return {
-      home,
-      away: awaySame
-        ? home
-        : {
-            win: colors.awayWin,
-            draw: colors.awayDraw,
-            loss: colors.awayLoss,
-            cancel: colors.awayCancel
-          }
-    };
+    return getScarfColors(state);
   }, [state]);
 
   return [
@@ -293,6 +340,7 @@ export function useAppState(): [
       setStockinetteOddKnit,
       addCustomGame,
       removeCustomGame,
+      reconcileOfficialGames,
       scarfColors
     },
     cloud,
