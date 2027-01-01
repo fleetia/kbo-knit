@@ -10,11 +10,14 @@ import { buildLegend } from "../../utils/legendUtils";
 import { Legend } from "../legend/Legend";
 import * as s from "./ScarfHorizontal.css";
 
+import { venueSuffix } from "../../utils/venue";
+
 const REGULAR_SEASON_GAMES = 144;
 
 type Props = ScarfDetails & {
   palette?: PaletteSettings;
   previewOnly?: boolean;
+  scopedEmptyRows?: number;
   colors: ScarfColors;
   awaySame: boolean;
   showCancelLegend?: boolean;
@@ -24,6 +27,8 @@ type Props = ScarfDetails & {
 export function ScarfHorizontal({
   palette,
   previewOnly,
+  venue,
+  scopedEmptyRows,
   rows,
   colors,
   awaySame,
@@ -45,7 +50,9 @@ export function ScarfHorizontal({
     : 0;
   const hasRegular = series.includes("REGULAR_SEASON");
   const emptyCount = hasRegular
-    ? Math.max(0, REGULAR_SEASON_GAMES - rows.length)
+    ? venue && venue !== "all"
+      ? (scopedEmptyRows ?? 0)
+      : Math.max(0, REGULAR_SEASON_GAMES - rows.length)
     : 0;
 
   async function handleSave() {
@@ -53,7 +60,7 @@ export function ScarfHorizontal({
     setFailed(false);
     try {
       await saveScarf(
-        { rows, season, team, series, record, attendedCount },
+        { rows, season, team, venue, series, record, attendedCount },
         legend
       );
     } catch {
@@ -66,7 +73,7 @@ export function ScarfHorizontal({
   return (
     <Section aria-label="가로 미리보기" className={s.container}>
       <SectionHeader
-        title="가로 미리보기"
+        title={"가로 미리보기" + venueSuffix(venue)}
         headingVariant="subsection"
         rule="none"
         aside={

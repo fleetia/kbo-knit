@@ -7,8 +7,11 @@ import type { AppState, TeamCode } from "../types/game.types";
 import { isSupportedSeason } from "./availableSeasons";
 import { changeRowLayout } from "./rowProgress";
 
+import { switchProject } from "./venue";
+
 const prefix = "#palette=v1.";
 const fields = [
+  "venue",
   "season",
   "team",
   "series",
@@ -23,6 +26,7 @@ const fields = [
 // newer client must never put a personal record into the URL or the store.
 export function paletteOf({
   season,
+  venue,
   team,
   series,
   colors,
@@ -43,6 +47,7 @@ export function paletteOf({
   } = colors;
   return {
     season,
+    ...(venue && venue !== "all" && { venue }),
     team,
     series: [...series],
     colors: {
@@ -82,7 +87,7 @@ export function readPaletteLink(hash: string): PaletteLink {
     if (
       !isPaletteSettings(v) ||
       !isSupportedSeason(v.season) ||
-      Object.keys(v).length !== fields.length ||
+      Object.keys(v).some(k => !fields.some(field => field === k)) ||
       Object.keys(v.colors).length !== paletteColorKeys.length ||
       v.series.length > 3 ||
       new Set(v.series).size !== v.series.length ||
@@ -107,8 +112,8 @@ export function applyPalette(
     rowCount: clean.rowCount,
     cancelRowCount: clean.cancelRowCount
   });
-  if (next.season === clean.season && next.team === clean.team)
-    return { ...next, ...clean };
+  const project = switchProject(next, clean);
+  if (next.team === clean.team) return { ...project, ...clean };
   // Preserve the outgoing team’s yarn palette when #24’s optional map exists.
   const teamPalettes = (
     next as AppState & {
@@ -117,17 +122,11 @@ export function applyPalette(
   ).teamPalettes;
   const inactive = { ...teamPalettes };
   delete inactive[clean.team];
-  const checkedMap = {
-    ...next.checkedMap,
-    [`${next.season}-${next.team}`]: next.checked
-  };
   return {
-    ...next,
+    ...project,
     ...clean,
     ...(teamPalettes
       ? { teamPalettes: { ...inactive, [next.team]: next.colors } }
-      : {}),
-    checkedMap,
-    checked: checkedMap[`${clean.season}-${clean.team}`] ?? {}
+      : {})
   };
 }

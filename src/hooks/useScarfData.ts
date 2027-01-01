@@ -5,6 +5,7 @@ import type {
   ScarfColors,
   ScarfRow,
   SeriesType,
+  Venue,
   TeamCode
 } from "../types/game.types";
 import {
@@ -31,11 +32,12 @@ export function useScarfData(
   colors: ScarfColors,
   rowMode: RowMode,
   rowCount: number,
-  cancelRowCount: number
+  cancelRowCount: number,
+  venue: Venue = "all"
 ): ScarfData {
   const filteredGames = useMemo(
-    () => getTeamGames(games, team, series),
-    [games, team, series]
+    () => getTeamGames(games, team, series, venue),
+    [games, team, series, venue]
   );
 
   const baseScarfRows = useMemo(

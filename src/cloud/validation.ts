@@ -69,6 +69,7 @@ export const paletteColorKeys = [
 
 export type PaletteSettings = Pick<
   AppState,
+  | "venue"
   | "season"
   | "team"
   | "series"
@@ -85,6 +86,10 @@ export function isPaletteSettings(
   if (!isRecord(value) || !isRecord(value.colors)) return false;
   const colors = value.colors;
   return (
+    (value.venue === undefined ||
+      value.venue === "all" ||
+      value.venue === "home" ||
+      value.venue === "away") &&
     isCount(value.season) &&
     value.season >= 1982 &&
     value.season <= 9999 &&

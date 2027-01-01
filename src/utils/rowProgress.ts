@@ -6,7 +6,7 @@ import type {
 } from "../types/game.types";
 import { expandScarfRows, getRowRepeat } from "./gameUtils";
 
-const scope = (state: AppState) => `${state.season}-${state.team}`;
+import { progressKey as scope } from "./venue";
 const same = (a: RowLayout, b: RowLayout) =>
   a.rowMode === b.rowMode &&
   a.rowCount === b.rowCount &&
@@ -156,6 +156,7 @@ export function editVisibleRows(
     // A concurrent edit in another game is fine. Never reapply old source
     // rows over newer sync data for the games this edit materialized.
     if (
+      scope(current) !== scope(raw) ||
       [...guardedKeys].some(key => current.checked[key] !== checked[key]) ||
       (current.pendingRows?.[scope(current)]?.length &&
         resolveRowProgress(current, affectedRows ?? findAffectedRows()) !==
