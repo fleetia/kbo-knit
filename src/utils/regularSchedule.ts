@@ -56,6 +56,7 @@ export function regularSchedule(
   const awaitingResults = selected.filter(g => g.date < today);
   const upcoming = selected.filter(g => g.date >= today);
   return {
+    venue,
     played,
     remaining,
     upcoming,

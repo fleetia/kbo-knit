@@ -29,12 +29,19 @@ export function RemainingSchedule({
   fixedRows: number | null;
   guide?: boolean;
 }) {
-  const { remaining, upcoming, awaitingResults, unassigned, opening } =
+  const { remaining, upcoming, awaitingResults, unassigned, opening, venue } =
     schedule;
   const [limit, setLimit] = useState(PAGE_SIZE);
   if (!remaining && !schedule.excludedUnassigned) return null;
   const openingLabel = opening
-    ? TEAM_NAMES[team] + " · " + dateLabel(opening) + " 개막 · "
+    ? TEAM_NAMES[team] +
+      " · " +
+      (venue === "home"
+        ? "첫 홈 경기 " + dateLabel(opening)
+        : venue === "away"
+          ? "첫 원정 경기 " + dateLabel(opening)
+          : dateLabel(opening) + " 개막") +
+      " · "
     : "";
   const countLabel =
     "남은 경기 " +
