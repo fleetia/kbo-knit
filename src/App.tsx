@@ -1,5 +1,6 @@
 import { venueSuffix, progressKey } from "./utils/venue";
 import { VenueFilter } from "./components/series-filter/VenueFilter";
+import { horizontalRemainder } from "./utils/horizontalRemainder";
 import { rowModePreviewPeriod } from "./utils/rowModePreview";
 import { regularSchedule } from "./utils/regularSchedule";
 import { RemainingSchedule } from "./components/remaining-schedule/RemainingSchedule";
@@ -67,17 +68,25 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
       cloud.account?.sub
     );
 
-  const { baseScarfRows, scarfRows, rowKeys, wins, draws, losses, cancels } =
-    useScarfData(
-      allGames,
-      rawState.team,
-      rawState.series,
-      actions.scarfColors,
-      rawState.rowMode,
-      rawState.rowCount,
-      rawState.cancelRowCount,
-      rawState.venue
-    );
+  const {
+    baseScarfRows,
+    scarfRows,
+    regularPlayedRows,
+    rowKeys,
+    wins,
+    draws,
+    losses,
+    cancels
+  } = useScarfData(
+    allGames,
+    rawState.team,
+    rawState.series,
+    actions.scarfColors,
+    rawState.rowMode,
+    rawState.rowCount,
+    rawState.cancelRowCount,
+    rawState.venue
+  );
 
   const state = useMemo(
     () => resolveRowProgress(displayState, baseScarfRows),
@@ -218,11 +227,16 @@ function KnittingApp({ model }: { model: ReturnType<typeof useAppState> }) {
         <>
           <ScarfHorizontal
             venue={state.venue}
-            scopedEmptyRows={
-              state.rowMode === "perGame"
-                ? schedule.remaining * state.rowCount
-                : 0
-            }
+            checked={state.checked}
+            remainder={horizontalRemainder(
+              showSchedule && state.season >= Number(today.slice(0, 4))
+                ? schedule.remaining
+                : 0,
+              schedule.played,
+              regularPlayedRows,
+              state.rowMode,
+              state.rowCount
+            )}
             palette={state}
             team={state.team}
             season={state.season}

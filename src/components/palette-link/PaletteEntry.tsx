@@ -23,6 +23,8 @@ import * as app from "../../App.css";
 import * as s from "./PaletteLink.css";
 
 import { venueSuffix } from "../../utils/venue";
+import { horizontalRemainder } from "../../utils/horizontalRemainder";
+import { koreaDate } from "../../utils/seasonCalendar";
 import { regularSchedule } from "../../utils/regularSchedule";
 
 type Model = ReturnType<typeof useAppState>;
@@ -164,16 +166,25 @@ function SharedPreview({
 }) {
   const { games, isLoading, error, unpublished } = useKboData(p.season);
   const colors = scarfColorsOf(p);
-  const { scarfRows, wins, draws, losses, cancels } = useScarfData(
-    games,
-    p.team,
-    p.series,
-    colors,
-    p.rowMode,
-    p.rowCount,
-    p.cancelRowCount,
-    p.venue
-  );
+  const { scarfRows, regularPlayedRows, wins, draws, losses, cancels } =
+    useScarfData(
+      games,
+      p.team,
+      p.series,
+      colors,
+      p.rowMode,
+      p.rowCount,
+      p.cancelRowCount,
+      p.venue
+    );
+  const today = koreaDate();
+  const schedule = regularSchedule(games, p.team, today, games, p.venue);
+  const hasSchedule =
+    !isLoading &&
+    !error &&
+    p.series.includes("REGULAR_SEASON") &&
+    games.some(g => g.seriesType === "REGULAR_SEASON") &&
+    p.season >= Number(today.slice(0, 4));
   const modes = {
     perGame: "경기",
     perScore: "득점",
@@ -207,12 +218,13 @@ function SharedPreview({
         ) : null}
         <ScarfHorizontal
           venue={p.venue}
-          scopedEmptyRows={
-            p.venue && p.venue !== "all" && p.rowMode === "perGame"
-              ? regularSchedule(games, p.team, "", games, p.venue).remaining *
-                p.rowCount
-              : 0
-          }
+          remainder={horizontalRemainder(
+            hasSchedule ? schedule.remaining : 0,
+            schedule.played,
+            regularPlayedRows,
+            p.rowMode,
+            p.rowCount
+          )}
           previewOnly
           season={p.season}
           team={p.team}
